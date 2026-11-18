@@ -1,42 +1,55 @@
-/* ==========================================================
-   HOME: "Little people" edition.
-
-   A flat paper-coloured room inside one thick inked frame. A huge,
-   hand-inked name, a crowd of tiny people wandering underneath it (some
-   with your roles in speech bubbles), chunky pill buttons with a hard
-   offset shadow, and the Role Drum in a solid bar at the bottom.
-
-   Everything is sized from the frame's own width (cqw units).
-   --text-color / --bg-color drive every colour, so light and dark themes
-   both work. The look in the reference is the light theme.
-   ========================================================== */
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Rubik:wght@800;900&display=swap");
 
-/* ---------- tokens ---------- */
 .hx-root {
   --ink: var(--text-color, #141414);
   --paper: var(--bg-color, #f3f3ef);
-  --t08: rgba(128, 128, 128, .10);
-  --t12: rgba(128, 128, 128, .16);
-  --t28: rgba(128, 128, 128, .32);
-  --t55: rgba(128, 128, 128, .62);
-  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t08: rgba(128, 128, 128, 0.1);
+  --t12: rgba(128, 128, 128, 0.16);
+  --t28: rgba(128, 128, 128, 0.32);
+  --t55: rgba(128, 128, 128, 0.62);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --safe-b: env(safe-area-inset-bottom, 0px);
-  --rail: 0px;      /* gutter kept clear for the fixed social icons */
-  --mq: 8.6rem;     /* room kept free at the bottom for the Role Drum */
-  --top: 76px;      /* fixed site header + a little air */
+  --rail: 0px;
+  --mq: 8.6rem;
+  --top: 76px;
   --pad: clamp(1rem, 3cqw, 2.4rem);
-  --display: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display:
+    "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --title: "Rubik", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --title:
+    "Rubik", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: var(--body);
   --glass-blur: 18px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   margin-top: -60px;
-  padding: var(--top) max(var(--rail), .6rem) clamp(.6rem, 2vw, 1.2rem);
+  padding: var(--top) max(var(--rail), 0.6rem) clamp(0.6rem, 2vw, 1.2rem);
   background: var(--paper);
   color: var(--ink);
   font-family: var(--body);
@@ -45,8 +58,16 @@
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-@media (min-width: 576px) { .hx-root { --rail: 3.2rem; } }
-@media (min-width: 992px) { .hx-root { --rail: 6rem; } }
+@media (min-width: 576px) {
+  .hx-root {
+    --rail: 3.2rem;
+  }
+}
+@media (min-width: 992px) {
+  .hx-root {
+    --rail: 6rem;
+  }
+}
 
 @supports (color: color-mix(in srgb, red 50%, blue)) {
   .hx-root {
@@ -59,7 +80,9 @@
 
 .hx-root *,
 .hx-root *::before,
-.hx-root *::after { box-sizing: border-box; }
+.hx-root *::after {
+  box-sizing: border-box;
+}
 
 .hx-sr {
   position: absolute;
@@ -73,7 +96,6 @@
   border: 0;
 }
 
-/* ---------- the frame: one thick inked box ---------- */
 .hx-frame {
   container-type: inline-size;
   position: relative;
@@ -88,24 +110,27 @@
   background: var(--paper);
 }
 @supports (color: color-mix(in srgb, red 50%, blue)) {
-  .hx-frame { background: color-mix(in srgb, var(--paper) 93%, var(--ink)); }
+  .hx-frame {
+    background: color-mix(in srgb, var(--paper) 93%, var(--ink));
+  }
 }
 
-/* ---------- layer 1: layout ---------- */
 .hx-hero {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: auto 1fr;
-  column-gap: clamp(.8rem, 2cqw, 1.6rem);
+  column-gap: clamp(0.8rem, 2cqw, 1.6rem);
   min-height: inherit;
-  padding: clamp(1rem, 2.4cqw, 1.8rem) var(--pad) calc(var(--mq) + var(--safe-b));
+  padding: clamp(1rem, 2.4cqw, 1.8rem) var(--pad)
+    calc(var(--mq) + var(--safe-b));
 }
 
-.hx-rise { animation: hx-rise .9s var(--ease) calc(.2s + var(--n, 0) * .1s) both; }
+.hx-rise {
+  animation: hx-rise 0.9s var(--ease) calc(0.2s + var(--n, 0) * 0.1s) both;
+}
 
-/* top row */
 .hx-meta {
   grid-column: 1 / -1;
   grid-row: 1;
@@ -113,29 +138,29 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: .5rem 1rem;
-  margin-bottom: clamp(.6rem, 2cqw, 1.4rem);
+  gap: 0.5rem 1rem;
+  margin-bottom: clamp(0.6rem, 2cqw, 1.4rem);
 }
 .hx-pill {
   display: inline-flex;
   align-items: center;
-  gap: .6rem;
+  gap: 0.6rem;
   min-width: 0;
-  padding: .45rem 1rem;
+  padding: 0.45rem 1rem;
   border: 2px solid var(--ink);
   border-radius: 999px;
   background: var(--paper);
   box-shadow: 3px 3px 0 var(--ink);
-  font-size: .74rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .hx-live i {
   position: relative;
   flex-shrink: 0;
-  width: .5rem;
-  height: .5rem;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   background: var(--ink);
 }
@@ -145,12 +170,15 @@
   inset: 0;
   border-radius: 50%;
   border: 1px solid var(--ink);
-  animation: hx-ping 2.4s cubic-bezier(0, 0, .2, 1) infinite;
+  animation: hx-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
-.hx-clock { font-variant-numeric: tabular-nums; }
-.hx-clock b { font-weight: 800; }
+.hx-clock {
+  font-variant-numeric: tabular-nums;
+}
+.hx-clock b {
+  font-weight: 800;
+}
 
-/* Nova's chip and card, in the same inked style */
 .hx-root .nh .nh-card,
 .hx-root .nh.open .nh-card {
   border: 2px solid var(--ink);
@@ -159,9 +187,10 @@
   backdrop-filter: none;
   box-shadow: 3px 3px 0 var(--ink);
 }
-.hx-root .nh.open .nh-card { box-shadow: 5px 5px 0 var(--ink); }
+.hx-root .nh.open .nh-card {
+  box-shadow: 5px 5px 0 var(--ink);
+}
 
-/* ---------- the main column: title, line, buttons ---------- */
 .hx-main {
   grid-column: 1 / 8;
   grid-row: 2;
@@ -172,12 +201,11 @@
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  padding: clamp(.6rem, 2cqw, 1.4rem) 0;
+  padding: clamp(0.6rem, 2cqw, 1.4rem) 0;
   text-align: center;
   --base: clamp(2.4rem, 8cqw, 8rem);
 }
 
-/* ---------- the name: huge, black, hand-inked ---------- */
 .hx-name {
   position: relative;
   min-width: 0;
@@ -186,44 +214,47 @@
   font-family: var(--title);
   font-weight: 900;
   text-transform: uppercase;
-  line-height: .9;
+  line-height: 0.9;
   letter-spacing: -0.01em;
   filter: url(#hx-rough);
 }
 .hx-line {
   display: block;
   overflow: hidden;
-  padding: .04em .12em .16em;
-  margin-bottom: -.1em;
+  padding: 0.04em 0.12em 0.16em;
+  margin-bottom: -0.1em;
 }
 .hx-line > span {
   display: inline-block;
   font-size: calc(var(--k, 1) * var(--base));
-  animation: hx-up 1.1s var(--ease) calc(.15s + var(--l) * .14s) both;
+  animation: hx-up 1.1s var(--ease) calc(0.15s + var(--l) * 0.14s) both;
 }
 
-/* ---------- role + description ---------- */
-.hx-panel { margin-top: clamp(.8rem, 2cqw, 1.4rem); }
+.hx-panel {
+  margin-top: clamp(0.8rem, 2cqw, 1.4rem);
+}
 .hx-role {
   min-height: 1.5em;
-  margin: 0 0 .5rem;
+  margin: 0 0 0.5rem;
   font-family: var(--title);
   font-size: clamp(1rem, 1.7cqw, 1.5rem);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
   line-height: 1.2;
 }
-.hx-role .Typewriter__cursor { font-weight: 300; animation: hx-blink 1s steps(1) infinite; }
+.hx-role .Typewriter__cursor {
+  font-weight: 300;
+  animation: hx-blink 1s steps(1) infinite;
+}
 .hx-desc {
   max-width: 34em;
   margin: 0 auto;
-  font-size: clamp(.95rem, 1cqw + .4rem, 1.05rem);
+  font-size: clamp(0.95rem, 1cqw + 0.4rem, 1.05rem);
   line-height: 1.6;
-  opacity: .8;
+  opacity: 0.8;
 }
 
-/* ---------- doors: chunky pill buttons with a hard shadow ---------- */
 .hx-doors {
   display: flex;
   flex-wrap: wrap;
@@ -237,50 +268,69 @@
   justify-content: center;
   min-height: 3rem;
   margin: 0;
-  padding: .55rem 1.7rem;
+  padding: 0.55rem 1.7rem;
   border: 3px solid var(--ink);
   border-radius: 999px;
   background: var(--paper);
   color: var(--ink) !important;
   font: inherit;
   font-family: var(--title);
-  font-size: .95rem;
+  font-size: 0.95rem;
   font-weight: 800;
-  letter-spacing: .05em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none !important;
   box-shadow: 5px 5px 0 var(--ink);
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
-  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+  transition:
+    transform 0.18s var(--ease),
+    box-shadow 0.18s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
 .hx-door--solid {
   background: var(--ink);
   color: var(--paper) !important;
-  box-shadow: inset 0 0 0 2px var(--paper), 5px 5px 0 var(--ink);
+  box-shadow:
+    inset 0 0 0 2px var(--paper),
+    5px 5px 0 var(--ink);
 }
-.hx-door:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.hx-door:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
 .hx-door:active {
   transform: translate(4px, 4px);
   box-shadow: 1px 1px 0 var(--ink);
 }
-.hx-door--solid:active { box-shadow: inset 0 0 0 2px var(--paper), 1px 1px 0 var(--ink); }
+.hx-door--solid:active {
+  box-shadow:
+    inset 0 0 0 2px var(--paper),
+    1px 1px 0 var(--ink);
+}
 @media (hover: hover) and (pointer: fine) {
-  .hx-door:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
-  .hx-door--solid:hover { box-shadow: inset 0 0 0 2px var(--paper), 7px 7px 0 var(--ink); }
-  .hx-door:active:hover { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--ink); }
+  .hx-door:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+  .hx-door--solid:hover {
+    box-shadow:
+      inset 0 0 0 2px var(--paper),
+      7px 7px 0 var(--ink);
+  }
+  .hx-door:active:hover {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
 }
 
-/* ---------- hint ---------- */
 .hx-hint {
   margin: 1.2rem 0 0;
-  font-size: .82rem;
-  opacity: .55;
+  font-size: 0.82rem;
+  opacity: 0.55;
 }
 
-/* ---------- portrait, standing on the floor ---------- */
 .hx-art {
   grid-column: 8 / 13;
   grid-row: 2;
@@ -297,20 +347,25 @@
   background: none;
   transform: perspective(1300px) rotateX(var(--rx)) rotateY(var(--ry));
   transform-origin: 50% 100%;
-  transition: transform .6s var(--ease);
+  transition: transform 0.6s var(--ease);
   will-change: transform;
 }
-.hx-tilt.is-live { transition: transform .1s linear; }
-.hx-photo { position: relative; width: 100%; }
+.hx-tilt.is-live {
+  transition: transform 0.1s linear;
+}
+.hx-photo {
+  position: relative;
+  width: 100%;
+}
 .hx-photo::after {
   content: "";
   position: absolute;
   left: 8%;
   right: 8%;
-  bottom: -.5rem;
+  bottom: -0.5rem;
   height: 1.4rem;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, .22), transparent);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.22), transparent);
 }
 .hx-photo img {
   position: relative;
@@ -320,7 +375,6 @@
   height: auto;
 }
 
-/* the sliding puzzle, in the same inked style */
 .hx-root .hx-pz-board {
   border: 3px solid var(--ink);
   background: var(--paper);
@@ -333,14 +387,15 @@
   box-shadow: none;
 }
 .hx-root .hx-pz-modes,
-.hx-root .hx-pz-shuffle { border: 2px solid var(--ink); }
+.hx-root .hx-pz-shuffle {
+  border: 2px solid var(--ink);
+}
 
-/* ---------- Role Drum: a solid bar at the bottom ---------- */
 .hx-dock {
   position: absolute;
-  left: clamp(.6rem, 1.6cqw, 1.2rem);
-  right: clamp(.6rem, 1.6cqw, 1.2rem);
-  bottom: calc(clamp(.6rem, 1.6cqw, 1.2rem) + var(--safe-b));
+  left: clamp(0.6rem, 1.6cqw, 1.2rem);
+  right: clamp(0.6rem, 1.6cqw, 1.2rem);
+  bottom: calc(clamp(0.6rem, 1.6cqw, 1.2rem) + var(--safe-b));
   z-index: 3;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
@@ -353,19 +408,35 @@
   background: var(--paper);
   box-shadow: 5px 5px 0 var(--ink);
 }
-.hx-dock-info { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.hx-dock-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
 .hx-dock-n {
   font-family: var(--title);
   font-size: 2rem;
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: lining-nums tabular-nums;
-  opacity: .75;
+  opacity: 0.75;
 }
-.hx-dock-n b { font-weight: 900; opacity: 1; }
-.hx-dock-h { font-size: .8rem; line-height: 1.4; opacity: .6; }
+.hx-dock-n b {
+  font-weight: 900;
+  opacity: 1;
+}
+.hx-dock-h {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0.6;
+}
 
-.hx-dock-btns { display: flex; justify-content: flex-end; gap: .5rem; }
+.hx-dock-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
 .hx-dock-b {
   display: grid;
   place-items: center;
@@ -377,17 +448,28 @@
   background: var(--ink);
   color: var(--paper);
   cursor: pointer;
-  transition: opacity .3s ease, transform .3s var(--ease);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
-.hx-dock-b svg { width: 1.1rem; height: 1.1rem; }
-.hx-dock-b:active { transform: scale(.92); }
-.hx-dock-b:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hx-dock-b svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.hx-dock-b:active {
+  transform: scale(0.92);
+}
+.hx-dock-b:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
 @media (hover: hover) and (pointer: fine) {
-  .hx-dock-b:hover { opacity: .8; }
+  .hx-dock-b:hover {
+    opacity: 0.8;
+  }
 }
 
-/* the 3D stage */
 .hx-stage {
   --iw: 16rem;
   position: relative;
@@ -397,23 +479,41 @@
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
 }
-.hx-stage:active { cursor: grabbing; }
+.hx-stage:active {
+  cursor: grabbing;
+}
 .hx-stage::before,
 .hx-stage::after {
   content: "";
   position: absolute;
   left: 50%;
   width: 2px;
-  height: .45rem;
+  height: 0.45rem;
   background: var(--ink);
-  opacity: .6;
+  opacity: 0.6;
   z-index: 2;
 }
-.hx-stage::before { top: 0; }
-.hx-stage::after { bottom: 0; }
+.hx-stage::before {
+  top: 0;
+}
+.hx-stage::after {
+  bottom: 0;
+}
 
 .hx-ring {
   --r: 220px;
@@ -428,7 +528,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .8rem;
+  gap: 0.8rem;
   width: var(--iw);
   height: 3.2rem;
   margin: -1.6rem 0 0 calc(var(--iw) / -2);
@@ -442,11 +542,20 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--r));
-  opacity: calc(1 - var(--p, 0) * .82);
-  transition: background .45s ease, color .45s ease, border-color .45s ease;
+  opacity: calc(1 - var(--p, 0) * 0.82);
+  transition:
+    background 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease;
   -webkit-tap-highlight-color: transparent;
 }
-.hx-face small { flex-shrink: 0; font-size: .72rem; font-weight: 700; letter-spacing: .08em; opacity: .55; }
+.hx-face small {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+}
 .hx-face span {
   min-width: 0;
   overflow: hidden;
@@ -456,60 +565,140 @@
   font-size: 1.15rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: .02em;
+  letter-spacing: 0.02em;
 }
-.hx-face.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.hx-face:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.hx-face.is-on {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.hx-face:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
 
-/* ---------- keyframes ---------- */
-@keyframes hx-rise  { from { opacity: 0; } to { opacity: 1; } }
-@keyframes hx-up    { from { transform: translateY(108%); } to { transform: translateY(0); } }
-@keyframes hx-blink { 50% { opacity: 0; } }
-@keyframes hx-ping  { 75%, 100% { transform: scale(2.8); opacity: 0; } }
+@keyframes hx-rise {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hx-up {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes hx-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes hx-ping {
+  75%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
 
-/* ---------- tablet ---------- */
 @media (max-width: 991.98px) {
-  .hx-root { --mq: 8rem; }
-  .hx-dock-h { display: none; }
-  .hx-hero { grid-template-rows: auto auto auto; }
-  .hx-main { grid-column: 1 / -1; grid-row: 2; --base: clamp(2.4rem, 12cqw, 8rem); }
-  .hx-art { grid-column: 1 / -1; grid-row: 3; align-self: center; justify-self: center; width: min(100%, 460px); margin-top: .8rem; }
-  .hx-dock { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) auto; }
+  .hx-root {
+    --mq: 8rem;
+  }
+  .hx-dock-h {
+    display: none;
+  }
+  .hx-hero {
+    grid-template-rows: auto auto auto;
+  }
+  .hx-main {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    --base: clamp(2.4rem, 12cqw, 8rem);
+  }
+  .hx-art {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 460px);
+    margin-top: 0.8rem;
+  }
+  .hx-dock {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) auto;
+  }
 }
 
-/* ---------- phone ---------- */
 @media (max-width: 575.98px) {
-  .hx-root { --mq: 7.4rem; --top: 70px; }
-  .hx-main { --base: clamp(2.2rem, 12.5cqw, 5rem); }
-  .hx-door { padding: .5rem 1.3rem; font-size: .88rem; }
+  .hx-root {
+    --mq: 7.4rem;
+    --top: 70px;
+  }
+  .hx-main {
+    --base: clamp(2.2rem, 12.5cqw, 5rem);
+  }
+  .hx-door {
+    padding: 0.5rem 1.3rem;
+    font-size: 0.88rem;
+  }
 
-  .hx-dock { grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; border-radius: 26px; }
-  .hx-dock-info { display: none; }
-  .hx-stage { --iw: 12.5rem; height: 4.2rem; }
-  .hx-face { height: 2.9rem; margin-top: -1.45rem; }
-  .hx-face span { font-size: 1rem; }
-  .hx-dock-b { width: 2.4rem; height: 2.4rem; }
+  .hx-dock {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    border-radius: 26px;
+  }
+  .hx-dock-info {
+    display: none;
+  }
+  .hx-stage {
+    --iw: 12.5rem;
+    height: 4.2rem;
+  }
+  .hx-face {
+    height: 2.9rem;
+    margin-top: -1.45rem;
+  }
+  .hx-face span {
+    font-size: 1rem;
+  }
+  .hx-dock-b {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
 }
 
 @media (max-width: 359.98px) {
-  .hx-hero { padding-left: .9rem; padding-right: .9rem; }
+  .hx-hero {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
-  .hx-frame, .hx-hero { min-height: 0; }
+  .hx-frame,
+  .hx-hero {
+    min-height: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hx-rise, .hx-line > span, .hx-live i::after,
-  .hx-role .Typewriter__cursor { animation: none; }
-  .hx-tilt, .hx-door, .hx-face { transition: none; }
+  .hx-rise,
+  .hx-line > span,
+  .hx-live i::after,
+  .hx-role .Typewriter__cursor {
+    animation: none;
+  }
+  .hx-tilt,
+  .hx-door,
+  .hx-face {
+    transition: none;
+  }
 }
-
-/* ==========================================================
-   REDESIGN LAYER: "welcome to my office" look, same as Projects.
-   Brown room, teal shelf colour, Playfair headline with an
-   upright name, glass cards and thin pills.
-   ========================================================== */
 
 .hx-root {
   --ink: #2b2119;
@@ -518,12 +707,14 @@
   --shelf: #2bc4a8;
   --shelf-rgb: 43, 196, 168;
   --sheet: #fbf5e9;
-  --glow-a: rgba(43, 196, 168, .22);
-  --glow-b: rgba(190, 120, 70, .12);
+  --glow-a: rgba(43, 196, 168, 0.22);
+  --glow-b: rgba(190, 120, 70, 0.12);
   --btn-ink: #2b2119;
   --title: "Playfair Display", Georgia, "Times New Roman", serif;
   --display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --body: "Hanken Grotesk", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body:
+    "Hanken Grotesk", "Instrument Sans", system-ui, -apple-system, "Segoe UI",
+    sans-serif;
   --mono: var(--body);
   background-image:
     radial-gradient(46rem 34rem at 10% 6%, var(--glow-a), transparent 62%),
@@ -535,8 +726,8 @@
   --paper: #2f2721;
   --acc: #4fe3c8;
   --sheet: #3a3028;
-  --glow-a: rgba(43, 196, 168, .13);
-  --glow-b: rgba(214, 140, 70, .10);
+  --glow-a: rgba(43, 196, 168, 0.13);
+  --glow-b: rgba(214, 140, 70, 0.1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -545,17 +736,18 @@
     --paper: #2f2721;
     --acc: #4fe3c8;
     --sheet: #3a3028;
-    --glow-a: rgba(43, 196, 168, .13);
-    --glow-b: rgba(214, 140, 70, .10);
+    --glow-a: rgba(43, 196, 168, 0.13);
+    --glow-b: rgba(214, 140, 70, 0.1);
   }
 }
 
-/* the room: one soft rounded card, warm glows and fine grain. Nothing moves. */
 .hx-root .hx-frame {
   border: 1px solid var(--t28);
   border-radius: clamp(26px, 3.4vw, 46px);
   background: var(--t08);
-  box-shadow: inset 0 1px 0 var(--t12), 0 40px 80px -50px rgba(0, 0, 0, .55);
+  box-shadow:
+    inset 0 1px 0 var(--t12),
+    0 40px 80px -50px rgba(0, 0, 0, 0.55);
 }
 .hx-root .hx-frame::before {
   content: "";
@@ -572,12 +764,11 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  opacity: .12;
+  opacity: 0.12;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   pointer-events: none;
 }
 
-/* a soft glow behind the portrait / puzzle */
 .hx-root .hx-art::before {
   content: "";
   position: absolute;
@@ -587,7 +778,6 @@
   pointer-events: none;
 }
 
-/* ---------- top pills ---------- */
 .hx-root .hx-pill {
   border: 1px solid var(--t28);
   background: var(--t08);
@@ -595,33 +785,45 @@
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   font-family: var(--body);
-  font-size: .68rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: .18em;
+  letter-spacing: 0.18em;
 }
-.hx-root .hx-live i { background: var(--acc); }
-.hx-root .hx-live i::after { border-color: var(--acc); }
+.hx-root .hx-live i {
+  background: var(--acc);
+}
+.hx-root .hx-live i::after {
+  border-color: var(--acc);
+}
 
-/* ---------- headline: upright, upright ---------- */
 .hx-root .hx-kicker {
   margin: 0 0 1rem;
   font-family: var(--body);
-  font-size: .72rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: .3em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--acc);
 }
 .hx-root .hx-name {
   filter: none;
-  font-family: "Instrument Sans", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    "Instrument Sans",
+    "Hanken Grotesk",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   font-weight: 700;
   font-style: normal;
   text-transform: none;
   line-height: 1;
-  letter-spacing: -.03em;
+  letter-spacing: -0.03em;
 }
-.hx-root .hx-line { padding: .06em .16em .18em; margin-bottom: -.08em; }
+.hx-root .hx-line {
+  padding: 0.06em 0.16em 0.18em;
+  margin-bottom: -0.08em;
+}
 .hx-root .hx-line > span {
   font-weight: 700;
   font-style: normal;
@@ -630,27 +832,30 @@
 
 .hx-root .hx-role {
   font-family: var(--body);
-  font-size: clamp(.8rem, 1.2cqw, 1rem);
+  font-size: clamp(0.8rem, 1.2cqw, 1rem);
   font-weight: 700;
-  letter-spacing: .24em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
 }
-.hx-root .hx-role .Typewriter__cursor { color: var(--acc); }
-.hx-root .hx-desc { opacity: .78; }
+.hx-root .hx-role .Typewriter__cursor {
+  color: var(--acc);
+}
+.hx-root .hx-desc {
+  opacity: 0.78;
+}
 
-/* ---------- doors: thin glass pills, one teal ---------- */
 .hx-root .hx-door {
   min-height: 3rem;
-  padding: .55rem 1.5rem;
+  padding: 0.55rem 1.5rem;
   border: 1px solid var(--t28);
   background: var(--t08);
   box-shadow: inset 0 1px 0 var(--t12);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   font-family: var(--body);
-  font-size: .74rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: 0.16em;
 }
 .hx-root .hx-door--solid {
   border-color: var(--shelf);
@@ -661,7 +866,10 @@
   backdrop-filter: none;
 }
 .hx-root .hx-door:active,
-.hx-root .hx-door--solid:active { transform: scale(.96); box-shadow: none; }
+.hx-root .hx-door--solid:active {
+  transform: scale(0.96);
+  box-shadow: none;
+}
 @media (hover: hover) and (pointer: fine) {
   .hx-root .hx-door:hover {
     transform: translateY(-2px);
@@ -670,19 +878,23 @@
   }
   .hx-root .hx-door--solid:hover {
     background: var(--shelf);
-    box-shadow: 0 14px 28px -14px rgba(var(--shelf-rgb), .7);
+    box-shadow: 0 14px 28px -14px rgba(var(--shelf-rgb), 0.7);
   }
-  .hx-root .hx-door:active:hover { transform: scale(.96); box-shadow: none; }
+  .hx-root .hx-door:active:hover {
+    transform: scale(0.96);
+    box-shadow: none;
+  }
 }
 
-/* ---------- Nova chip: glass, teal play button ---------- */
 .hx-root .nh .nh-card,
 .hx-root .nh.open .nh-card {
   border: 1px solid var(--t28);
   background: var(--paper);
   -webkit-backdrop-filter: blur(20px) saturate(1.3);
   backdrop-filter: blur(20px) saturate(1.3);
-  box-shadow: inset 0 1px 0 var(--t28), 0 22px 44px -28px rgba(0, 0, 0, .55);
+  box-shadow:
+    inset 0 1px 0 var(--t28),
+    0 22px 44px -28px rgba(0, 0, 0, 0.55);
 }
 @supports (color: color-mix(in srgb, red 50%, blue)) {
   .hx-root .nh .nh-card,
@@ -692,18 +904,27 @@
       color-mix(in srgb, var(--paper) 74%, transparent);
   }
 }
-.hx-root .nh .nh-title { font-weight: 500; letter-spacing: -.01em; }
-.hx-root .nh.open .nh-title { font-weight: 500; }
-.hx-root .nh .nh-play { background: var(--shelf); color: #2b2119; }
+.hx-root .nh .nh-title {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.hx-root .nh.open .nh-title {
+  font-weight: 500;
+}
+.hx-root .nh .nh-play {
+  background: var(--shelf);
+  color: #2b2119;
+}
 
-/* ---------- Role Drum: glass bar, teal active role ---------- */
 .hx-root .hx-dock {
   border: 1px solid var(--t28);
   border-radius: 32px;
   background: var(--paper);
   -webkit-backdrop-filter: blur(20px) saturate(1.3);
   backdrop-filter: blur(20px) saturate(1.3);
-  box-shadow: inset 0 1px 0 var(--t28), 0 26px 50px -30px rgba(0, 0, 0, .6);
+  box-shadow:
+    inset 0 1px 0 var(--t28),
+    0 26px 50px -30px rgba(0, 0, 0, 0.6);
 }
 @supports (color: color-mix(in srgb, red 50%, blue)) {
   .hx-root .hx-dock {
@@ -712,9 +933,17 @@
       color-mix(in srgb, var(--paper) 78%, transparent);
   }
 }
-.hx-root .hx-dock-n { font-weight: 500; }
-.hx-root .hx-dock-n b { font-weight: 700; color: var(--acc); }
-.hx-root .hx-dock-b { background: var(--shelf); color: #2b2119; }
+.hx-root .hx-dock-n {
+  font-weight: 500;
+}
+.hx-root .hx-dock-n b {
+  font-weight: 700;
+  color: var(--acc);
+}
+.hx-root .hx-dock-b {
+  background: var(--shelf);
+  color: #2b2119;
+}
 .hx-root .hx-face {
   border: 1px solid var(--t28);
   background: transparent;
@@ -732,7 +961,6 @@
   color: #2b2119;
 }
 
-/* ---------- puzzle: glass board, teal shelf tiles ---------- */
 .hx-root .hx-pz-board {
   border: 1px solid var(--t28);
   border-radius: 30px;
@@ -746,11 +974,13 @@
   box-shadow: none;
 }
 .hx-root .hx-pz-in {
-  border: 1px solid rgba(43, 33, 25, .35);
+  border: 1px solid rgba(43, 33, 25, 0.35);
   border-radius: 14px;
   background: var(--shelf);
 }
-.hx-root .hx-pz-tile.is-placed .hx-pz-in { border-color: #2b2119; }
+.hx-root .hx-pz-tile.is-placed .hx-pz-in {
+  border-color: #2b2119;
+}
 .hx-root .hx-pz.is-won .hx-pz-tile .hx-pz-in {
   border-width: 0;
   border-radius: 0;
@@ -764,15 +994,17 @@
   color: #f7eedf;
 }
 .hx-root .hx-pz-modes,
-.hx-root .hx-pz-shuffle { border: 1px solid var(--t55); }
+.hx-root .hx-pz-shuffle {
+  border: 1px solid var(--t55);
+}
 .hx-root .hx-pz-modes button.is-on {
   background: var(--shelf);
   color: #2b2119;
 }
-.hx-root .hx-pz-dot { background: #2b2119; }
+.hx-root .hx-pz-dot {
+  background: #2b2119;
+}
 
-
-/* ---------- icons ---------- */
 .hx-root .hx-pill svg {
   flex-shrink: 0;
   width: 1rem;
@@ -780,10 +1012,9 @@
   color: var(--acc);
 }
 
-/* doors: a round icon badge on the left, a small arrow on the right */
 .hx-root .hx-door {
-  gap: .7rem;
-  padding: .42rem 1.3rem .42rem .45rem;
+  gap: 0.7rem;
+  padding: 0.42rem 1.3rem 0.42rem 0.45rem;
 }
 .hx-root .hx-door-i {
   display: grid;
@@ -794,26 +1025,44 @@
   border-radius: 50%;
   background: var(--t12);
   color: var(--acc);
-  transition: background .3s ease, color .3s ease, transform .3s ease;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
 }
-.hx-root .hx-door-i svg { width: 1.1rem; height: 1.1rem; }
+.hx-root .hx-door-i svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
 .hx-root .hx-door-a {
   flex-shrink: 0;
   width: 1rem;
   height: 1rem;
-  margin-left: .1rem;
-  opacity: .5;
-  transition: transform .3s var(--ease), opacity .3s ease;
+  margin-left: 0.1rem;
+  opacity: 0.5;
+  transition:
+    transform 0.3s var(--ease),
+    opacity 0.3s ease;
 }
 .hx-root .hx-door--solid .hx-door-i {
-  background: rgba(43, 33, 25, .14);
+  background: rgba(43, 33, 25, 0.14);
   color: #2b2119;
 }
 @media (hover: hover) and (pointer: fine) {
-  .hx-root .hx-door:hover .hx-door-a { transform: translateX(4px); opacity: 1; }
-  .hx-root .hx-door:hover .hx-door-i { transform: rotate(-8deg) scale(1.06); }
+  .hx-root .hx-door:hover .hx-door-a {
+    transform: translateX(4px);
+    opacity: 1;
+  }
+  .hx-root .hx-door:hover .hx-door-i {
+    transform: rotate(-8deg) scale(1.06);
+  }
 }
 @media (max-width: 575.98px) {
-  .hx-root .hx-door { padding: .38rem 1.1rem .38rem .4rem; }
-  .hx-root .hx-door-i { width: 1.9rem; height: 1.9rem; }
+  .hx-root .hx-door {
+    padding: 0.38rem 1.1rem 0.38rem 0.4rem;
+  }
+  .hx-root .hx-door-i {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
 }

@@ -1,13 +1,32 @@
-// src/pages/contact/novaVideo.js
-// Videos: public/videos/nova-sent-1.mp4 .. nova-sent-4.mp4
-// Helpers for the full-screen Nova that appears after a message is sent:
-//   - one shared <video> element (so the sound unlocked by the Send click stays unlocked)
-//   - preloading of public/videos/nova-sent-1.mp4 .. nova-sent-4.mp4
-//   - the background remover that paints the video on a canvas, plus the soft dissolve between clips
-// Same technique as the loader (BrightFace.jsx). No images are used anywhere.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 const BASE =
-  typeof process !== "undefined" && process.env && process.env.PUBLIC_URL ? process.env.PUBLIC_URL : "";
+  typeof process !== "undefined" && process.env && process.env.PUBLIC_URL
+    ? process.env.PUBLIC_URL
+    : "";
 const FOLDER = "videos";
 export const NOVA_CLIPS = 4;
 const urlFor = (i) => `${BASE}/${FOLDER}/nova-sent-${i + 1}.mp4`;
@@ -41,7 +60,9 @@ const fetchClip = async (i) => {
     if (!r.ok || type.includes("text/html")) return null; // a dev server answers missing files with the app's html
     const blob = await r.blob();
     if (blob.size < 1000) return null;
-    const typed = blob.type.startsWith("video/") ? blob : new Blob([blob], { type: "video/mp4" });
+    const typed = blob.type.startsWith("video/")
+      ? blob
+      : new Blob([blob], { type: "video/mp4" });
     return URL.createObjectURL(typed);
   } catch (e) {
     return null;
@@ -79,9 +100,15 @@ export const unlockNovaVideo = () => {
     if (p && p.then) {
       p.then(() => {
         v.pause();
-        try { v.currentTime = 0; } catch (e) { /* ignore */ }
+        try {
+          v.currentTime = 0;
+        } catch (e) {
+          /* ignore */
+        }
         v.volume = 1;
-      }).catch(() => { v.volume = 1; });
+      }).catch(() => {
+        v.volume = 1;
+      });
     }
   } catch (e) {
     /* sound stays locked; Nova asks for a tap instead */
@@ -95,7 +122,10 @@ export const unlockNovaVideo = () => {
 // KEY_HI: colour distance over which a pixel is the subject (opaque)
 const KEY_LO = 34;
 const KEY_HI = 78;
-const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const smooth = (a, b, x) => {
+  const t = clamp((x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
 
 function sampleCorners(video) {
   const c = document.createElement("canvas");
@@ -105,7 +135,12 @@ function sampleCorners(video) {
   const w = video.videoWidth;
   const h = video.videoHeight;
   const n = 6;
-  return [[0, 0], [w - n, 0], [0, h - n], [w - n, h - n]].map(([x, y]) => {
+  return [
+    [0, 0],
+    [w - n, 0],
+    [0, h - n],
+    [w - n, h - n],
+  ].map(([x, y]) => {
     g.drawImage(video, x, y, n, n, 0, 0, 1, 1);
     const d = g.getImageData(0, 0, 1, 1).data;
     return [d[0], d[1], d[2]];
@@ -135,9 +170,20 @@ function buildMask(d, w, h, corners) {
   const mask = new Uint8Array(w * h);
   const stack = new Int32Array(w * h);
   let sp = 0;
-  const push = (p) => { if (near[p] && !mask[p]) { mask[p] = 1; stack[sp++] = p; } };
-  for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
-  for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+  const push = (p) => {
+    if (near[p] && !mask[p]) {
+      mask[p] = 1;
+      stack[sp++] = p;
+    }
+  };
+  for (let x = 0; x < w; x++) {
+    push(x);
+    push((h - 1) * w + x);
+  }
+  for (let y = 0; y < h; y++) {
+    push(y * w);
+    push(y * w + w - 1);
+  }
   while (sp) {
     const p = stack[--sp];
     const x = p % w;
@@ -157,7 +203,10 @@ function paintKeyed(video, canvas, ctx, state) {
     const scale = Math.min(1, state.res / Math.max(vw, vh));
     const w = Math.round(vw * scale);
     const h = Math.round(vh * scale);
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
     state.corners = sampleCorners(video);
     // a (nearly) black background needs no keying: it already matches the black stage
     const lum = state.corners.reduce((a, c) => a + c[0] + c[1] + c[2], 0) / 12;
@@ -200,12 +249,24 @@ function paintKeyed(video, canvas, ctx, state) {
 // Call painter.swap() right BEFORE you change video.src.
 export function makeFacePainter({ video, canvas, ghost, res = 560 }) {
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  const k = { res, corners: null, mask: null, skip: false, dirty: true, fade: false };
+  const k = {
+    res,
+    corners: null,
+    mask: null,
+    skip: false,
+    dirty: true,
+    fade: false,
+  };
   let raf = 0;
   let last = -1;
 
-  const onLoaded = () => { k.corners = null; k.dirty = true; };
-  const onSeeked = () => { k.dirty = true; };
+  const onLoaded = () => {
+    k.corners = null;
+    k.dirty = true;
+  };
+  const onSeeked = () => {
+    k.dirty = true;
+  };
   video.addEventListener("loadeddata", onLoaded);
   video.addEventListener("seeked", onSeeked);
 
@@ -219,7 +280,10 @@ export function makeFacePainter({ video, canvas, ghost, res = 560 }) {
       paintKeyed(video, canvas, ctx, k);
       if (k.fade) {
         k.fade = false;
-        if (ghost) { ghost.style.transition = "opacity 320ms ease-out"; ghost.style.opacity = "0"; }
+        if (ghost) {
+          ghost.style.transition = "opacity 320ms ease-out";
+          ghost.style.opacity = "0";
+        }
       }
     } catch (e) {
       k.skip = true;

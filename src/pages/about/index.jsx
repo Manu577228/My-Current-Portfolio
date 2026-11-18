@@ -1,13 +1,33 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container } from "react-bootstrap";
-import {
-  dataabout,
-  meta,
-  worktimeline,
-  skills,
-} from "../../content_option";
+import { dataabout, meta, worktimeline, skills } from "../../content_option";
 import { Link } from "react-router-dom";
 import {
   PiArrowUpRight,
@@ -22,7 +42,6 @@ import {
 } from "react-icons/pi";
 import { Narrator } from "./Narrator";
 import SkillOrb from "./SkillOrb";
-
 
 const NO_CIRCLES = `
 .ab-root .ab-stage, .ab-root .ab-disc, .ab-root .ab-lens,
@@ -64,7 +83,7 @@ const toSentenceGroups = (text) =>
         .replace(/([.!?]["”’)]*)\s+/g, "$1\u0001")
         .split("\u0001")
         .map((s) => s.trim())
-        .filter(Boolean)
+        .filter(Boolean),
     )
     .filter((g) => g.length > 0);
 
@@ -112,7 +131,6 @@ const HeroTitle = ({ text }) => {
   );
 };
 
-// A number that counts up the first time it scrolls into view.
 const Counter = ({ to }) => {
   const ref = useRef(null);
   const [n, setN] = useState(0);
@@ -153,13 +171,15 @@ export const About = () => {
 
   const groups = useMemo(() => toSentenceGroups(dataabout.aboutme), []);
 
-  // Cursor dot (the trailing lens and the parallax circles are removed)
   useEffect(() => {
     const el = cursorRef.current;
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (!el || reducedMotion() || !fine) return;
 
-    let tx = -100, ty = -100, x = tx, y = ty;
+    let tx = -100,
+      ty = -100,
+      x = tx,
+      y = ty;
     let raf = 0;
     let running = false;
 
@@ -178,7 +198,9 @@ export const About = () => {
       tx = e.clientX;
       ty = e.clientY;
       el.classList.add("on");
-      const big = e.target.closest && e.target.closest(".tl-row, .hero-title, .marquee, .say, .pebble");
+      const big =
+        e.target.closest &&
+        e.target.closest(".tl-row, .hero-title, .marquee, .say, .pebble");
       el.classList.toggle("big", !!big);
       if (!running) {
         running = true;
@@ -198,7 +220,6 @@ export const About = () => {
     };
   }, []);
 
-  // One scroll loop: progress line, word-by-word text, skew, drifting shapes
   useEffect(() => {
     const reduce = reducedMotion();
     let raf = 0;
@@ -250,7 +271,10 @@ export const About = () => {
       const target = reduce ? 0 : clamp(v * 0.12, -7, 7);
       skew += (target - skew) * 0.12;
       if (marqueesRef.current) {
-        marqueesRef.current.style.setProperty("--skew", `${skew.toFixed(2)}deg`);
+        marqueesRef.current.style.setProperty(
+          "--skew",
+          `${skew.toFixed(2)}deg`,
+        );
       }
 
       paintText();
@@ -282,7 +306,6 @@ export const About = () => {
     };
   }, []);
 
-  // Glass panes tilt toward the cursor and catch a light; rows open a lens
   const onGlassMove = (e) => {
     const t = e.target;
     if (!t.closest) return;
@@ -348,7 +371,6 @@ export const About = () => {
             <meta name="description" content={meta.description} />
           </Helmet>
 
-          {/* ---------- hero ---------- */}
           <header className="ed-hero">
             <p className="ed-eyebrow">
               <i className="ed-dot" aria-hidden="true" />
@@ -358,16 +380,28 @@ export const About = () => {
             <div className="ed-hero-row">
               <div className="ed-stats">
                 <span className="ed-stat">
-                  <b><Counter to={worktimeline.length} /></b>
-                  <small><PiBriefcase aria-hidden="true" /> roles</small>
+                  <b>
+                    <Counter to={worktimeline.length} />
+                  </b>
+                  <small>
+                    <PiBriefcase aria-hidden="true" /> roles
+                  </small>
                 </span>
                 <span className="ed-stat">
-                  <b><Counter to={skills.length} /></b>
-                  <small><PiStack aria-hidden="true" /> skills</small>
+                  <b>
+                    <Counter to={skills.length} />
+                  </b>
+                  <small>
+                    <PiStack aria-hidden="true" /> skills
+                  </small>
                 </span>
                 <span className="ed-stat">
-                  <b><Counter to={groups.reduce((a, g) => a + g.length, 0)} /></b>
-                  <small><PiChatCircleText aria-hidden="true" /> lines of story</small>
+                  <b>
+                    <Counter to={groups.reduce((a, g) => a + g.length, 0)} />
+                  </b>
+                  <small>
+                    <PiChatCircleText aria-hidden="true" /> lines of story
+                  </small>
                 </span>
               </div>
               <p className="ed-tour">
@@ -377,12 +411,15 @@ export const About = () => {
             </div>
           </header>
 
-          {/* ---------- 01 story ---------- */}
           <section className="ed-sec sec_sp">
             <div className="ed-side">
-              <span className="ed-no" aria-hidden="true">01</span>
+              <span className="ed-no" aria-hidden="true">
+                01
+              </span>
               <h3 className="ed-h">
-                <span className="tag-ico" aria-hidden="true"><PiUserCircle /></span>
+                <span className="tag-ico" aria-hidden="true">
+                  <PiUserCircle />
+                </span>
                 {dataabout.title}
               </h3>
             </div>
@@ -411,12 +448,15 @@ export const About = () => {
             </div>
           </section>
 
-          {/* ---------- 02 work ---------- */}
           <section className="ed-sec sec_sp">
             <div className="ed-side">
-              <span className="ed-no" aria-hidden="true">02</span>
+              <span className="ed-no" aria-hidden="true">
+                02
+              </span>
               <h3 className="ed-h">
-                <span className="tag-ico" aria-hidden="true"><PiSuitcaseSimple /></span>
+                <span className="tag-ico" aria-hidden="true">
+                  <PiSuitcaseSimple />
+                </span>
                 Work Timeline <sup>{worktimeline.length}</sup>
               </h3>
             </div>
@@ -442,12 +482,15 @@ export const About = () => {
             </div>
           </section>
 
-          {/* ---------- 03 skills ---------- */}
           <section className="ed-sec ed-wide sec_sp">
             <div className="ed-side">
-              <span className="ed-no" aria-hidden="true">03</span>
+              <span className="ed-no" aria-hidden="true">
+                03
+              </span>
               <h3 className="ed-h">
-                <span className="tag-ico" aria-hidden="true"><PiSparkle /></span>
+                <span className="tag-ico" aria-hidden="true">
+                  <PiSparkle />
+                </span>
                 Skills <sup>{skills.length}</sup>
               </h3>
             </div>
@@ -465,9 +508,16 @@ export const About = () => {
                     >
                       <div className="marquee-track">
                         {[0, 1, 2, 3].map((k) => (
-                          <ul className="marquee-group" key={k} aria-hidden={k > 0}>
+                          <ul
+                            className="marquee-group"
+                            key={k}
+                            aria-hidden={k > 0}
+                          >
                             {row.map((s, i) => (
-                              <li key={i} className={(i + r) % 2 ? "fill" : "line"}>
+                              <li
+                                key={i}
+                                className={(i + r) % 2 ? "fill" : "line"}
+                              >
                                 {s.name}
                               </li>
                             ))}
@@ -481,10 +531,11 @@ export const About = () => {
             </div>
           </section>
 
-          {/* ---------- say hello ---------- */}
           <section className="ed-end">
             <div className="glass hello">
-              <span className="tag-ico big" aria-hidden="true"><PiQuotes /></span>
+              <span className="tag-ico big" aria-hidden="true">
+                <PiQuotes />
+              </span>
               <p>Something here sparked an idea? Say hello.</p>
               <Link to="/contact" className="hello-go">
                 Get in touch <PiArrowUpRight aria-hidden="true" />

@@ -1,18 +1,37 @@
-import React, { useEffect, useRef } from "react";
-
 /*
-  Your name, built from white particles on a clean black stage.
-  After the face has faded to black and a short pause of darkness, the particles swirl in from
-  all around the screen and lock into the letters (left to right), a shockwave ring rolls out,
-  and a light sweep keeps passing over the finished name while it pulses on the 118 BPM beat.
-  Reads pRef (0..1 loader progress). Particles start at p = 0.91 (see BrightFace.jsx).
-*/
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
+import { useEffect, useRef } from "react";
 
 const { sin, cos, PI, exp, floor, random: rnd } = Math;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const ease3 = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const ease3 = (t) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const BPM = 118;
-const MAX_PARTICLES = typeof window !== "undefined" && window.innerWidth <= 640 ? 4500 : 7500; // keeps phones smooth
+const MAX_PARTICLES =
+  typeof window !== "undefined" && window.innerWidth <= 640 ? 4500 : 7500;
 
 const SHADES = [1, 1, 0.94, 0.82, 0.66, 0.5];
 const makePalette = (rgb) => SHADES.map((a) => `rgba(${rgb}, ${a})`);
@@ -23,12 +42,18 @@ const NameParticles = ({ pRef, name = "Manu Bharadwaj" }) => {
   useEffect(() => {
     const canvas = cv.current;
     const ctx = canvas.getContext("2d");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let parts = [];
     let palette = makePalette("234, 250, 246");
     let last = -1;
-    let W = 0, H = 0, dpr = 1, raf;
-    let minX = 0, span = 1;
+    let W = 0,
+      H = 0,
+      dpr = 1,
+      raf;
+    let minX = 0,
+      span = 1;
     let alive = true;
 
     const build = () => {
@@ -53,10 +78,11 @@ const NameParticles = ({ pRef, name = "Manu Bharadwaj" }) => {
       g.font = `800 ${fs}px Syne, system-ui, -apple-system, "Segoe UI", sans-serif`;
       g.textAlign = "center";
       g.textBaseline = "middle";
-      lines.forEach((t, i) => g.fillText(t, W / 2, cy + (i - (lines.length - 1) / 2) * lh));
+      lines.forEach((t, i) =>
+        g.fillText(t, W / 2, cy + (i - (lines.length - 1) / 2) * lh),
+      );
       const d = g.getImageData(0, 0, W, H).data;
 
-      // denser than before for a richer name; the step grows on its own if there are too many points
       let step = Math.max(2, Math.round(fs / 42));
       let raw = [];
       for (let tries = 0; tries < 4; tries++) {
@@ -71,7 +97,10 @@ const NameParticles = ({ pRef, name = "Manu Bharadwaj" }) => {
       }
       minX = W;
       let maxX = 0;
-      raw.forEach(([x]) => { if (x < minX) minX = x; if (x > maxX) maxX = x; });
+      raw.forEach(([x]) => {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+      });
       span = Math.max(1, maxX - minX);
       parts = raw.map(([tx, ty]) => {
         const a = rnd() * PI * 2;
@@ -91,7 +120,8 @@ const NameParticles = ({ pRef, name = "Manu Bharadwaj" }) => {
     };
 
     build();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => alive && build());
+    if (document.fonts && document.fonts.ready)
+      document.fonts.ready.then(() => alive && build());
     window.addEventListener("resize", build);
 
     const loop = (now) => {
@@ -107,7 +137,6 @@ const NameParticles = ({ pRef, name = "Manu Bharadwaj" }) => {
       const b = (t * BPM) / 60;
       const pulse = exp(-(b - floor(b)) * 6);
 
-      // light sweep that keeps passing over the finished name
       const sweepOn = clamp((mm - 0.8) / 0.2);
       const sweepX = minX + (((t * 0.32) % 1.5) - 0.25) * span;
       const band = span * 0.07;

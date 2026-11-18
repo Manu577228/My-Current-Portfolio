@@ -1,18 +1,37 @@
-/* ==========================================================
-   HEADER: the little jaguar on the pill. Imported by Jaguar.jsx.
-   ========================================================== */
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
-/* headroom above the pill so he fits on screen while he walks on the top edge.
-   keep --jag-room about --jag-h minus 10px */
 .site__header.has-jag {
   --jag-room: 14px;
   padding-top: calc(14px + var(--jag-room));
 }
 
 .jg {
-  --jag-h: 24px; /* how tall he is: change this to resize him (bigger: also raise --jag-room above) */
-  --jag-w: 56px; /* picture width: keep about 2.33 x --jag-h, and a whole number of px */
-  --jf: 8; /* which frame of the sheet is showing (Jaguar.jsx sets it) */
+  --jag-h: 24px;
+  --jag-w: 56px;
+  --jf: 8;
   position: absolute;
   top: 0;
   left: 0;
@@ -26,12 +45,15 @@
   will-change: transform;
 }
 
-.jg.is-in { visibility: visible; opacity: 1; }
+.jg.is-in {
+  visibility: visible;
+  opacity: 1;
+}
 
-/* the menu sheet is open: he steps out of the way */
-.bx-bar.is-open .jg { opacity: 0; }
+.bx-bar.is-open .jg {
+  opacity: 0;
+}
 
-/* .jg is a zero-size point = his feet. everything hangs up from there */
 .jg-in {
   position: absolute;
   left: 0;
@@ -42,7 +64,6 @@
   transform-origin: 0 0;
 }
 
-/* flips him to face the way he walks */
 .jg-flip {
   position: absolute;
   left: 0;
@@ -52,7 +73,9 @@
   pointer-events: auto;
 }
 
-.jg.is-flip .jg-flip { transform: translateX(-50%) scaleX(-1); }
+.jg.is-flip .jg-flip {
+  transform: translateX(-50%) scaleX(-1);
+}
 
 .jg-img {
   display: block;
@@ -66,8 +89,6 @@
   transform-origin: 50% 100%;
 }
 
-/* one sprite sheet does everything: frames 0-7 steps, 8 standing, 9 lying down, 10 asleep.
-   Jaguar.jsx only changes --jf, so there is no animation to restart and nothing to flash. */
 .jg-walk {
   display: block;
   width: var(--jag-w);
@@ -81,28 +102,48 @@
   transform-origin: 50% 100%;
 }
 
-/* the single picture is only a fallback if the sheet is missing */
-.jg-rest { display: none; }
-.jg.no-sheet .jg-walk { display: none; }
-.jg.no-sheet .jg-rest { display: block; }
-.jg.no-sheet.is-walk .jg-rest { animation: jg-step 0.4s ease-in-out infinite; }
+.jg-rest {
+  display: none;
+}
 
-/* resting: he breathes (asleep: slower) */
+.jg.no-sheet .jg-walk {
+  display: none;
+}
+
+.jg.no-sheet .jg-rest {
+  display: block;
+}
+
+.jg.no-sheet.is-walk .jg-rest {
+  animation: jg-step 0.4s ease-in-out infinite;
+}
+
 .jg.is-sit .jg-walk,
-.jg.no-sheet.is-sit .jg-rest { animation: jg-breathe 3.2s ease-in-out infinite; }
-.jg.pose-sleep .jg-walk { animation-duration: 4.4s; }
+.jg.no-sheet.is-sit .jg-rest {
+  animation: jg-breathe 3.2s ease-in-out infinite;
+}
 
-/* z z z above his head while he sleeps */
+.jg.pose-sleep .jg-walk {
+  animation-duration: 4.4s;
+}
+
 .jg-z {
   position: absolute;
   left: calc(var(--jag-w) * -0.34);
   bottom: calc(var(--jag-h) * 0.5);
   display: none;
   pointer-events: none;
-  font: 800 8px/1 "Bricolage Grotesque", system-ui, sans-serif;
+  font:
+    800 8px/1 "Bricolage Grotesque",
+    system-ui,
+    sans-serif;
   color: var(--hd-ink, #2b2119);
 }
-.jg.pose-sleep .jg-z { display: block; }
+
+.jg.pose-sleep .jg-z {
+  display: block;
+}
+
 .jg-z i {
   position: absolute;
   left: 0;
@@ -111,45 +152,108 @@
   opacity: 0;
   animation: jg-zzz 3.6s ease-in infinite;
 }
-.jg-z i:nth-child(2) { animation-delay: 1.2s; }
-.jg-z i:nth-child(3) { animation-delay: 2.4s; }
 
-@keyframes jg-zzz {
-  0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
-  20% { opacity: 0.85; }
-  100% { opacity: 0; transform: translate(-5px, -15px) scale(1.2); }
+.jg-z i:nth-child(2) {
+  animation-delay: 1.2s;
 }
 
-/* no walk sheet found: the single picture rocks along instead */
-.jg.no-sheet.is-walk .jg-walk { display: none; }
-.jg.no-sheet.is-walk .jg-rest { display: block; animation: jg-step 0.4s ease-in-out infinite; }
+.jg-z i:nth-child(3) {
+  animation-delay: 2.4s;
+}
 
-.jg.settle .jg-in { animation: jg-settle 0.45s ease-out; }
-.jg.hop .jg-in { animation: jg-hop 0.55s cubic-bezier(0.3, 0.7, 0.4, 1); }
+@keyframes jg-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.7);
+  }
+
+  20% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-5px, -15px) scale(1.2);
+  }
+}
+
+.jg.no-sheet.is-walk .jg-walk {
+  display: none;
+}
+
+.jg.no-sheet.is-walk .jg-rest {
+  display: block;
+  animation: jg-step 0.4s ease-in-out infinite;
+}
+
+.jg.settle .jg-in {
+  animation: jg-settle 0.45s ease-out;
+}
+
+.jg.hop .jg-in {
+  animation: jg-hop 0.55s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
 
 @keyframes jg-step {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  25% { transform: translateY(-1px) rotate(0deg); }
-  50% { transform: translateY(0) rotate(3deg); }
-  75% { transform: translateY(-1px) rotate(0deg); }
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  25% {
+    transform: translateY(-1px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(0) rotate(3deg);
+  }
+
+  75% {
+    transform: translateY(-1px) rotate(0deg);
+  }
 }
 
 @keyframes jg-breathe {
-  0%, 100% { transform: scale(1, 1); }
-  50% { transform: scale(1.01, 1.025); }
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+
+  50% {
+    transform: scale(1.01, 1.025);
+  }
 }
 
 @keyframes jg-settle {
-  0% { transform: scale(1.07, 0.86); }
-  60% { transform: scale(0.98, 1.04); }
-  100% { transform: scale(1, 1); }
+  0% {
+    transform: scale(1.07, 0.86);
+  }
+
+  60% {
+    transform: scale(0.98, 1.04);
+  }
+
+  100% {
+    transform: scale(1, 1);
+  }
 }
 
 @keyframes jg-hop {
-  0% { transform: scale(1.08, 0.86); }
-  35% { transform: translateY(-4px) scale(0.94, 1.1); }
-  70% { transform: translateY(0) scale(1.06, 0.92); }
-  100% { transform: scale(1, 1); }
+  0% {
+    transform: scale(1.08, 0.86);
+  }
+
+  35% {
+    transform: translateY(-4px) scale(0.94, 1.1);
+  }
+
+  70% {
+    transform: translateY(0) scale(1.06, 0.92);
+  }
+
+  100% {
+    transform: scale(1, 1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -157,5 +261,7 @@
   .jg.is-walk .jg-img,
   .jg.is-sit .jg-img,
   .jg.settle .jg-in,
-  .jg.hop .jg-in { animation: none; }
+  .jg.hop .jg-in {
+    animation: none;
+  }
 }

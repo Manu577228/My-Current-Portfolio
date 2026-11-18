@@ -1,16 +1,29 @@
-// src/pages/home/HomeNova.jsx
-// Nova on the home page. A small glass chip ("Meet Nova") sits in the top
-// row of the hero. Press it and it opens into a card: Nova's face (the same
-// picture as everywhere else) dances to the beat, she introduces herself out loud,
-// the caption follows her, the ring fills and her real lips open with the voice.
-//
-// Voice engine order: MP3 in /public/audio/home  ->  browser en-IN voice
-//                     ->  silent timed captions. It never breaks.
-//
-// Put <HomeNova /> inside .hx-meta, between the two pills. It reads --ink,
-// --paper and --t* from .hx-root, so light and dark themes both work.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PiPlayFill, PiPauseFill, PiX } from "react-icons/pi";
 import NovaTalkingFace from "./NovaTalkingFace";
 import { NAME, AUDIO_SRC, lines } from "./NovaIntro";
@@ -24,16 +37,18 @@ const splitSentences = (t) =>
     .filter(Boolean);
 
 const reduced = () =>
-  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const pickVoice = () => {
-  const vs = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+  const vs =
+    (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
   const inVoices = vs.filter((v) => /en[-_]IN/i.test(v.lang));
-  const female = /(neerja|heera|veena|priya|raveena|lekha|kalpana|swara|aditi|female)/i;
+  const female =
+    /(neerja|heera|veena|priya|raveena|lekha|kalpana|swara|aditi|female)/i;
   return inVoices.find((v) => female.test(v.name)) || inVoices[0] || null;
 };
 
-/* ---------- moves her picture for one frame: bob and tilt on the 118 BPM beat, turn toward the cursor ---------- */
 const poseHead = (el, { time, k = 1, look = 0, calm = false }) => {
   if (!el) return;
   const { sin, abs, exp, floor, PI } = Math;
@@ -47,10 +62,9 @@ const poseHead = (el, { time, k = 1, look = 0, calm = false }) => {
   el.style.transform = `translate(${dx.toFixed(2)}%, ${dy.toFixed(2)}%) rotate(${roll.toFixed(2)}deg)`;
 };
 
-/* ---------- Nova's face: your illustration as a round portrait, lips open with her voice ---------- */
 const NovaFace = ({ sig }) => {
   const head = useRef(null);
-  const amp = useRef(0); // 0..1, opens her lips
+  const amp = useRef(0);
 
   useEffect(() => {
     const calm = reduced();
@@ -66,19 +80,18 @@ const NovaFace = ({ sig }) => {
 
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
-      // mouth level: pulses while she speaks, settles when she stops
+
       const s0 = sig.current;
       const target = s0.on ? s0.lvl : 0;
-      // open fast, close slowly: reads as a natural mouth, not a flapping hole
+
       const rate = target > lvl ? 0.5 : 0.16;
       lvl += (clamp(target, 0, 1.2) - lvl) * rate;
-      // Reduced-motion preference disables head movement, not speech lip-sync.
-      // Soft curve and a cap so the mouth never gapes fully wide.
+
       amp.current = Math.pow(clamp(lvl, 0, 1), 0.7) * 1.0;
       lookS += (look - lookS) * 0.06;
       poseHead(head.current, {
         time: now / 1000,
-        k: s0.on ? 0.6 : 0.12, // gentle motion while she talks, nearly still otherwise
+        k: s0.on ? 0.6 : 0.12,
         look: lookS,
         calm,
       });
@@ -89,22 +102,28 @@ const NovaFace = ({ sig }) => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
     };
-    // eslint-disable-next-line
   }, []);
 
   return (
     <div className="nh-face-cv">
-      <div ref={head} style={{ width: "100%", height: "100%", transformOrigin: "50% 85%", willChange: "transform" }}>
+      <div
+        ref={head}
+        style={{
+          width: "100%",
+          height: "100%",
+          transformOrigin: "50% 85%",
+          willChange: "transform",
+        }}
+      >
         <NovaTalkingFace ampRef={amp} zoom={1} />
       </div>
     </div>
   );
 };
 
-/* ---------- the chip / card ---------- */
 const HomeNova = () => {
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState("idle"); // idle | playing | paused | done
+  const [status, setStatus] = useState("idle");
   const [caption, setCaption] = useState("");
   const [engine, setEngine] = useState("");
 
@@ -113,10 +132,25 @@ const HomeNova = () => {
   const [theme, setTheme] = useState({});
   const sig = useRef({ lvl: 0, on: false });
   const R = useRef({
-    gen: 0, running: false, raf: 0, mode: "", status: "idle", frame: 0,
-    audio: null, ctx: null, analyser: null, data: null,
-    p: 0, lvl: 0, vis: 0, cap: -1, sents: [], sentCum: [],
-    t0: 0, dur: 1, tPause: 0,
+    gen: 0,
+    running: false,
+    raf: 0,
+    mode: "",
+    status: "idle",
+    frame: 0,
+    audio: null,
+    ctx: null,
+    analyser: null,
+    data: null,
+    p: 0,
+    lvl: 0,
+    vis: 0,
+    cap: -1,
+    sents: [],
+    sentCum: [],
+    t0: 0,
+    dur: 1,
+    tPause: 0,
   });
 
   const setDock = (prog, lvl) => {
@@ -127,7 +161,6 @@ const HomeNova = () => {
     });
   };
 
-  /* ---------- stop everything ---------- */
   function stopAll() {
     const r = R.current;
     r.gen += 1;
@@ -158,7 +191,6 @@ const HomeNova = () => {
     setDock(1, 0);
   }
 
-  /* ---------- animation loop: progress, captions, mouth ---------- */
   function loop(t) {
     const r = R.current;
     if (!r.running) return;
@@ -169,7 +201,6 @@ const HomeNova = () => {
       if (r.mode === "audio" && r.audio) {
         if (r.audio.duration) r.p = r.audio.currentTime / r.audio.duration;
         if (r.analyser) {
-          // Time-domain RMS follows the recorded voice, including quiet gaps.
           r.analyser.getByteTimeDomainData(r.data);
           let energy = 0;
           for (let k = 0; k < r.data.length; k++) {
@@ -177,10 +208,9 @@ const HomeNova = () => {
             energy += sample * sample;
           }
           const rms = Math.sqrt(energy / r.data.length);
-          // Noise gate keeps her mouth closed between spoken words.
+
           lvl = rms < 0.012 ? 0 : clamp((rms - 0.012) * 11, 0, 1);
         } else {
-          // Do not invent lip movement when the MP3 cannot be analysed.
           lvl = 0;
         }
       } else if (r.mode === "speech") {
@@ -188,7 +218,7 @@ const HomeNova = () => {
         r.lvl *= 0.9;
       } else if (r.mode === "timer") {
         r.p = (performance.now() - r.t0) / r.dur;
-        lvl = 0; // silent captions are not spoken audio
+        lvl = 0;
         if (r.p >= 1) {
           finish(r.gen);
           return;
@@ -200,7 +230,6 @@ const HomeNova = () => {
     r.vis += (lvl - r.vis) * (lvl > r.vis ? 0.42 : 0.34);
     sig.current.lvl = r.vis;
 
-    // live caption
     const len = r.sentCum[r.sentCum.length - 1] || 1;
     let ci = r.sentCum.findIndex((c) => c > r.p * len);
     if (ci < 0) ci = r.sents.length - 1;
@@ -211,7 +240,6 @@ const HomeNova = () => {
 
     setDock(r.p, r.vis);
 
-    // the portrait's own welcome (puzzle solved) always wins: one voice at a time
     if (++r.frame % 20 === 0 && document.querySelector(".hx-intro")) {
       stopAll();
       r.status = "idle";
@@ -225,7 +253,6 @@ const HomeNova = () => {
     r.raf = requestAnimationFrame(loop);
   }
 
-  /* ---------- engines ---------- */
   function speak(gen, why) {
     const r = R.current;
     const ss = window.speechSynthesis;
@@ -291,7 +318,6 @@ const HomeNova = () => {
     }
   }
 
-  /* ---------- controls ---------- */
   function start() {
     stopAll();
     const r = R.current;
@@ -307,11 +333,22 @@ const HomeNova = () => {
     let acc = 0;
     r.sentCum = r.sents.map((s) => (acc += s.length + 1));
 
-    // the stage lives in <body>, so copy the page's resolved theme first
     if (dockRef.current) {
       const cs = getComputedStyle(dockRef.current);
       const t = {};
-      ["--ink", "--paper", "--shelf", "--shelf-rgb", "--t08", "--t12", "--t28", "--t55", "--ease", "--display", "--body"].forEach((n) => {
+      [
+        "--ink",
+        "--paper",
+        "--shelf",
+        "--shelf-rgb",
+        "--t08",
+        "--t12",
+        "--t28",
+        "--t55",
+        "--ease",
+        "--display",
+        "--body",
+      ].forEach((n) => {
         const v = cs.getPropertyValue(n).trim();
         if (v) t[n] = v;
       });
@@ -323,7 +360,6 @@ const HomeNova = () => {
     setCaption(r.sents[0] || "");
     setDock(0, 0);
 
-    // 1) a recorded voice, if you added one
     const a = new Audio();
     a.preload = "auto";
     a.crossOrigin = "anonymous";
@@ -332,8 +368,14 @@ const HomeNova = () => {
       if (fell || gen !== R.current.gen) return;
       fell = true;
       const why =
-        ev && ev.name ? ev.name : a.error ? `audio error ${a.error.code}` : "audio failed";
-      try { a.pause(); } catch (e) {}
+        ev && ev.name
+          ? ev.name
+          : a.error
+            ? `audio error ${a.error.code}`
+            : "audio failed";
+      try {
+        a.pause();
+      } catch (e) {}
       R.current.audio = null;
       R.current.analyser = null;
       speak(gen, why);
@@ -357,7 +399,8 @@ const HomeNova = () => {
     setStatus("paused");
     r.tPause = performance.now();
     if (r.audio) r.audio.pause();
-    if (window.speechSynthesis && r.mode === "speech") window.speechSynthesis.pause();
+    if (window.speechSynthesis && r.mode === "speech")
+      window.speechSynthesis.pause();
   }
 
   function resume() {
@@ -366,7 +409,8 @@ const HomeNova = () => {
     setStatus("playing");
     r.t0 += performance.now() - r.tPause;
     if (r.audio) r.audio.play().catch(() => {});
-    if (window.speechSynthesis && r.mode === "speech") window.speechSynthesis.resume();
+    if (window.speechSynthesis && r.mode === "speech")
+      window.speechSynthesis.resume();
   }
 
   function toggle() {
@@ -385,7 +429,6 @@ const HomeNova = () => {
     setDock(0, 0);
   }
 
-  /* ---------- lifecycle ---------- */
   useEffect(() => {
     if (window.speechSynthesis) window.speechSynthesis.getVoices();
     const onHide = () => {
@@ -403,23 +446,22 @@ const HomeNova = () => {
       const c = R.current.ctx;
       if (c && c.close) c.close().catch(() => {});
     };
-    // eslint-disable-next-line
   }, []);
 
   const label =
     status === "playing"
       ? "Pause Nova"
       : status === "paused"
-      ? "Resume Nova"
-      : status === "done"
-      ? "Hear Nova again"
-      : "Play Nova's introduction";
+        ? "Resume Nova"
+        : status === "done"
+          ? "Hear Nova again"
+          : "Play Nova's introduction";
 
   const playIcon = status === "playing" ? <PiPauseFill /> : <PiPlayFill />;
 
   return (
     <>
-      {/* the small chip stays in the hero row */}
+      {}
       <div
         className={`nh${open ? " expanded" : ""} ${status}`}
         ref={dockRef}
@@ -446,33 +488,61 @@ const HomeNova = () => {
             </span>
           </div>
         </div>
-      {/* One attached, horizontal liquid-glass toolbar. No modal or backdrop. */}
-      {open && (
-        <div className={`ns ${status}`} ref={stageRef} role="region" aria-label="Nova introduces Manu">
-          <div className="ns-card">
-            <div className="ns-figure" aria-hidden="true">
-              <span className="ns-aura" />
-              <span className="ns-plate" />
-              <div className="ns-face"><NovaFace sig={sig} /></div>
-            </div>
-            <div className="ns-content">
-              <div className="ns-speech">
-                <div className="ns-bars" aria-hidden="true">
-                  {[0.5, 0.8, 1, 0.7, 0.95, 0.6, 0.85, 0.55, 0.75].map((m, i) => (
-                    <i key={i} style={{ "--m": m }} />
-                  ))}
+        {}
+        {open && (
+          <div
+            className={`ns ${status}`}
+            ref={stageRef}
+            role="region"
+            aria-label="Nova introduces Manu"
+          >
+            <div className="ns-card">
+              <div className="ns-figure" aria-hidden="true">
+                <span className="ns-aura" />
+                <span className="ns-plate" />
+                <div className="ns-face">
+                  <NovaFace sig={sig} />
                 </div>
-                <p className="ns-cap" key={caption} aria-live="polite">{caption || "Meet Nova"}</p>
               </div>
-              <div className="ns-line" aria-hidden="true"><i /></div>
-            </div>
-            <div className="ns-actions">
-              <button type="button" className="ns-play" onClick={toggle} aria-label={label} data-autofocus>{playIcon}</button>
-              <button type="button" className="ns-x" onClick={close} aria-label="Close Nova"><PiX /></button>
+              <div className="ns-content">
+                <div className="ns-speech">
+                  <div className="ns-bars" aria-hidden="true">
+                    {[0.5, 0.8, 1, 0.7, 0.95, 0.6, 0.85, 0.55, 0.75].map(
+                      (m, i) => (
+                        <i key={i} style={{ "--m": m }} />
+                      ),
+                    )}
+                  </div>
+                  <p className="ns-cap" key={caption} aria-live="polite">
+                    {caption || "Meet Nova"}
+                  </p>
+                </div>
+                <div className="ns-line" aria-hidden="true">
+                  <i />
+                </div>
+              </div>
+              <div className="ns-actions">
+                <button
+                  type="button"
+                  className="ns-play"
+                  onClick={toggle}
+                  aria-label={label}
+                  data-autofocus
+                >
+                  {playIcon}
+                </button>
+                <button
+                  type="button"
+                  className="ns-x"
+                  onClick={close}
+                  aria-label="Close Nova"
+                >
+                  <PiX />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
       </div>
     </>
   );

@@ -1,26 +1,41 @@
-// Audio-driven mouth shape for the Contact-page Nova bar.
-//
-// What changed versus the old version:
-//   - ONE shared AudioContext for every line (the old code created a new context per line, and
-//     browsers cap how many can exist, so lip sync died after a handful of lines).
-//   - Not just loudness any more: the spectrum is split into voice bands and turned into a mouth
-//     SHAPE: open (jaw), wide ("ee"), round ("oo"/"o"), sib ("s"/"sh"/"f": teeth, small gap).
-//   - Adaptive gain, so a quiet MP3 and a loud MP3 move the mouth the same amount.
-//   - Latency compensation: the picture is delayed by the audio output latency, so the lips
-//     land on the sound you actually hear instead of slightly ahead of it.
-//   - Never returns null: if Web Audio is unavailable it falls back to a speech-like envelope
-//     driven by audio.currentTime, so the mouth still moves.
-//
-// Honest note: this is spectral analysis of the real waveform, not phoneme alignment. It is
-// accurate on timing (open/close follows every syllable) and approximate on vowel shape.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 const nodes = new WeakMap();
 let sharedCtx = null;
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
-const NB = 5; // bands for the little equaliser
+const NB = 5;
 
-export const makeMouthState = () => ({ open: 0, wide: 0, round: 0, sib: 0, bands: new Array(NB).fill(0) });
+export const makeMouthState = () => ({
+  open: 0,
+  wide: 0,
+  round: 0,
+  sib: 0,
+  bands: new Array(NB).fill(0),
+});
 export const CLOSED_MOUTH = Object.freeze(makeMouthState());
 
 function getCtx() {
@@ -30,12 +45,15 @@ function getCtx() {
   try {
     sharedCtx = new AC({ latencyHint: "interactive" });
   } catch (_) {
-    try { sharedCtx = new AC(); } catch (__) { sharedCtx = null; }
+    try {
+      sharedCtx = new AC();
+    } catch (__) {
+      sharedCtx = null;
+    }
   }
   return sharedCtx;
 }
 
-/* ---------- fallback: a believable envelope from the playback clock ---------- */
 function makeSynthetic(audio) {
   const out = makeMouthState();
   const shape = () => {
@@ -47,7 +65,8 @@ function makeSynthetic(audio) {
     out.wide = clamp(0.5 + 0.5 * Math.sin(t * 5.3)) * 0.5 * out.open;
     out.round = clamp(0.5 + 0.5 * Math.sin(t * 3.1 + 2)) * 0.5 * out.open;
     out.sib = 0;
-    for (let i = 0; i < NB; i++) out.bands[i] = clamp(out.open * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.3)));
+    for (let i = 0; i < NB; i++)
+      out.bands[i] = clamp(out.open * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.3)));
     return out;
   };
   return {
@@ -59,7 +78,6 @@ function makeSynthetic(audio) {
   };
 }
 
-/* ---------- the real thing ---------- */
 export function attachNovaLipAudio(audio) {
   if (nodes.has(audio)) return nodes.get(audio);
   let obj;
@@ -84,15 +102,20 @@ export function attachNovaLipAudio(audio) {
     const bin = (f) => clamp(Math.round(f / hz), 1, fd.length - 1);
     const range = (a, b) => [bin(a), Math.max(bin(a) + 1, bin(b))];
 
-    // voice regions (energy partition) and display bands
     const R = {
-      low: range(80, 400),   // voicing / fundamental
-      f1: range(400, 1000),  // first formant: jaw opening
+      low: range(80, 400),
+      f1: range(400, 1000),
       f2a: range(1000, 1800),
-      f2b: range(1800, 3200), // high second formant: "ee"
-      sib: range(4500, 9000), // hiss: s, sh, f
+      f2b: range(1800, 3200),
+      sib: range(4500, 9000),
     };
-    const DB = [range(80, 250), range(250, 600), range(600, 1500), range(1500, 3500), range(3500, 8000)];
+    const DB = [
+      range(80, 250),
+      range(250, 600),
+      range(600, 1500),
+      range(1500, 3500),
+      range(3500, 8000),
+    ];
 
     const power = (r) => {
       let s = 0;
@@ -106,7 +129,7 @@ export function attachNovaLipAudio(audio) {
     };
 
     const hist = [];
-    let peak = 0.12; // adaptive gain reference (decays slowly)
+    let peak = 0.12;
     let lastT = 0;
     let lastPush = -1e9;
 
@@ -128,7 +151,7 @@ export function attachNovaLipAudio(audio) {
       lastT = nowMs;
       peak = Math.max(0.05, rms, peak * Math.exp(-dt / 4));
 
-      const gate = clamp((rms - 0.004) / 0.012); // soft noise gate
+      const gate = clamp((rms - 0.004) / 0.012);
       const n = Math.pow(clamp(rms / (peak * 0.9)), 0.7) * gate;
 
       const pL = power(R.low);
@@ -139,22 +162,24 @@ export function attachNovaLipAudio(audio) {
       const voiced = pL + p1 + p2a + p2b + 1e-18;
       const all = voiced + pS;
 
-      const f1r = p1 / voiced; // strong first formant = open vowel
-      const lowDom = (pL + p1) / voiced; // everything low = rounded lips ("oo")
-      const hiRatio = p2b / (p1 + p2a + 1e-18); // strong high formant = spread lips ("ee")
+      const f1r = p1 / voiced;
+      const lowDom = (pL + p1) / voiced;
+      const hiRatio = p2b / (p1 + p2a + 1e-18);
       const sibR = pS / (all + 1e-18);
 
       const sib = clamp((sibR - 0.3) * 2.6) * gate;
       let open = n * (0.5 + 0.5 * clamp(f1r * 2.4));
       const wide = clamp((hiRatio - 0.1) * 2.4) * clamp(n * 1.5) * (1 - sib);
-      const round = clamp((lowDom - 0.8) * 5) * clamp(n * 1.5) * (1 - wide) * (1 - sib);
+      const round =
+        clamp((lowDom - 0.8) * 5) * clamp(n * 1.5) * (1 - wide) * (1 - sib);
       open *= 1 - 0.55 * sib;
 
       const bands = DB.map((r) => Math.pow(level01(r), 1.4) * gate);
       return { open: clamp(open), wide, round, sib, bands };
     };
 
-    const delayMs = () => clamp((ctx.outputLatency || 0) + (ctx.baseLatency || 0), 0, 0.25) * 1000;
+    const delayMs = () =>
+      clamp((ctx.outputLatency || 0) + (ctx.baseLatency || 0), 0, 0.25) * 1000;
 
     const shape = (nowMs = performance.now()) => {
       if (audio.paused || audio.ended || audio.muted) {
@@ -175,12 +200,19 @@ export function attachNovaLipAudio(audio) {
 
     obj = {
       synthetic: false,
-      resume: () => (ctx.state === "suspended" ? ctx.resume().catch(() => {}) : Promise.resolve()),
+      resume: () =>
+        ctx.state === "suspended"
+          ? ctx.resume().catch(() => {})
+          : Promise.resolve(),
       shape,
       level: () => shape(performance.now()).open,
       dispose: () => {
-        try { source.disconnect(); } catch (_) { /* ignore */ }
-        try { analyser.disconnect(); } catch (_) { /* ignore */ }
+        try {
+          source.disconnect();
+        } catch (_) {}
+        try {
+          analyser.disconnect();
+        } catch (_) {}
         nodes.delete(audio);
       },
     };
@@ -191,13 +223,13 @@ export function attachNovaLipAudio(audio) {
   return obj;
 }
 
-/* attack fast, release slower: lips snap open and ease shut */
 export function smoothNovaLip(current, target, dt) {
   const tau = target > current ? 0.042 : 0.105;
-  return current + (target - current) * (1 - Math.exp(-Math.min(dt, 0.1) / tau));
+  return (
+    current + (target - current) * (1 - Math.exp(-Math.min(dt, 0.1) / tau))
+  );
 }
 
-/* smooths a whole mouth state toward a target, in place */
 export function smoothNovaMouth(cur, tgt, dt) {
   const d = Math.min(dt, 0.1);
   cur.open = smoothNovaLip(cur.open, tgt.open, d);
@@ -211,6 +243,6 @@ export function smoothNovaMouth(cur, tgt, dt) {
     const tau = t > cur.bands[i] ? 0.03 : 0.09;
     cur.bands[i] += (t - cur.bands[i]) * (1 - Math.exp(-d / tau));
   }
-  if (cur.open < 0.01 && tgt.open < 0.01) cur.open = 0; // settle fully shut
+  if (cur.open < 0.01 && tgt.open < 0.01) cur.open = 0;
   return cur;
 }

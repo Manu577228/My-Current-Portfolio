@@ -1,4 +1,29 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import Typewriter from "typewriter-effect";
@@ -18,7 +43,6 @@ import HomeNova from "./HomeNova";
 import { SupportPanel, HirePanel } from "./HomePanels";
 import ProofBoard from "./ProofBoard";
 
-// "Manu Bharadwaj | Software Engineer" -> "Manu Bharadwaj"
 const fullName = meta.title.split("|")[0].trim();
 
 const canHover = () =>
@@ -28,7 +52,6 @@ const canHover = () =>
 
 const pad = (n) => String(n).padStart(2, "0");
 
-/* ---------- Live local clock (the visitor's own time) ---------- */
 const Clock = () => {
   const [now, setNow] = useState("");
   useEffect(() => {
@@ -38,7 +61,7 @@ const Clock = () => {
           hour: "2-digit",
           minute: "2-digit",
           hour12: false,
-        })
+        }),
       );
     tick();
     const id = setInterval(tick, 10000);
@@ -52,9 +75,6 @@ const Clock = () => {
   );
 };
 
-/* ---------- Doors: the ways into the site, as chunky pill buttons.
-   With `to` a door is a link; with `onOpen` it is a button that opens a pop-up
-   (it hands over its own rectangle so the pop-up can grow out of it). ---------- */
 const Door = ({ to, title, note, onOpen, solid, icon }) => {
   const cls = `hx-door${solid ? " hx-door--solid" : ""}`;
   const inner = (
@@ -90,7 +110,6 @@ const Door = ({ to, title, note, onOpen, solid, icon }) => {
   );
 };
 
-/* ---------- Portrait: stands on the ground, tilts toward the pointer ---------- */
 const TiltPortrait = ({ src }) => {
   const ref = useRef(null);
 
@@ -113,7 +132,12 @@ const TiltPortrait = ({ src }) => {
 
   return (
     <div className="hx-art hx-rise" style={{ "--n": 2 }}>
-      <div className="hx-tilt" ref={ref} onPointerMove={onMove} onPointerLeave={onLeave}>
+      <div
+        className="hx-tilt"
+        ref={ref}
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+      >
         <div className="hx-photo">
           <img src={src} alt="Portrait" />
         </div>
@@ -125,23 +149,24 @@ const TiltPortrait = ({ src }) => {
 export const Home = () => {
   const rootRef = useRef(null);
 
-  // which pop-up is open: { kind: "support" | "hire", from: DOMRect } or null
   const [panel, setPanel] = useState(null);
   const closePanel = useCallback(() => {
     setPanel(null);
-    // drop ?support / ?hire from the address bar once the pop-up is closed
+
     try {
       const u = new URL(window.location.href);
       if (u.searchParams.has("support") || u.searchParams.has("hire")) {
         u.searchParams.delete("support");
         u.searchParams.delete("hire");
-        window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+        window.history.replaceState(
+          window.history.state,
+          "",
+          u.pathname + u.search + u.hash,
+        );
       }
     } catch (e) {}
   }, []);
 
-  // Shareable links: https://your-site.com/?support opens the Support pop-up,
-  // https://your-site.com/?hire opens the resume. Paste these anywhere.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     if (q.has("support")) setPanel({ kind: "support", from: null });
@@ -151,7 +176,7 @@ export const Home = () => {
   const [still] = useState(
     () =>
       typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
 
   const roles = [
@@ -175,23 +200,41 @@ export const Home = () => {
           <meta name="description" content={meta.description} />
         </Helmet>
 
-        {/* a rough, hand-inked edge for the big title */}
-        <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+        {}
+        <svg
+          width="0"
+          height="0"
+          style={{ position: "absolute" }}
+          aria-hidden="true"
+          focusable="false"
+        >
           <filter id="hx-rough" x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n" />
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.035"
+              numOctaves="2"
+              seed="4"
+              result="n"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="n"
+              scale="5"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
           </filter>
         </svg>
 
         <div className="hx-frame">
-          {/* the content */}
+          {}
           <div className="hx-hero">
             <div className="hx-meta hx-rise" style={{ "--n": 0 }}>
               <span className="hx-pill hx-live">
                 <i />
                 {introdata.title}
               </span>
-              {/* Nova introduces herself: press "Meet Nova" */}
+              {}
               <HomeNova />
               <Clock />
             </div>
@@ -206,7 +249,10 @@ export const Home = () => {
                     <span
                       style={{
                         "--l": i,
-                        "--k": Math.min(1.7, longest / Math.max(word.length, 1)).toFixed(2),
+                        "--k": Math.min(
+                          1.7,
+                          longest / Math.max(word.length, 1),
+                        ).toFixed(2),
                       }}
                     >
                       {word}
@@ -233,8 +279,17 @@ export const Home = () => {
                 <p className="hx-desc">{introdata.description}</p>
               </div>
 
-              <nav className="hx-doors hx-rise" style={{ "--n": 4 }} aria-label="Explore">
-                <Door to="/portfolio" title="Projects" note="Things I have built" icon={<PiSquaresFour />} />
+              <nav
+                className="hx-doors hx-rise"
+                style={{ "--n": 4 }}
+                aria-label="Explore"
+              >
+                <Door
+                  to="/portfolio"
+                  title="Projects"
+                  note="Things I have built"
+                  icon={<PiSquaresFour />}
+                />
                 <Door
                   to="/about"
                   title="About me"
@@ -254,16 +309,17 @@ export const Home = () => {
                   solid
                   onOpen={(from) => setPanel({ kind: "hire", from })}
                 />
-                <Door to="/contact" title="Contact me" note="Say hello" icon={<PiPaperPlaneTilt />} />
+                <Door
+                  to="/contact"
+                  title="Contact me"
+                  note="Say hello"
+                  icon={<PiPaperPlaneTilt />}
+                />
               </nav>
-
             </div>
 
-            {/* Solve the puzzle: the portrait then comes to the centre and introduces himself */}
-            <PortraitGate
-              src={introdata.your_img_url}
-              name={fullName}
-            >
+            {}
+            <PortraitGate src={introdata.your_img_url} name={fullName}>
               <TiltPortrait src={introdata.your_img_url} />
             </PortraitGate>
           </div>
@@ -272,7 +328,11 @@ export const Home = () => {
         </div>
 
         {panel && panel.kind === "support" && (
-          <SupportPanel themeRef={rootRef} from={panel.from} onClose={closePanel} />
+          <SupportPanel
+            themeRef={rootRef}
+            from={panel.from}
+            onClose={closePanel}
+          />
         )}
         {panel && panel.kind === "hire" && (
           <HirePanel

@@ -1,4 +1,29 @@
-import React, {
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
+import {
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -19,9 +44,8 @@ const LINKS = [
   { to: "/about", label: "About", note: "The person behind it" },
   { to: "/contact", label: "Contact", note: "Say hello" },
 ];
-const ABOUT = LINKS.findIndex((l) => l.to === "/about"); // one of the jaguar's patrol stops
+const ABOUT = LINKS.findIndex((l) => l.to === "/about");
 
-// typographic badges instead of stock brand icons
 const SOCIALS = [
   ["LinkedIn", socialprofils.linkedin, "in"],
   ["Github", socialprofils.github, "gh"],
@@ -34,8 +58,6 @@ const clock = () =>
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-// Arrow that fires out of its circle and is replaced by a second one
-// sliding in from the opposite corner.
 const A = "M6 18L18 6M9 6h9v9";
 const Arrow = () => (
   <span className="ar" aria-hidden="true">
@@ -54,8 +76,6 @@ const Arrow = () => (
   </span>
 );
 
-// Giant link word. Each letter has an invisible heaviest copy that fixes its
-// width, so letters can swell without ever nudging their neighbours.
 const Word = ({ text }) => (
   <span className="ml-word" aria-hidden="true">
     <span className="ml-mask">
@@ -71,11 +91,16 @@ const Word = ({ text }) => (
   </span>
 );
 
-// Sun and moon are one drawing: the core swells, a bite slides over it and
-// the rays fold away. It reads the theme and drives the original toggle.
 const ThemeIcon = () => (
   <svg viewBox="0 0 24 24" className="tg" aria-hidden="true" focusable="false">
-    <mask id="hd-tg-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+    <mask
+      id="hd-tg-mask"
+      maskUnits="userSpaceOnUse"
+      x="0"
+      y="0"
+      width="24"
+      height="24"
+    >
       <rect width="24" height="24" fill="#fff" />
       <circle className="tg-cut" cx="24" cy="0" r="7" fill="#000" />
     </mask>
@@ -100,15 +125,12 @@ const ThemeIcon = () => (
   </svg>
 );
 
-// closed curtain: nothing visible
 const EMPTY = "M0 100L0 100L100 100Z";
-// opening: the top edge climbs, bowing upward in the middle
 const pathOpen = (k) => {
   const y = 100 - 100 * ease(k);
   const b = 26 * Math.sin(Math.PI * k);
   return `M0 100L0 ${y.toFixed(2)}Q50 ${(y - b).toFixed(2)} 100 ${y.toFixed(2)}L100 100Z`;
 };
-// closing: the bottom edge climbs away, sagging in the middle
 const pathClose = (k) => {
   const y = 100 - 100 * ease(k);
   const b = 26 * Math.sin(Math.PI * k);
@@ -118,7 +140,7 @@ const pathClose = (k) => {
 const Headermain = () => {
   const { pathname } = useLocation();
   const activeIdx = LINKS.findIndex((l) =>
-    l.to === "/" ? pathname === "/" : pathname.startsWith(l.to)
+    l.to === "/" ? pathname === "/" : pathname.startsWith(l.to),
   );
 
   const [open, setOpen] = useState(false);
@@ -142,7 +164,6 @@ const Headermain = () => {
   const tgRef = useRef(null);
   const [dark, setDark] = useState(false);
 
-  /* ---------- dock marker ---------- */
   const place = useCallback((i) => {
     const el = itemRefs.current[i];
     setMark(el ? { x: el.offsetLeft, w: el.offsetWidth } : { x: 0, w: 0 });
@@ -156,13 +177,16 @@ const Headermain = () => {
     return () => window.removeEventListener("resize", home);
   }, [activeIdx, place]);
 
-  /* ---------- theme: read it, and flip it through the original toggle ---------- */
   const readTheme = useCallback(() => {
     const probe = document.createElement("i");
     probe.style.cssText =
       "position:fixed;width:0;height:0;pointer-events:none;background:var(--primary-color)";
     document.body.appendChild(probe);
-    const [r, g, b] = (getComputedStyle(probe).backgroundColor.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
+    const [r, g, b] = (
+      getComputedStyle(probe).backgroundColor.match(/[\d.]+/g) || [
+        255, 255, 255,
+      ]
+    ).map(Number);
     probe.remove();
     setDark(0.299 * r + 0.587 * g + 0.114 * b < 128);
   }, []);
@@ -173,7 +197,10 @@ const Headermain = () => {
       readTheme();
       setTimeout(readTheme, 450);
     });
-    const opts = { attributes: true, attributeFilter: ["class", "data-theme", "style"] };
+    const opts = {
+      attributes: true,
+      attributeFilter: ["class", "data-theme", "style"],
+    };
     mo.observe(document.documentElement, opts);
     mo.observe(document.body, opts);
     return () => mo.disconnect();
@@ -183,13 +210,13 @@ const Headermain = () => {
     const root = tgRef.current;
     const t =
       root &&
-      (root.querySelector("button,[role='button'],a,input,label") || root.firstElementChild);
+      (root.querySelector("button,[role='button'],a,input,label") ||
+        root.firstElementChild);
     if (t) t.click();
     setTimeout(readTheme, 80);
     setTimeout(readTheme, 500);
   };
 
-  /* ---------- menu ---------- */
   const close = useCallback(() => setOpen(false), []);
   const toggle = useCallback(() => setOpen((o) => !o), []);
 
@@ -211,8 +238,6 @@ const Headermain = () => {
     return () => clearInterval(id);
   }, []);
 
-  // The curtain is two SVG paths redrawn every frame: a curved edge sweeps
-  // up the screen (ink first, paper right behind it) and sweeps away again.
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (open) setMounted(true);
@@ -240,7 +265,6 @@ const Headermain = () => {
     return () => cancelAnimationFrame(raf);
   }, [open]);
 
-  /* ---------- bar: condenses after the top, hides on scroll down, shows progress ---------- */
   useEffect(() => {
     let last = window.scrollY;
     let ticking = false;
@@ -249,7 +273,10 @@ const Headermain = () => {
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (barRef.current) {
-        barRef.current.style.setProperty("--p", max > 0 ? clamp(y / max).toFixed(4) : "0");
+        barRef.current.style.setProperty(
+          "--p",
+          max > 0 ? clamp(y / max).toFixed(4) : "0",
+        );
       }
       setScrolled(y > 24);
       if (Math.abs(y - last) >= 6) {
@@ -267,7 +294,6 @@ const Headermain = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  /* ---------- menu button leans toward the cursor ---------- */
   const onBtnMove = (e) => {
     const b = btnRef.current;
     if (!b) return;
@@ -280,7 +306,6 @@ const Headermain = () => {
     if (btnRef.current) btnRef.current.style.transform = "";
   };
 
-  /* ---------- link lens: letters near the cursor fill in and swell, eased per frame ---------- */
   const runLens = (S) => {
     if (S.raf) return;
     const step = () => {
@@ -356,7 +381,11 @@ const Headermain = () => {
             <span
               className="bx-slide"
               aria-hidden="true"
-              style={{ width: mark.w, opacity: mark.w ? 1 : 0, transform: `translateX(${mark.x}px)` }}
+              style={{
+                width: mark.w,
+                opacity: mark.w ? 1 : 0,
+                transform: `translateX(${mark.x}px)`,
+              }}
             />
             <ul
               className="bx-dock-list"
@@ -389,7 +418,6 @@ const Headermain = () => {
           </nav>
 
           <div className="bx-tools">
-            {/* the original toggle stays mounted (it owns the theme logic) but is hidden */}
             <span className="hd-orig" ref={tgRef} aria-hidden="true">
               <Themetoggle />
             </span>
@@ -420,7 +448,11 @@ const Headermain = () => {
               </span>
               <span className="bx-dots" aria-hidden="true">
                 {Array.from({ length: 9 }, (_, i) => (
-                  <i key={i} className={i % 2 === 1 ? "is-edge" : ""} style={{ "--k": (i % 3) + Math.floor(i / 3) }} />
+                  <i
+                    key={i}
+                    className={i % 2 === 1 ? "is-edge" : ""}
+                    style={{ "--k": (i % 3) + Math.floor(i / 3) }}
+                  />
                 ))}
               </span>
             </button>
@@ -497,7 +529,13 @@ const Headermain = () => {
           <div className="menu_footer hd-fade d-flex flex-column flex-md-row justify-content-between align-items-md-center w-100">
             <div className="d-flex flex-wrap">
               {SOCIALS.map(([name, href, badge]) => (
-                <a key={name} href={href} target="_blank" rel="noreferrer" className="hd-soc">
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hd-soc"
+                >
                   <b className="hd-soc-ic">{badge}</b>
                   <span>{name}</span>
                   <span className="hd-soc-ar">
@@ -509,7 +547,10 @@ const Headermain = () => {
             <p className="copyright m-0">copyright ➔ Bharadwaj</p>
           </div>
 
-          <div className={`hd-chip ${hot !== null ? "is-on" : ""}`} aria-hidden="true">
+          <div
+            className={`hd-chip ${hot !== null ? "is-on" : ""}`}
+            aria-hidden="true"
+          >
             <span className="hd-chip-in">{LINKS[lastHot.current].note}</span>
           </div>
         </div>

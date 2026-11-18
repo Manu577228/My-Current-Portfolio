@@ -1,4 +1,29 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
+import { useEffect, useMemo, useRef, useState } from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container } from "react-bootstrap";
@@ -17,7 +42,6 @@ import { dataportfolio, meta } from "../../content_option";
 import NovaDeck from "./Novadeck";
 import StackRush from "./StackRush";
 
-/* Tech stack per project, keyed by title (a `stack` on the project itself wins). */
 const STACKS = {
   "URL Shortener Service": ["React", "Spring Boot", "MySQL"],
   "Inshorts Clone": ["React", "Node.js", "Express", "MongoDB"],
@@ -33,11 +57,25 @@ const STACKS = {
   "E-Shop": ["React", "Sanity.io", "Content Lake"],
 };
 
-/* Every app is explained as the same three plain-language parts. */
 const LAYERS = [
-  { name: "The screen", short: "Screen", plain: "What you see and poke", empty: "Web page" },
-  { name: "The engine", short: "Engine", plain: "Does the heavy lifting, quietly", empty: "Custom server" },
-  { name: "The storage", short: "Storage", plain: "Remembers so you don't have to", empty: "Not listed" },
+  {
+    name: "The screen",
+    short: "Screen",
+    plain: "What you see and poke",
+    empty: "Web page",
+  },
+  {
+    name: "The engine",
+    short: "Engine",
+    plain: "Does the heavy lifting, quietly",
+    empty: "Custom server",
+  },
+  {
+    name: "The storage",
+    short: "Storage",
+    plain: "Remembers so you don't have to",
+    empty: "Not listed",
+  },
 ];
 const SAYS = [
   "A brave human taps a button.",
@@ -47,12 +85,18 @@ const SAYS = [
 ];
 const IDLE = "Hit the button. Nothing explodes. Probably.";
 
-const POS = [0, 50, 100, 0]; // where the glowing dot sits at each step
-const NODE = [0, 1, 2, 0]; // which part is lit at each step
+const POS = [0, 50, 100, 0];
+const NODE = [0, 1, 2, 0];
 const STEP_MS = 1500;
-const THROW = 90; // how far the front card must be dragged before the reel turns
+const THROW = 90;
 const SCREEN = new Set(["React", "Angular", "Next.js"]);
-const STORE = new Set(["MySQL", "SQLite", "PostgreSQL", "MongoDB", "Content Lake"]);
+const STORE = new Set([
+  "MySQL",
+  "SQLite",
+  "PostgreSQL",
+  "MongoDB",
+  "Content Lake",
+]);
 const layerOf = (t) => (SCREEN.has(t) ? 0 : STORE.has(t) ? 2 : 1);
 const names = (p, i) => (p.layers[i].length ? p.layers[i] : [LAYERS[i].empty]);
 const pad = (x) => String(x + 1).padStart(2, "0");
@@ -72,15 +116,12 @@ const ICONS = [
   </>,
 ];
 
-/* Soft synthesized sounds (no audio files). They start on the first click. */
 const Sound = (() => {
   let ctx = null;
   let muted = false;
   try {
     muted = localStorage.getItem("pf-muted") === "1";
-  } catch {
-    /* storage can be blocked; that is fine */
-  }
+  } catch {}
   const blip = (f, d = 0.12, v = 0.1, type = "sine", to = 0, delay = 0) => {
     if (muted) return;
     if (!ctx) {
@@ -109,9 +150,7 @@ const Sound = (() => {
       muted = m;
       try {
         localStorage.setItem("pf-muted", m ? "1" : "0");
-      } catch {
-        /* ignore */
-      }
+      } catch {}
     },
     pick() {
       blip(520, 0.2, 0.09, "triangle");
@@ -120,12 +159,12 @@ const Sound = (() => {
     tick(n) {
       blip(560 + n * 60, 0.09, 0.07, "triangle");
     },
-    // a card flies off the pile
+
     whoop() {
       blip(330, 0.2, 0.12, "triangle", 880);
       blip(520, 0.3, 0.12, "triangle", 1320, 0.17);
     },
-    // a card flips over
+
     flip() {
       blip(300, 0.14, 0.09, "triangle", 760);
       blip(900, 0.12, 0.05, "sine", 0, 0.12);
@@ -133,7 +172,6 @@ const Sound = (() => {
   };
 })();
 
-/* Last-updated from GitHub, cached in the browser for 6 hours. */
 const repoFromLink = (url = "") => {
   const m = url.match(/github\.com\/([^/]+)\/([^/?#]+)/i);
   return m ? `${m[1]}/${m[2].replace(/\.git$/i, "")}` : null;
@@ -161,9 +199,7 @@ const useUpdated = (repo) => {
         setRes({ repo, pushed: c.data.pushed });
         return undefined;
       }
-    } catch {
-      /* no cache */
-    }
+    } catch {}
     let alive = true;
     fetch(`https://api.github.com/repos/${repo}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
@@ -173,15 +209,18 @@ const useUpdated = (repo) => {
             key,
             JSON.stringify({
               t: Date.now(),
-              data: { language: j.language, stars: j.stargazers_count, forks: j.forks_count, pushed: j.pushed_at },
-            })
+              data: {
+                language: j.language,
+                stars: j.stargazers_count,
+                forks: j.forks_count,
+                pushed: j.pushed_at,
+              },
+            }),
           );
-        } catch {
-          /* ignore */
-        }
+        } catch {}
         if (alive) setRes({ repo, pushed: j.pushed_at });
       })
-      .catch(() => { });
+      .catch(() => {});
     return () => {
       alive = false;
     };
@@ -201,16 +240,29 @@ const Arrow = ({ dir }) => (
   </svg>
 );
 
-/* The screenshot, shown whole. A blurred copy fills the space around it. */
 const Shot = ({ src, fill = false }) => {
   const [ok, setOk] = useState(true);
   if (!ok) return null;
   return (
     <>
       {fill && (
-        <img className="pf-bg" src={src} alt="" aria-hidden="true" draggable="false" referrerPolicy="no-referrer" />
+        <img
+          className="pf-bg"
+          src={src}
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+          referrerPolicy="no-referrer"
+        />
       )}
-      <img className="pf-fg" src={src} alt="" draggable="false" referrerPolicy="no-referrer" onError={() => setOk(false)} />
+      <img
+        className="pf-fg"
+        src={src}
+        alt=""
+        draggable="false"
+        referrerPolicy="no-referrer"
+        onError={() => setOk(false)}
+      />
     </>
   );
 };
@@ -220,16 +272,18 @@ export const Portfolio = () => {
     () =>
       dataportfolio.map((item, id) => {
         const layers = LAYERS.map(() => []);
-        (item.stack || STACKS[item.title] || []).forEach((t) => layers[layerOf(t)].push(t));
+        (item.stack || STACKS[item.title] || []).forEach((t) =>
+          layers[layerOf(t)].push(t),
+        );
         return { ...item, id, layers, tech: layers.flat() };
       }),
-    []
+    [],
   );
   const n = projects.length;
 
-  const [cur, setCur] = useState(0); // the card in front: Nova, the plate and the rail all follow this
+  const [cur, setCur] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [step, setStep] = useState(-1); // -1 = resting, 0..3 = the story is playing
+  const [step, setStep] = useState(-1);
   const [drag, setDrag] = useState({ x: 0, on: false });
   const [muted, setMuted] = useState(Sound.muted());
   const timers = useRef([]);
@@ -243,7 +297,6 @@ export const Portfolio = () => {
     timers.current = [];
   };
 
-  // plays the story once: tap, engine, storage, answer
   const run = () => {
     clear();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -255,15 +308,16 @@ export const Portfolio = () => {
         setTimeout(() => {
           setStep(s);
           Sound.tick(s * 3);
-        }, s * STEP_MS)
+        }, s * STEP_MS),
       );
     });
-    timers.current.push(setTimeout(() => setStep(-1), SAYS.length * STEP_MS + 1200));
+    timers.current.push(
+      setTimeout(() => setStep(-1), SAYS.length * STEP_MS + 1200),
+    );
   };
 
   useEffect(() => () => clear(), []);
 
-  // bring another card to the front of the reel
   const goTo = (i) => {
     if (n < 2 || i === cur) return;
     Sound.whoop();
@@ -313,12 +367,17 @@ export const Portfolio = () => {
     if (!m) Sound.pick();
   };
 
-  // arrow keys turn the reel
   useEffect(() => {
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const t = e.target;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      if (
+        t &&
+        (t.tagName === "INPUT" ||
+          t.tagName === "TEXTAREA" ||
+          t.isContentEditable)
+      )
+        return;
       if (e.key === "ArrowRight") deal(1);
       else if (e.key === "ArrowLeft") back();
     };
@@ -326,15 +385,12 @@ export const Portfolio = () => {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  /* ---- pointer handling on the front card: drag, tap to flip, tilt ---- */
   const down = (e) => {
     if (e.target.closest("button, a")) return;
     pt.current = { x: e.clientX, max: 0 };
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
-      /* ignore */
-    }
+    } catch {}
     setDrag({ x: 0, on: true });
   };
 
@@ -355,7 +411,6 @@ export const Portfolio = () => {
     el.style.setProperty("--mx", (px * 100).toFixed(1));
   };
 
-  // drag right: the previous build comes in from the left. Drag left: the next one.
   const up = () => {
     if (!drag.on) return;
     const dx = drag.x;
@@ -371,7 +426,6 @@ export const Portfolio = () => {
     el.style.setProperty("--mx", "50");
   };
 
-  // soft light that follows the pointer across the page
   const spot = (e) => {
     e.currentTarget.style.setProperty("--sx", `${e.clientX}px`);
     e.currentTarget.style.setProperty("--sy", `${e.clientY}px`);
@@ -395,8 +449,9 @@ export const Portfolio = () => {
             <p className="pf-eyebrow">Selected work</p>
             <h1>Things I&rsquo;ve built.</h1>
             <p className="pf-lede">
-              {n} full-stack builds, each with a screen, an engine and a place to keep the data. Swipe the reel,
-              or tap a card to flip it and see what&rsquo;s under the hood.
+              {n} full-stack builds, each with a screen, an engine and a place
+              to keep the data. Swipe the reel, or tap a card to flip it and see
+              what&rsquo;s under the hood.
             </p>
             <div className="pf-tools">
               <span className="pf-pill">
@@ -404,16 +459,23 @@ export const Portfolio = () => {
                 {n} cards in the deck
               </span>
               <button type="button" className="pf-pill" onClick={toggleSound}>
-                {muted ? <PiSpeakerSlash aria-hidden="true" /> : <PiSpeakerHigh aria-hidden="true" />}
+                {muted ? (
+                  <PiSpeakerSlash aria-hidden="true" />
+                ) : (
+                  <PiSpeakerHigh aria-hidden="true" />
+                )}
                 {muted ? "Sound off" : "Sound on"}
               </button>
             </div>
           </header>
 
-          {/* Nova comments on whichever card is in front */}
           <NovaDeck title={p.title} index={cur} total={n} />
 
-          <div className="pf-rail" style={{ "--p": (cur + 1) / n }} aria-hidden="true">
+          <div
+            className="pf-rail"
+            style={{ "--p": (cur + 1) / n }}
+            aria-hidden="true"
+          >
             <span>
               {pad(cur)} / {total}
             </span>
@@ -427,10 +489,15 @@ export const Portfolio = () => {
               {pad(cur)}
             </p>
 
-            <div className="pf-stage" role="group" aria-roledescription="carousel" aria-label="My builds">
+            <div
+              className="pf-stage"
+              role="group"
+              aria-roledescription="carousel"
+              aria-label="My builds"
+            >
               {projects.map((q, i) => {
                 let o = (((i - cur) % n) + n) % n;
-                if (o > n / 2) o -= n; // -5..+6 on a ring of 12: shortest way round
+                if (o > n / 2) o -= n;
                 const top = o === 0;
                 const ao = Math.abs(o);
                 const hidden = ao > 3;
@@ -439,9 +506,16 @@ export const Portfolio = () => {
                   <div
                     key={q.id}
                     className={`pf-card${top ? " is-top" : ""}${hidden ? " is-hidden" : ""}${flippedHere ? " is-flipped" : ""}${top && drag.on ? " is-drag" : ""}`}
-                    style={{ "--o": o, "--ao": Math.min(ao, 4), "--drag": top ? drag.x : 0, zIndex: 20 - ao }}
+                    style={{
+                      "--o": o,
+                      "--ao": Math.min(ao, 4),
+                      "--drag": top ? drag.x : 0,
+                      zIndex: 20 - ao,
+                    }}
                     role={top ? "group" : undefined}
-                    aria-label={top ? `Card ${cur + 1} of ${n}: ${q.title}` : undefined}
+                    aria-label={
+                      top ? `Card ${cur + 1} of ${n}: ${q.title}` : undefined
+                    }
                     aria-hidden={top ? undefined : true}
                     onPointerDown={top ? down : undefined}
                     onPointerMove={top ? move : undefined}
@@ -452,7 +526,6 @@ export const Portfolio = () => {
                   >
                     <div className="pf-tilt">
                       <div className="pf-faces">
-                        {/* front: a browser window with the build's screenshot */}
                         <div className="pf-face" aria-hidden={flippedHere}>
                           <div className="pf-bar">
                             <span className="pf-dots" aria-hidden="true">
@@ -480,12 +553,17 @@ export const Portfolio = () => {
                           <span className="pf-glint" aria-hidden="true" />
                         </div>
 
-                        {/* back: only the front card needs one */}
                         {top && (
-                          <div className="pf-face pf-back" aria-hidden={!flipped}>
+                          <div
+                            className="pf-face pf-back"
+                            aria-hidden={!flipped}
+                          >
                             <h3>Under the hood</h3>
                             <p className="pf-sub">{q.title}</p>
-                            <div className={`pf-trk${step >= 0 ? " is-run" : ""}`} style={{ "--p": POS[Math.max(step, 0)] }}>
+                            <div
+                              className={`pf-trk${step >= 0 ? " is-run" : ""}`}
+                              style={{ "--p": POS[Math.max(step, 0)] }}
+                            >
                               <div className="pf-vr">
                                 <i />
                               </div>
@@ -512,11 +590,19 @@ export const Portfolio = () => {
                               {step >= 0 ? SAYS[step] : IDLE}
                             </p>
                             <div className="pf-backbtns">
-                              <button type="button" tabIndex={flipped ? 0 : -1} onClick={run}>
+                              <button
+                                type="button"
+                                tabIndex={flipped ? 0 : -1}
+                                onClick={run}
+                              >
                                 <PiPlay aria-hidden="true" />
                                 Watch it work
                               </button>
-                              <button type="button" tabIndex={flipped ? 0 : -1} onClick={flip}>
+                              <button
+                                type="button"
+                                tabIndex={flipped ? 0 : -1}
+                                onClick={flip}
+                              >
                                 <PiArrowUUpLeft aria-hidden="true" />
                                 Flip back
                               </button>
@@ -531,14 +617,24 @@ export const Portfolio = () => {
             </div>
 
             <div className="pf-ctrl">
-              <button type="button" className="pf-nav" onClick={back} aria-label="Previous card">
+              <button
+                type="button"
+                className="pf-nav"
+                onClick={back}
+                aria-label="Previous card"
+              >
                 <Arrow dir={-1} />
               </button>
               <button type="button" className="pf-btn solid" onClick={flip}>
                 <PiFlipHorizontal aria-hidden="true" />
                 {flipped ? "Flip it back" : "Show me the guts"}
               </button>
-              <button type="button" className="pf-nav" onClick={() => deal(1)} aria-label="Next card">
+              <button
+                type="button"
+                className="pf-nav"
+                onClick={() => deal(1)}
+                aria-label="Next card"
+              >
                 <Arrow dir={1} />
               </button>
               <button type="button" className="pf-btn" onClick={shuffle}>
@@ -546,10 +642,11 @@ export const Portfolio = () => {
                 Shuffle
               </button>
             </div>
-            <p className="pf-hint">Drag the reel, tap a card. It&rsquo;s very flippable.</p>
+            <p className="pf-hint">
+              Drag the reel, tap a card. It&rsquo;s very flippable.
+            </p>
           </div>
 
-          {/* the plate under the reel: always about the card in front */}
           <section className="pf-plate" aria-label={`About ${p.title}`}>
             <div className="pf-plate-no" aria-hidden="true">
               <b key={`pn${p.id}`}>{pad(cur)}</b>
@@ -569,12 +666,17 @@ export const Portfolio = () => {
                       <li key={t} className={`l${k}`} title={LAYERS[k].short}>
                         {t}
                       </li>
-                    ))
+                    )),
                   )}
                 </ul>
               )}
               <div className="pf-actions">
-                <a className="pf-go" href={p.link} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="pf-go"
+                  href={p.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   View project
                   <PiArrowUpRight aria-hidden="true" />
                 </a>
@@ -610,7 +712,6 @@ export const Portfolio = () => {
             </ul>
           </section>
 
-          {/* a small game: sort the tech chips and rebuild the front card's screenshot */}
           <StackRush project={p} index={cur} total={n} onNext={() => deal(1)} />
         </Container>
       </div>

@@ -1,4 +1,29 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { BrowserRouter as Router, useLocation } from "react-router-dom";
 import AppRoutes from "./routes";
@@ -7,15 +32,8 @@ import Headermain from "../header";
 import Loader from "../Loader/Loader";
 import "./App.css";
 
-// The loader now decides for itself when it is finished: it waits for Nova's last line,
-// lets the name form and hold, fades out, and then calls onEnter. App.js no longer hides it
-// on a timer (that is what was cutting Nova off at about 15 seconds).
-// SAFETY_MS only exists so a broken loader can never trap the visitor on the loading screen.
 const SAFETY_MS = 120000;
 
-// Remembers that the loader has already played in this browser tab.
-// Swap sessionStorage for localStorage if you want it once per visitor, ever.
-// While testing, open a new tab (or clear this key) to see the loader again.
 const LOADER_KEY = "loader-seen";
 
 const loaderSeen = () => {
@@ -26,17 +44,13 @@ const loaderSeen = () => {
   }
 };
 
-/* ---------- ready = the Loader said it is finished (onEnter) ---------- */
 function useReady() {
-  // already played once in this tab? then start ready, no loader
   const [ready, setReady] = useState(loaderSeen);
 
   const finish = useCallback(() => {
     try {
       sessionStorage.setItem(LOADER_KEY, "1");
-    } catch {
-      /* storage can be blocked; the loader just plays again */
-    }
+    } catch {}
     setReady(true);
   }, []);
 
@@ -49,7 +63,6 @@ function useReady() {
   return [ready, finish];
 }
 
-/* ---------- thin reading-progress bar along the top edge ---------- */
 function ScrollProgress({ watch }) {
   const ref = useRef(null);
 
@@ -85,10 +98,6 @@ function ScrollProgress({ watch }) {
   );
 }
 
-/* ---------- global neumorphic cursor (transparent) ---------- */
-// All cursor styling lives here, so no separate CSS file is needed.
-// The ring has no fill, so content underneath stays visible; only the
-// neumorphic shadows and a thin rim are drawn.
 const CURSOR_CSS = `
 .nm-root{
   --nm-bg:#e0e5ec; --nm-hi:#e8edf4; --nm-lo:#d4dae3;
@@ -111,7 +120,6 @@ body.has-cursor, body.has-cursor *{cursor:none !important}
 
 .nm-ringpos,.nm-dotpos{position:fixed; left:0; top:0; will-change:transform}
 
-/* the neumorphic ring: see-through, shadows and rim only */
 .nm-ring{
   position:absolute; left:0; top:0;
   width:38px; height:38px; border-radius:50%;
@@ -129,7 +137,6 @@ body.has-cursor, body.has-cursor *{cursor:none !important}
              box-shadow .2s ease;
 }
 
-/* centre dot: a tiny glowing accent bead */
 .nm-dot{
   position:absolute; left:0; top:0; display:block;
   width:8px; height:8px; border-radius:50%;
@@ -139,7 +146,6 @@ body.has-cursor, body.has-cursor *{cursor:none !important}
   transition:transform .2s ease, opacity .2s ease;
 }
 
-/* modes */
 .nm-root.is-morph .nm-ring{
   background:transparent;
   box-shadow:
@@ -155,7 +161,6 @@ body.has-cursor, body.has-cursor *{cursor:none !important}
 }
 .nm-root.is-text .nm-dot{opacity:0}
 
-/* press: the surface sinks in, still transparent */
 .nm-root.is-press .nm-ring{
   background:transparent;
   box-shadow:
@@ -164,7 +169,6 @@ body.has-cursor, body.has-cursor *{cursor:none !important}
 }
 .nm-root.is-press .nm-dot{transform:translate(-50%,-50%) scale(1.5)}
 
-/* click ripple: an expanding soft embossed ring */
 .nm-ripples{position:absolute; inset:0; overflow:hidden}
 .nm-ripple{
   position:fixed; width:24px; height:24px; margin:-12px 0 0 -12px;
@@ -181,12 +185,10 @@ body.has-cursor, body.has-cursor *{cursor:none !important}
 }
 `;
 
-// Things the ring wraps itself around, like a pointer on a touch-style OS
 const MORPH =
   'a[href], button, [role="button"], [role="tab"], summary, select, label[for], ' +
   'input[type="submit"], input[type="button"], input[type="checkbox"], ' +
   'input[type="radio"], .btn, .pebble, [data-cursor="link"]';
-// Writing surfaces: the ring becomes a text caret
 const TEXT =
   'input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), ' +
   'textarea, [contenteditable="true"]';
@@ -202,7 +204,9 @@ function Cursor() {
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     const root = rootRef.current;
     const dot = dotRef.current;
@@ -230,7 +234,8 @@ function Cursor() {
         mode = next;
       }
       target = next === "morph" ? el : null;
-      if (target) radius = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 10;
+      if (target)
+        radius = parseFloat(getComputedStyle(target).borderTopLeftRadius) || 10;
     };
 
     const step = () => {
@@ -244,7 +249,7 @@ function Cursor() {
         const h = b.height + 10;
         const cx = b.left + b.width / 2;
         const cy = b.top + b.height / 2;
-        tx = cx + (m.x - cx) * 0.14; // a slight pull toward the pointer
+        tx = cx + (m.x - cx) * 0.14;
         ty = cy + (m.y - cy) * 0.14;
         k = reduce ? 1 : 0.3;
         ring.style.width = `${w.toFixed(1)}px`;
@@ -258,8 +263,9 @@ function Cursor() {
       r.y += (ty - r.y) * k;
       ringPos.style.transform = `translate3d(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px, 0)`;
 
-      // liquid stretch: the ring elongates along the direction it is catching up from
-      let sx = 1, sy = 1, rot = 0;
+      let sx = 1,
+        sy = 1,
+        rot = 0;
       if (mode === "idle" && !reduce) {
         const dx = m.x - r.x;
         const dy = m.y - r.y;
@@ -299,7 +305,6 @@ function Cursor() {
       if (t.closest(TEXT)) setMode("text");
       else if (mo) {
         const b = mo.getBoundingClientRect();
-        // only small controls get wrapped; anything bigger keeps the normal small ring
         if (b.width > 280 || b.height > 90) setMode("idle");
         else setMode("morph", mo);
       } else setMode("idle");
@@ -354,7 +359,6 @@ function Cursor() {
   );
 }
 
-/* ---------- everything that needs to know the current route ---------- */
 function Shell() {
   const [ready, finishLoader] = useReady();
   const { pathname } = useLocation();
@@ -365,7 +369,6 @@ function Shell() {
 
   return (
     <>
-      {/* One global cursor for every route, including during the loader. */}
       <Cursor />
 
       {!ready ? (
@@ -377,7 +380,6 @@ function Shell() {
           </a>
           <ScrollProgress watch={pathname} />
 
-          {/* One curtain lifts after the loader and on every page change. */}
           <div key={pathname} className="route-curtain" aria-hidden="true" />
 
           <Headermain />

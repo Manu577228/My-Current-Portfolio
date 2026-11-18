@@ -1,20 +1,32 @@
-/* ==========================================================
-   PROJECTS: Nova, the curator bar. Imported by NovaDeck.jsx.
-   Lives inside .pf-page, so it uses --ink, --muted, --line,
-   --glass, --glass-2, --inv and --inv-ink from there.
-   Prefix nv-pf- so it never clashes with the other Nova pieces.
-
-   Layout:  [ orb ]  [ name row + speech bubble ]  [ play + voice ]
-   The root also carries a state class from NovaDeck.jsx:
-     is-idle | is-playing | is-paused   (+ has-voice when voice is on)
-   Those only drive visuals here: the ring spins, the bars dance,
-   the border glows. All voice and text logic stays in the JSX.
-   ========================================================== */
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 .nv-pf {
-  --nv-a: 43, 196, 168; /* Home teal */
-  --nv-b: 79, 227, 200; /* mint, same as Nova's face glow */
-  --nv-c: 214, 140, 70; /* warm clay, the Home glow */
+  --nv-a: 43, 196, 168;
+  --nv-b: 79, 227, 200;
+  --nv-c: 214, 140, 70;
   position: relative;
   isolation: isolate;
   z-index: 2;
@@ -28,18 +40,27 @@
   border-radius: 34px;
   color: var(--ink);
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(var(--nv-a), 0.16), transparent 55%),
-    radial-gradient(90% 120% at 100% 100%, rgba(var(--nv-c), 0.14), transparent 60%),
+    radial-gradient(
+      120% 140% at 0% 0%,
+      rgba(var(--nv-a), 0.16),
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 120% at 100% 100%,
+      rgba(var(--nv-c), 0.14),
+      transparent 60%
+    ),
     linear-gradient(140deg, var(--glass-2), var(--glass));
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   backdrop-filter: blur(22px) saturate(150%);
   box-shadow:
     inset 0 1px 0 var(--glass-2),
     0 28px 50px -34px rgba(0, 0, 0, 0.55);
-  transition: box-shadow 0.5s ease, border-color 0.5s ease;
+  transition:
+    box-shadow 0.5s ease,
+    border-color 0.5s ease;
 }
 
-/* a thin gradient edge that wakes up while she talks */
 .nv-pf::before {
   content: "";
   position: absolute;
@@ -55,9 +76,13 @@
     rgba(var(--nv-a), 0.9)
   );
   background-size: 220% 100%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
   opacity: 0.38;
   transition: opacity 0.5s ease;
   pointer-events: none;
@@ -74,7 +99,6 @@
   animation: nv-pf-edge 5s linear infinite;
 }
 
-/* ---------- orb: Nova's face with a ring around it ---------- */
 .nv-pf-orb {
   position: relative;
   flex: 0 0 auto;
@@ -93,9 +117,13 @@
     rgb(var(--nv-c)),
     rgb(var(--nv-a))
   );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
   opacity: 0.42;
   transition: opacity 0.4s ease;
   pointer-events: none;
@@ -110,7 +138,6 @@
   opacity: 0.7;
 }
 
-/* a tiny spark on the rim: "tap me for another comment" */
 .nv-pf-orb::after {
   content: "\2726";
   position: absolute;
@@ -139,11 +166,20 @@
   border: 1px solid rgba(var(--face-glow), 0.4);
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 34%, rgba(var(--face-glow), 0.28), transparent 62%),
-    radial-gradient(circle at 50% 100%, rgba(30, 150, 130, 0.3), transparent 70%),
+    radial-gradient(
+      circle at 50% 34%,
+      rgba(var(--face-glow), 0.28),
+      transparent 62%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(30, 150, 130, 0.3),
+      transparent 70%
+    ),
     rgba(43, 33, 25, 0.7);
   box-shadow:
-    0 0 calc(6px + var(--lvl) * 26px) rgba(var(--face-glow), calc(0.18 + var(--lvl) * 0.3)),
+    0 0 calc(6px + var(--lvl) * 26px)
+      rgba(var(--face-glow), calc(0.18 + var(--lvl) * 0.3)),
     inset 0 0 14px rgba(var(--face-glow), 0.14);
   cursor: pointer;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -154,11 +190,20 @@
   --face-glow: 190, 150, 210;
   border-color: rgba(120, 80, 150, 0.35);
   background:
-    radial-gradient(circle at 50% 34%, rgba(255, 224, 205, 0.9), transparent 64%),
-    radial-gradient(circle at 50% 100%, rgba(190, 160, 225, 0.5), transparent 70%),
+    radial-gradient(
+      circle at 50% 34%,
+      rgba(255, 224, 205, 0.9),
+      transparent 64%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(190, 160, 225, 0.5),
+      transparent 70%
+    ),
     rgba(250, 244, 252, 0.9);
   box-shadow:
-    0 0 calc(4px + var(--lvl) * 20px) rgba(var(--face-glow), calc(0.2 + var(--lvl) * 0.3)),
+    0 0 calc(4px + var(--lvl) * 20px)
+      rgba(var(--face-glow), calc(0.2 + var(--lvl) * 0.3)),
     inset 0 0 12px rgba(190, 150, 210, 0.2);
 }
 
@@ -174,7 +219,6 @@
   overflow: hidden;
 }
 
-/* ---------- text ---------- */
 .nv-pf-body {
   flex: 1 1 auto;
   min-width: 0;
@@ -203,7 +247,6 @@
   color: var(--muted);
 }
 
-/* card counter chip: 03 / 12 */
 .nv-pf-count {
   display: inline-flex;
   align-items: baseline;
@@ -227,7 +270,6 @@
   opacity: 0.45;
 }
 
-/* equaliser: only visible while she speaks, never shifts the layout */
 .nv-pf-live {
   display: inline-flex;
   align-items: center;
@@ -257,15 +299,25 @@
   animation: nv-pf-eq 0.9s ease-in-out infinite;
 }
 
-.nv-pf-live i:nth-child(2) { animation-delay: 0.12s; }
-.nv-pf-live i:nth-child(3) { animation-delay: 0.26s; }
-.nv-pf-live i:nth-child(4) { animation-delay: 0.08s; }
-.nv-pf-live i:nth-child(5) { animation-delay: 0.2s; }
+.nv-pf-live i:nth-child(2) {
+  animation-delay: 0.12s;
+}
 
-/* the speech bubble: its top-left corner points back at the orb */
+.nv-pf-live i:nth-child(3) {
+  animation-delay: 0.26s;
+}
+
+.nv-pf-live i:nth-child(4) {
+  animation-delay: 0.08s;
+}
+
+.nv-pf-live i:nth-child(5) {
+  animation-delay: 0.2s;
+}
+
 .nv-pf-line {
   position: relative;
-  min-height: calc(2.8em + 1.1rem); /* two lines reserved, so the bar does not jump */
+  min-height: calc(2.8em + 1.1rem);
   margin: 0.5rem 0 0;
   padding: 0.55rem 0.9rem 0.55rem 1.05rem;
   border: 1px solid var(--line);
@@ -289,7 +341,6 @@
   opacity: 0.85;
 }
 
-/* ---------- buttons ---------- */
 .nv-pf-btns {
   display: flex;
   flex: 0 0 auto;
@@ -311,12 +362,15 @@
   color: var(--ink);
   font-size: 1.05rem;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
-    transform 0.2s ease, box-shadow 0.3s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* play: always the solid, primary button */
 .nv-pf-play {
   width: 3rem;
   height: 3rem;
@@ -331,7 +385,6 @@
   animation: nv-pf-beat 1.6s ease-out infinite;
 }
 
-/* voice: a pill with a label, tinted when on */
 .nv-pf-voice {
   padding: 0 0.95rem 0 0.8rem;
 }
@@ -345,7 +398,11 @@
 
 .nv-pf-voice.is-on {
   border-color: rgba(var(--nv-b), 0.7);
-  background: linear-gradient(135deg, rgba(var(--nv-a), 0.35), rgba(var(--nv-b), 0.35));
+  background: linear-gradient(
+    135deg,
+    rgba(var(--nv-a), 0.35),
+    rgba(var(--nv-b), 0.35)
+  );
   color: var(--ink);
 }
 
@@ -377,32 +434,55 @@
   }
 }
 
-/* ---------- keyframes ---------- */
 @keyframes nv-pf-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes nv-pf-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes nv-pf-edge {
-  to { background-position: -220% 0; }
+  to {
+    background-position: -220% 0;
+  }
 }
 
 @keyframes nv-pf-eq {
-  0%, 100% { transform: scaleY(0.25); }
-  50%      { transform: scaleY(1); }
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
 }
 
 @keyframes nv-pf-beat {
-  0%   { box-shadow: 0 0 0 0 rgba(var(--nv-b), 0.55); }
-  70%  { box-shadow: 0 0 0 11px rgba(var(--nv-b), 0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--nv-b), 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--nv-b), 0.55);
+  }
+
+  70% {
+    box-shadow: 0 0 0 11px rgba(var(--nv-b), 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--nv-b), 0);
+  }
 }
 
-/* ---------- phones: same row, icon-only buttons stacked ---------- */
 @media (max-width: 620px) {
   .nv-pf {
     gap: 0.7rem;
@@ -435,7 +515,7 @@
   }
 
   .nv-pf-line {
-    min-height: calc(4.2em + 1rem); /* up to three lines on a narrow screen */
+    min-height: calc(4.2em + 1rem);
     padding: 0.5rem 0.7rem 0.5rem 0.95rem;
     font-size: 0.84rem;
   }
@@ -479,46 +559,143 @@
     transition: none;
   }
 }
-/* Compact inline liquid-glass toolbar: no absolute positioning or page overlap. */
+
 .pf-page .nv-pf {
   width: min(100%, 42rem);
   max-width: 100%;
   min-width: 0;
   min-height: 5.5rem;
-  gap: .75rem;
-  padding: .65rem .85rem;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
   margin: 0 auto 1.3rem;
   border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.65);
-  background: linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 55%,rgba(255,255,255,.19));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.07) 55%,
+    rgba(255, 255, 255, 0.19)
+  );
   -webkit-backdrop-filter: blur(28px) saturate(175%);
   backdrop-filter: blur(28px) saturate(175%);
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.75), inset 0 -1px rgba(255,255,255,.18), 0 12px 32px rgba(0,0,0,.12), 0 0 16px rgba(43,196,168,.09);
-}
-.pf-page .nv-pf.is-playing { box-shadow: inset 0 1px 1px rgba(255,255,255,.75), 0 12px 32px rgba(0,0,0,.14), 0 0 20px rgba(43,196,168,.25); }
-.pf-page .nv-pf-orb { width: 4.1rem; height: 4.1rem; }
-.pf-page .nv-pf-body { flex: 1 1 0; min-width: 0; }
-.pf-page .nv-pf-name { flex-wrap: nowrap; gap: .4rem; min-width: 0; }
-.pf-page .nv-pf-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pf-page .nv-pf-line { min-height: 0; margin: .3rem 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: .83rem; line-height: 1.35; overflow-wrap: anywhere; }
-.pf-page .nv-pf-line::before { display: none; }
-.pf-page .nv-pf-btns { gap: .35rem; }
-.pf-page .nv-pf-b { width: 2.35rem; min-width: 2.35rem; height: 2.35rem; padding: 0; border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.13); box-shadow: inset 0 1px rgba(255,255,255,.45); color: var(--ink); }
-.pf-page .nv-pf-play { background: rgba(43,196,168,.18); }
-.pf-page .nv-pf-b-t { display: none; }
-@media(max-width:620px) {
-  .pf-page .nv-pf { border-radius: 24px; padding: .65rem; gap: .55rem; align-items: center; }
-  .pf-page .nv-pf-orb { width: 3rem; height: 3rem; }
-  .pf-page .nv-pf-name { flex-wrap: wrap; }
-  .pf-page .nv-pf-name small { display: none; }
-  .pf-page .nv-pf-count { font-size: .6rem; padding: .15rem .35rem; }
-  .pf-page .nv-pf-line { font-size: .76rem; line-height: 1.35; }
-  .pf-page .nv-pf-btns { flex-direction: column; }
-  .pf-page .nv-pf-b { width: 2rem; min-width: 2rem; height: 2rem; font-size: .9rem; }
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    inset 0 -1px rgba(255, 255, 255, 0.18),
+    0 12px 32px rgba(0, 0, 0, 0.12),
+    0 0 16px rgba(43, 196, 168, 0.09);
 }
 
+.pf-page .nv-pf.is-playing {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    0 12px 32px rgba(0, 0, 0, 0.14),
+    0 0 20px rgba(43, 196, 168, 0.25);
+}
 
-/* LIQUID GLASS — Projects Nova. Scoped overrides; no fixed/absolute page overlay. */
+.pf-page .nv-pf-orb {
+  width: 4.1rem;
+  height: 4.1rem;
+}
+
+.pf-page .nv-pf-body {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.pf-page .nv-pf-name {
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.pf-page .nv-pf-name small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-page .nv-pf-line {
+  min-height: 0;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.83rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.pf-page .nv-pf-line::before {
+  display: none;
+}
+
+.pf-page .nv-pf-btns {
+  gap: 0.35rem;
+}
+
+.pf-page .nv-pf-b {
+  width: 2.35rem;
+  min-width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.45);
+  color: var(--ink);
+}
+
+.pf-page .nv-pf-play {
+  background: rgba(43, 196, 168, 0.18);
+}
+
+.pf-page .nv-pf-b-t {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .pf-page .nv-pf {
+    border-radius: 24px;
+    padding: 0.65rem;
+    gap: 0.55rem;
+    align-items: center;
+  }
+
+  .pf-page .nv-pf-orb {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .pf-page .nv-pf-name {
+    flex-wrap: wrap;
+  }
+
+  .pf-page .nv-pf-name small {
+    display: none;
+  }
+
+  .pf-page .nv-pf-count {
+    font-size: 0.6rem;
+    padding: 0.15rem 0.35rem;
+  }
+
+  .pf-page .nv-pf-line {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .pf-page .nv-pf-btns {
+    flex-direction: column;
+  }
+
+  .pf-page .nv-pf-b {
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    font-size: 0.9rem;
+  }
+}
+
 .pf-page .nv-pf {
   position: relative;
   isolation: isolate;
@@ -530,29 +707,49 @@
   padding: 15px 17px 15px 86px;
   gap: 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.68);
-  background: linear-gradient(125deg,rgba(255,173,221,.15),rgba(180,209,223,.12) 43%,rgba(66,235,218,.15)),rgba(145,155,165,.14);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 173, 221, 0.15),
+      rgba(180, 209, 223, 0.12) 43%,
+      rgba(66, 235, 218, 0.15)
+    ),
+    rgba(145, 155, 165, 0.14);
   -webkit-backdrop-filter: blur(34px) saturate(185%);
   backdrop-filter: blur(34px) saturate(185%);
-  box-shadow: inset 0 2px 2px rgba(255,255,255,.62), inset 0 -1px 0 rgba(255,255,255,.28), 0 12px 28px rgba(0,0,0,.13), 0 0 16px rgba(43,196,168,.12);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 28px rgba(0, 0, 0, 0.13),
+    0 0 16px rgba(43, 196, 168, 0.12);
   color: var(--ink);
 }
+
 .pf-page .nv-pf::before {
   z-index: 0;
   inset: -1px;
-  opacity: .85;
-  background: linear-gradient(105deg,rgba(255,127,199,.85),rgba(255,255,255,.82) 28%,rgba(58,239,228,.85) 75%,rgba(255,130,201,.8));
+  opacity: 0.85;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 127, 199, 0.85),
+    rgba(255, 255, 255, 0.82) 28%,
+    rgba(58, 239, 228, 0.85) 75%,
+    rgba(255, 130, 201, 0.8)
+  );
   animation: none;
 }
+
 .pf-page .nv-pf::after {
   content: "";
   position: absolute;
   inset: 4px 7px auto 7px;
   height: 30%;
   border-radius: 999px 999px 50% 50%;
-  background: linear-gradient(to bottom,rgba(255,255,255,.2),transparent);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
   pointer-events: none;
 }
+
 .pf-page .nv-pf-orb {
   position: absolute;
   z-index: 2;
@@ -563,64 +760,218 @@
   transform: translateY(-50%);
   border-radius: 50%;
   padding: 4px;
-  background: linear-gradient(135deg,rgba(255,181,223,.55),rgba(255,255,255,.35),rgba(48,235,235,.5));
-  box-shadow: 0 0 0 1px rgba(255,255,255,.7), 0 0 22px rgba(255,112,188,.24), 0 0 24px rgba(43,222,225,.22);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 181, 223, 0.55),
+    rgba(255, 255, 255, 0.35),
+    rgba(48, 235, 235, 0.5)
+  );
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 0 22px rgba(255, 112, 188, 0.24),
+    0 0 24px rgba(43, 222, 225, 0.22);
 }
-.pf-page .nv-pf-ring { inset: -3px; opacity: .8; }
-.pf-page .nv-pf-face { width:100%;height:100%;border-radius:50%;background:rgba(255,255,255,.12);overflow:hidden; }
-.pf-page .nv-pf-body { position:relative;z-index:1;min-width:0;flex:1 1 auto; }
-.pf-page .nv-pf-name { gap: .4rem; align-items:center; }
-.pf-page .nv-pf-name b { font:700 .84rem/1.1 "Hanken Grotesk",system-ui,sans-serif; }
-.pf-page .nv-pf-name small { font-size:.69rem; }
-.pf-page .nv-pf-count { font-size:.58rem; padding:.12rem .35rem; }
-.pf-page .nv-pf-live { opacity:1; margin-left: .35rem; height: 17px; }
-.pf-page .nv-pf-live i { background: #2cebe0; box-shadow:0 0 7px rgba(44,235,224,.8); }
+
+.pf-page .nv-pf-ring {
+  inset: -3px;
+  opacity: 0.8;
+}
+
+.pf-page .nv-pf-face {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.pf-page .nv-pf-body {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pf-page .nv-pf-name {
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.pf-page .nv-pf-name b {
+  font:
+    700 0.84rem/1.1 "Hanken Grotesk",
+    system-ui,
+    sans-serif;
+}
+
+.pf-page .nv-pf-name small {
+  font-size: 0.69rem;
+}
+
+.pf-page .nv-pf-count {
+  font-size: 0.58rem;
+  padding: 0.12rem 0.35rem;
+}
+
+.pf-page .nv-pf-live {
+  opacity: 1;
+  margin-left: 0.35rem;
+  height: 17px;
+}
+
+.pf-page .nv-pf-live i {
+  background: #2cebe0;
+  box-shadow: 0 0 7px rgba(44, 235, 224, 0.8);
+}
+
 .pf-page .nv-pf-line {
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   min-height: 2.6em;
   margin: 7px 0 7px;
-  padding:0;
-  border:0;
-  background:none;
-  font-size:clamp(.74rem,1.4vw,.89rem);
-  font-weight:500;
-  line-height:1.3;
-  overflow-wrap:anywhere;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: clamp(0.74rem, 1.4vw, 0.89rem);
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
-.pf-page .nv-pf-line::before { display:none; }
-.pf-page .nv-pf-light-rail { height:5px;width:100%;border-radius:999px;overflow:hidden;background:rgba(130,145,150,.25); }
-.pf-page .nv-pf-light-rail span { display:block;width:36%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#17d6d0,#a2fff6);box-shadow:0 0 12px #20eee4;opacity:.35;transition:opacity .25s; }
-.pf-page .nv-pf.is-playing .nv-pf-light-rail span { opacity:1;animation:nv-pf-glide 3.5s ease-in-out infinite alternate; }
-@keyframes nv-pf-glide { from { transform:translateX(0); } to { transform:translateX(170%); } }
-.pf-page .nv-pf-btns { position:relative;z-index:1;flex:0 0 auto;display:flex;flex-direction:row;gap:7px; }
-.pf-page .nv-pf-b,.pf-page .nv-pf-play {
-  display:grid;place-items:center;
-  width:36px;min-width:36px;height:36px;
-  padding:0;
-  border-radius:50%;
-  border:1px solid rgba(255,255,255,.6);
-  background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(170,185,190,.16));
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 3px 8px rgba(0,0,0,.09);
-  color:var(--ink);font-size:1rem;
-}
-.pf-page .nv-pf-b-t { display:none; }
-@media(max-width:620px) {
-  .pf-page .nv-pf { width:calc(100% - 12px);min-height:100px;margin:1rem auto 1.5rem;padding:12px 10px 12px 61px;gap:7px;border-radius:29px; }
-  .pf-page .nv-pf-orb { width:72px;height:72px;left:-9px; }
-  .pf-page .nv-pf-name small,.pf-page .nv-pf-count { display:none; }
-  .pf-page .nv-pf-name b { font-size:.78rem; }
-  .pf-page .nv-pf-live { display:inline-flex;height:13px; }
-  .pf-page .nv-pf-line { font-size:.7rem;line-height:1.25;min-height:2.5em;margin:5px 0; }
-  .pf-page .nv-pf-btns { flex-direction:column;gap:5px; }
-  .pf-page .nv-pf-b,.pf-page .nv-pf-play { width:29px;min-width:29px;height:29px;font-size:.8rem; }
-}
-@media(prefers-reduced-motion:reduce){.pf-page .nv-pf.is-playing .nv-pf-light-rail span{animation:none;}}
 
-/* Portrait-safe responsive liquid glass layout: final overrides. */
+.pf-page .nv-pf-line::before {
+  display: none;
+}
+
+.pf-page .nv-pf-light-rail {
+  height: 5px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(130, 145, 150, 0.25);
+}
+
+.pf-page .nv-pf-light-rail span {
+  display: block;
+  width: 36%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #17d6d0, #a2fff6);
+  box-shadow: 0 0 12px #20eee4;
+  opacity: 0.35;
+  transition: opacity 0.25s;
+}
+
+.pf-page .nv-pf.is-playing .nv-pf-light-rail span {
+  opacity: 1;
+  animation: nv-pf-glide 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes nv-pf-glide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(170%);
+  }
+}
+
+.pf-page .nv-pf-btns {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: row;
+  gap: 7px;
+}
+
+.pf-page .nv-pf-b,
+.pf-page .nv-pf-play {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.32),
+    rgba(170, 185, 190, 0.16)
+  );
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    0 3px 8px rgba(0, 0, 0, 0.09);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.pf-page .nv-pf-b-t {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .pf-page .nv-pf {
+    width: calc(100% - 12px);
+    min-height: 100px;
+    margin: 1rem auto 1.5rem;
+    padding: 12px 10px 12px 61px;
+    gap: 7px;
+    border-radius: 29px;
+  }
+
+  .pf-page .nv-pf-orb {
+    width: 72px;
+    height: 72px;
+    left: -9px;
+  }
+
+  .pf-page .nv-pf-name small,
+  .pf-page .nv-pf-count {
+    display: none;
+  }
+
+  .pf-page .nv-pf-name b {
+    font-size: 0.78rem;
+  }
+
+  .pf-page .nv-pf-live {
+    display: inline-flex;
+    height: 13px;
+  }
+
+  .pf-page .nv-pf-line {
+    font-size: 0.7rem;
+    line-height: 1.25;
+    min-height: 2.5em;
+    margin: 5px 0;
+  }
+
+  .pf-page .nv-pf-btns {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .pf-page .nv-pf-b,
+  .pf-page .nv-pf-play {
+    width: 29px;
+    min-width: 29px;
+    height: 29px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-page .nv-pf.is-playing .nv-pf-light-rail span {
+    animation: none;
+  }
+}
+
 .pf-page .nv-pf {
   box-sizing: border-box;
   display: grid;
@@ -632,16 +983,30 @@
   padding: 14px 17px 14px 116px;
   overflow: visible;
 }
+
 .pf-page .nv-pf-orb {
   left: 0;
   width: 106px;
   height: 106px;
   box-sizing: border-box;
 }
+
 .pf-page .nv-pf-face,
-.pf-page .nv-pf-cv { overflow: hidden; border-radius: 50%; }
-.pf-page .nv-pf-body { min-width: 0; width: 100%; }
-.pf-page .nv-pf-name { min-width: 0; flex-wrap: wrap; }
+.pf-page .nv-pf-cv {
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.pf-page .nv-pf-body {
+  min-width: 0;
+  width: 100%;
+}
+
+.pf-page .nv-pf-name {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
 .pf-page .nv-pf-line {
   display: block;
   -webkit-line-clamp: unset;
@@ -651,7 +1016,12 @@
   min-height: 0;
   max-width: 100%;
 }
-.pf-page .nv-pf-btns { min-width: 0; align-self: center; }
+
+.pf-page .nv-pf-btns {
+  min-width: 0;
+  align-self: center;
+}
+
 @media (max-width: 620px) {
   .pf-page .nv-pf {
     width: 100%;
@@ -661,33 +1031,70 @@
     gap: 7px;
     border-radius: 30px;
   }
-  .pf-page .nv-pf-orb { left: 2px; width: 76px; height: 76px; }
-  .pf-page .nv-pf-line { font-size: .72rem; line-height: 1.35; }
-  .pf-page .nv-pf-btns { flex-direction: column; }
-}
-@media (max-width: 360px) {
-  .pf-page .nv-pf { padding-left: 70px; padding-right: 7px; gap: 5px; }
-  .pf-page .nv-pf-orb { width: 64px; height: 64px; }
-  .pf-page .nv-pf-line { font-size: .68rem; }
-  .pf-page .nv-pf-b, .pf-page .nv-pf-play { width: 27px; min-width: 27px; height: 27px; }
+
+  .pf-page .nv-pf-orb {
+    left: 2px;
+    width: 76px;
+    height: 76px;
+  }
+
+  .pf-page .nv-pf-line {
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .pf-page .nv-pf-btns {
+    flex-direction: column;
+  }
 }
 
-/* ==========================================================
-   Lip-sync additions (NovaDeck.jsx + novaLipSync.js)
-   - karaoke caption: the word she is saying lights up
-   - equaliser bars show her real voice spectrum (JS sets their height)
-   - the rail under the text is now a true progress bar
-   ========================================================== */
+@media (max-width: 360px) {
+  .pf-page .nv-pf {
+    padding-left: 70px;
+    padding-right: 7px;
+    gap: 5px;
+  }
+
+  .pf-page .nv-pf-orb {
+    width: 64px;
+    height: 64px;
+  }
+
+  .pf-page .nv-pf-line {
+    font-size: 0.68rem;
+  }
+
+  .pf-page .nv-pf-b,
+  .pf-page .nv-pf-play {
+    width: 27px;
+    min-width: 27px;
+    height: 27px;
+  }
+}
+
 .nv-pf-line .nv-w {
-  transition: opacity 0.18s ease, text-shadow 0.18s ease, background-size 0.18s ease;
+  transition:
+    opacity 0.18s ease,
+    text-shadow 0.18s ease,
+    background-size 0.18s ease;
   border-radius: 3px;
 }
-.nv-pf-line.is-reading .nv-w { opacity: 0.5; }
-.nv-pf-line.is-reading .nv-w.is-said { opacity: 0.92; }
+
+.nv-pf-line.is-reading .nv-w {
+  opacity: 0.5;
+}
+
+.nv-pf-line.is-reading .nv-w.is-said {
+  opacity: 0.92;
+}
+
 .nv-pf-line.is-reading .nv-w.is-now {
   opacity: 1;
   text-shadow: 0 0 14px rgba(var(--nv-b), 0.6);
-  background: linear-gradient(rgba(var(--nv-b), 0) 62%, rgba(var(--nv-b), 0.42) 62%);
+  background: linear-gradient(
+    rgba(var(--nv-b), 0) 62%,
+    rgba(var(--nv-b), 0.42) 62%
+  );
 }
 
 .pf-page .nv-pf.is-playing .nv-pf-live i {
@@ -702,11 +1109,18 @@
   width: calc(var(--nv-p, 0) * 100%);
   min-width: 5px;
   opacity: 1;
-  transition: width 0.12s linear, opacity 0.25s;
+  transition:
+    width 0.12s linear,
+    opacity 0.25s;
 }
-.pf-page .nv-pf.is-paused .nv-pf-light-rail span { opacity: 0.55; }
+
+.pf-page .nv-pf.is-paused .nv-pf-light-rail span {
+  opacity: 0.55;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .nv-pf-line .nv-w,
-  .pf-page .nv-pf.is-playing .nv-pf-light-rail span { transition: none; }
+  .pf-page .nv-pf.is-playing .nv-pf-light-rail span {
+    transition: none;
+  }
 }

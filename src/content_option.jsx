@@ -1,3 +1,28 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 const logotext = "Manu Bharadwaj";
 
 const meta = {
@@ -31,7 +56,7 @@ const dataabout = {
     "I’m a software engineer who likes systems that scale and APIs that stay fast under heavy traffic. Authentication should keep the wrong people out and the right ones in. I care about backend performance and resilient code. I ship software that survives contact with real users, the most creative test suite ever built.\n\n" +
     "I also make videos. My YouTube channel covers DSA, competitive programming, programming languages, and full-stack projects. It turns out that explaining recursion is the best way to understand recursion.\n\n" +
     "Away from the keyboard, I read books and sing, usually not at the same time. The fuel is sapota and apple milkshakes, in rotation.\n\n" +
-    "The short version: I write code, create content, and have stories waiting to become books. I will happily explain the code, and someday, the books too."
+    "The short version: I write code, create content, and have stories waiting to become books. I will happily explain the code, and someday, the books too.",
 };
 
 const worktimeline = [

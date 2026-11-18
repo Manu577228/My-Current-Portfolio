@@ -1,26 +1,35 @@
-// src/pages/about/SkillOrb.jsx
-// "Skill globe": every skill from content_option floats on a 3D sphere.
-//
-// - Drag to spin it (it keeps its momentum). Tap a skill to bring it to the front.
-// - It is wired to Nova: while the tour is on the Skills chapter, the Narrator marks the skill
-//   she is saying with the class "speaking". The globe notices and turns that skill to the
-//   front, so the thing she names is always facing you.
-// - It breathes with her voice: the globe and its glow swell with the --lvl value that
-//   Narrator writes on .ab-root.
-// - No libraries, no canvas: plain DOM tags placed with sphere maths.
-//
-// Props:  items  the `skills` array (each item needs a `name`)
-// Needs, next to this file:  skillOrb.css
-// Narration.jsx must point the skills chapter at it:  scroll: ".orb-field",  spot: ".orb-tag"
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 import React, { useEffect, useRef } from "react";
 import "./skillOrb.css";
 
 const { sin, cos, sqrt, atan2, PI, round, min } = Math;
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
-const wrap = (a) => atan2(sin(a), cos(a)); // shortest way round
+const wrap = (a) => atan2(sin(a), cos(a));
 
-// evenly spread points on a sphere (golden angle)
 const spread = (n) =>
   Array.from({ length: n }, (_, i) => {
     const y = 1 - (2 * (i + 0.5)) / n;
@@ -42,23 +51,34 @@ export default function SkillOrb({ items }) {
     if (!el || !n) return undefined;
 
     const root = el.closest(".ab-root");
-    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const idle = calm ? 0 : 0.0035;
     const P = spread(n);
 
     const s = {
-      yaw: 0.4, pitch: -0.2, vy: idle, vp: 0,
-      drag: false, moved: 0, lx: 0, ly: 0, userAt: 0,
-      focus: -1, focusUntil: 0, lvl: 0, visible: true,
+      yaw: 0.4,
+      pitch: -0.2,
+      vy: idle,
+      vp: 0,
+      drag: false,
+      moved: 0,
+      lx: 0,
+      ly: 0,
+      userAt: 0,
+      focus: -1,
+      focusUntil: 0,
+      lvl: 0,
+      visible: true,
     };
 
     api.current.focus = (i) => {
-      if (s.moved > 6) return; // that was a drag, not a tap
+      if (s.moved > 6) return;
       s.focus = i;
       s.focusUntil = performance.now() + 3500;
     };
 
-    /* ---------- drag to spin ---------- */
     const onDown = (e) => {
       s.drag = true;
       s.moved = 0;
@@ -79,7 +99,6 @@ export default function SkillOrb({ items }) {
       s.yaw += dx * 0.009;
       s.vy = dx * 0.004;
       if (e.pointerType !== "touch") {
-        // on a phone, up and down stays free to scroll the page
         s.pitch = clamp(s.pitch + dy * 0.006, -1.2, 1.2);
         s.vp = dy * 0.002;
       }
@@ -100,21 +119,23 @@ export default function SkillOrb({ items }) {
       io.observe(el);
     }
 
-    /* ---------- the loop ---------- */
     let raf = 0;
     const loop = () => {
       raf = requestAnimationFrame(loop);
       if (!s.visible || document.hidden) return;
 
-      // Nova's voice swells the globe
-      const raw = root ? parseFloat(root.style.getPropertyValue("--lvl")) || 0 : 0;
+      const raw = root
+        ? parseFloat(root.style.getPropertyValue("--lvl")) || 0
+        : 0;
       s.lvl += (clamp(raw, 0, 1.2) - s.lvl) * 0.3;
 
-      // which skill should face the viewer?
       const now = performance.now();
       let want = -1;
       if (now < s.focusUntil) want = s.focus;
-      else if (!s.drag && now - s.userAt > 2500) want = tags.current.findIndex((t) => t && t.classList.contains("speaking"));
+      else if (!s.drag && now - s.userAt > 2500)
+        want = tags.current.findIndex(
+          (t) => t && t.classList.contains("speaking"),
+        );
 
       if (want >= 0 && !s.drag) {
         const [x, y, z] = P[want];
@@ -137,8 +158,10 @@ export default function SkillOrb({ items }) {
       const H = el.clientHeight;
       const R = min(W * 0.4, H * 0.4) * (1 + s.lvl * 0.06);
       const RX = min(W * 0.42, R * 1.7);
-      const ca = cos(s.yaw), sa = sin(s.yaw);
-      const cb = cos(s.pitch), sb = sin(s.pitch);
+      const ca = cos(s.yaw),
+        sa = sin(s.yaw);
+      const cb = cos(s.pitch),
+        sb = sin(s.pitch);
 
       for (let i = 0; i < n; i++) {
         const t = tags.current[i];
@@ -148,7 +171,7 @@ export default function SkillOrb({ items }) {
         const z1 = -x * sa + z * ca;
         const y2 = y * cb - z1 * sb;
         const z2 = y * sb + z1 * cb;
-        const d = (z2 + 1) / 2; // 0 back .. 1 front
+        const d = (z2 + 1) / 2;
         const sc = 0.6 + 0.55 * d;
         t.style.transform = `translate(-50%, -50%) translate(${(x1 * RX).toFixed(1)}px, ${(y2 * R).toFixed(1)}px) scale(${sc.toFixed(3)})`;
         t.style.opacity = (0.16 + 0.84 * Math.pow(d, 1.25)).toFixed(3);
@@ -172,11 +195,15 @@ export default function SkillOrb({ items }) {
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
     };
-    // eslint-disable-next-line
   }, [names.length]);
 
   return (
-    <div className="orb-field" ref={box} role="group" aria-label="Skills globe: drag to spin, tap a skill to bring it forward">
+    <div
+      className="orb-field"
+      ref={box}
+      role="group"
+      aria-label="Skills globe: drag to spin, tap a skill to bring it forward"
+    >
       <i className="orb-glow" ref={glow} aria-hidden="true" />
       <i className="orb-ring" aria-hidden="true" />
       {names.map((nm, i) => (
@@ -190,7 +217,9 @@ export default function SkillOrb({ items }) {
           {nm}
         </button>
       ))}
-      <p className="orb-hint" aria-hidden="true">Drag to spin. Tap a skill to bring it forward.</p>
+      <p className="orb-hint" aria-hidden="true">
+        Drag to spin. Tap a skill to bring it forward.
+      </p>
     </div>
   );
 }

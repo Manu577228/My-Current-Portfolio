@@ -1,7 +1,28 @@
-/* Face video for the loader. Works with Loader.css (.dn-stage, --mm, data-name)
-   and with Assistant.css (.nv fade-in). */
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
-/* ---- stage version ---- */
 .bf-fig {
   position: absolute;
   z-index: 2;
@@ -12,8 +33,7 @@
   width: min(76dvh, 100vw);
   height: min(76dvh, 100vw);
   transform: translateX(-50%);
-  /* the video has a black background: "screen" makes pure black vanish, so the NOVA lettering
-     behind the face shows through. This replaces the old per-pixel chroma key (much faster). */
+
   mix-blend-mode: screen;
   will-change: opacity, translate;
 }
@@ -27,8 +47,6 @@
   }
 }
 
-/* NOVA written across the whole background, in a light tint of #36BCAA.
-   Rows drift slowly in opposite directions; every second row is outlined. */
 .bf-bgtext {
   position: absolute;
   inset: 0;
@@ -41,11 +59,17 @@
   user-select: none;
   will-change: opacity;
 }
+
 .bf-bgrow {
   display: flex;
   width: max-content;
   white-space: nowrap;
-  font-family: "Syne", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    "Syne",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   font-weight: 800;
   font-size: 9vh;
   line-height: 0.92;
@@ -56,18 +80,26 @@
   backface-visibility: hidden;
   contain: layout paint;
 }
-.bf-bgrow span { padding-right: 0.5em; }
+
+.bf-bgrow span {
+  padding-right: 0.5em;
+}
+
 .bf-bgrow.is-line {
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(125, 216, 202, 0.2);
 }
+
 @keyframes bf-slide {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-
-/* one beat at 118 BPM = 0.5085s, the bob swings every two beats */
 .bf-head {
   position: relative;
   width: 100%;
@@ -76,12 +108,17 @@
   animation: bf-bob 1.017s ease-in-out infinite alternate;
   will-change: transform;
 }
+
 @keyframes bf-bob {
-  from { transform: rotate(-1.6deg) translate3d(0, 0, 0); }
-  to { transform: rotate(1.6deg) translate3d(0, -6px, 0); }
+  from {
+    transform: rotate(-1.6deg) translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: rotate(1.6deg) translate3d(0, -6px, 0);
+  }
 }
 
-/* ---- the face: a canvas drawn straight from the (hidden) video ---- */
 .bf-speaking-video {
   position: absolute;
   inset: 0;
@@ -90,12 +127,8 @@
   object-fit: contain;
   background: #000;
   pointer-events: none;
-  /* the soft edge is drawn into the canvas in BrightFace.jsx (a CSS mask here made every frame slower) */
 }
 
-/* ---- crop inside the Nova card ----
-   Prefixed with .as-face so it beats Assistant.css (which loads after this file).
-   The square picture is as tall as the card and centred, the sides are cropped. */
 .as-face .nv {
   position: relative;
   display: flex;
@@ -103,6 +136,7 @@
   align-items: stretch;
   overflow: hidden;
 }
+
 .as-face .nv-inner {
   position: relative;
   flex: none;
@@ -110,7 +144,6 @@
   aspect-ratio: 1 / 1;
 }
 
-/* phones held sideways: face moves to the right so the card does not cover it */
 @media (max-height: 520px) and (orientation: landscape) {
   .bf-fig {
     left: 62%;
@@ -122,11 +155,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bf-head,
-  .bf-bgrow { animation: none; }
+  .bf-bgrow {
+    animation: none;
+  }
 }
 
-/* ---- trailer look: teal bloom behind her (the black video becomes see-through under "screen")
-        and a slow push-in, like a camera dolly ---- */
 .bf-glow {
   position: absolute;
   z-index: 0;
@@ -137,30 +170,64 @@
   width: min(76dvh, 100vw);
   height: min(76dvh, 100vw);
   transform: translateX(-50%);
-  background: radial-gradient(circle at 50% 42%, rgba(var(--gl, 54, 188, 170), 0.34), rgba(var(--gl, 54, 188, 170), 0) 62%);
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(var(--gl, 54, 188, 170), 0.34),
+    rgba(var(--gl, 54, 188, 170), 0) 62%
+  );
   animation: bf-glow 1.017s ease-in-out infinite alternate;
   will-change: opacity;
 }
+
 @keyframes bf-glow {
-  from { opacity: 0.6; }
-  to { opacity: 1; }
-}
-.bf-fig { animation: bf-push 26s ease-out forwards; }
-@keyframes bf-push {
-  from { scale: 1; }
-  to { scale: 1.07; }
-}
-@media (max-width: 640px) {
-  .bf-glow { top: 21vh; top: 21dvh; width: 100vw; height: 100vw; }
-}
-@media (max-height: 520px) and (orientation: landscape) {
-  .bf-glow { left: 62%; top: 4vh; width: min(88vh, 44vw); height: min(88vh, 44vw); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bf-glow, .bf-fig { animation: none; }
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
-/* ---- scenes: she pops in, light rays turn behind her, and the camera changes with every line ---- */
+.bf-fig {
+  animation: bf-push 26s ease-out forwards;
+}
+
+@keyframes bf-push {
+  from {
+    scale: 1;
+  }
+
+  to {
+    scale: 1.07;
+  }
+}
+
+@media (max-width: 640px) {
+  .bf-glow {
+    top: 21vh;
+    top: 21dvh;
+    width: 100vw;
+    height: 100vw;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .bf-glow {
+    left: 62%;
+    top: 4vh;
+    width: min(88vh, 44vw);
+    height: min(88vh, 44vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bf-glow,
+  .bf-fig {
+    animation: none;
+  }
+}
+
 .bf-pop {
   position: relative;
   width: 100%;
@@ -168,11 +235,23 @@
   transform-origin: 50% 70%;
   animation: bf-pop 1.1s cubic-bezier(0.2, 1.45, 0.3, 1) 0.3s backwards;
 }
+
 @keyframes bf-pop {
-  from { transform: scale(0.45) translateY(8%); opacity: 0; }
-  55% { opacity: 1; }
-  to { transform: none; opacity: 1; }
+  from {
+    transform: scale(0.45) translateY(8%);
+    opacity: 0;
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
+
 .bf-rays {
   position: absolute;
   left: 50%;
@@ -180,23 +259,72 @@
   width: 280%;
   height: 280%;
   translate: -50% -50%;
-  background: repeating-conic-gradient(rgba(var(--gl, 54, 188, 170), 0.16) 0 3deg, transparent 3deg 20deg);
+  background: repeating-conic-gradient(
+    rgba(var(--gl, 54, 188, 170), 0.16) 0 3deg,
+    transparent 3deg 20deg
+  );
   -webkit-mask-image: radial-gradient(circle, #000 0, transparent 45%);
   mask-image: radial-gradient(circle, #000 0, transparent 45%);
   animation: bf-spin 70s linear infinite;
   will-change: rotate;
 }
-@keyframes bf-spin { to { rotate: 360deg; } }
 
-/* camera: wide and slow, then a medium shot pulling back, then a big close-up push */
-.bf-fig { transform-origin: 50% 40%; }
-.ld[data-scene="0"] .bf-fig { animation: bf-cam0 8s ease-out forwards; }
-.ld[data-scene="1"] .bf-fig { animation: bf-cam1 8s ease-out forwards; }
-.ld[data-scene="2"] .bf-fig { animation: bf-cam2 10s ease-out forwards; }
-@keyframes bf-cam0 { from { scale: 0.94; } to { scale: 1.05; } }
-@keyframes bf-cam1 { from { scale: 1.24; } to { scale: 1.13; } }
-@keyframes bf-cam2 { from { scale: 1.16; } to { scale: 1.5; } }
+@keyframes bf-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.bf-fig {
+  transform-origin: 50% 40%;
+}
+
+.ld[data-scene="0"] .bf-fig {
+  animation: bf-cam0 8s ease-out forwards;
+}
+
+.ld[data-scene="1"] .bf-fig {
+  animation: bf-cam1 8s ease-out forwards;
+}
+
+.ld[data-scene="2"] .bf-fig {
+  animation: bf-cam2 10s ease-out forwards;
+}
+
+@keyframes bf-cam0 {
+  from {
+    scale: 0.94;
+  }
+
+  to {
+    scale: 1.05;
+  }
+}
+
+@keyframes bf-cam1 {
+  from {
+    scale: 1.24;
+  }
+
+  to {
+    scale: 1.13;
+  }
+}
+
+@keyframes bf-cam2 {
+  from {
+    scale: 1.16;
+  }
+
+  to {
+    scale: 1.5;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .bf-pop, .bf-rays, .ld[data-scene] .bf-fig { animation: none; }
+  .bf-pop,
+  .bf-rays,
+  .ld[data-scene] .bf-fig {
+    animation: none;
+  }
 }

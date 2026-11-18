@@ -1,29 +1,46 @@
-import React, { useEffect, useRef } from "react";
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
-// src/pages/contact/ContactNovaPortrait.jsx
-// Nova's face for the Contact-page bar (nova-face.png). The portrait is left untouched; a mouth
-// is composited over it every frame:
-//   - the original lips, split into an upper and a lower half that part and close
-//   - a dark mouth cavity with a soft top shadow, upper teeth, a hint of lower teeth and a tongue
-//   - width changes: "ee" spreads the lips, "oo" purses them, "s/f" shows teeth with a small gap
-//   - the whole patch is feathered into the face, so there is no visible seam
-//
-// Inputs (all optional):
-//   mouthRef  ref whose .current is { open, wide, round, sib } (each 0..1) -> full lip sync
-//   ampRef    ref whose .current is a number 0..1 -> simple jaw-only fallback
-//   mouth     calibration { x, y, rx, ry } as fractions of the portrait (defaults below)
-//   debug     draws the calibration ellipse so you can line the mouth up (add ?novadebug to the URL)
-//
-// Calibration: if the mouth sits a little off on your PNG, open the page with ?novadebug, then
-// nudge x / y / rx / ry in DEFAULT_MOUTH until the green ellipse hugs the closed lips.
+import { useEffect, useRef } from "react";
 
-const PUBLIC = typeof process !== "undefined" && process.env && process.env.PUBLIC_URL ? process.env.PUBLIC_URL : "";
+const PUBLIC =
+  typeof process !== "undefined" && process.env && process.env.PUBLIC_URL
+    ? process.env.PUBLIC_URL
+    : "";
 const SRC = `${PUBLIC}/images/nova-face.png`;
 
 const DEFAULT_MOUTH = { x: 0.524, y: 0.574, rx: 0.093, ry: 0.039 };
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 
-export function ContactNovaPortrait({ ampRef, mouthRef, zoom = 0.96, mouth = DEFAULT_MOUTH, debug = false }) {
+export function ContactNovaPortrait({
+  ampRef,
+  mouthRef,
+  zoom = 0.96,
+  mouth = DEFAULT_MOUTH,
+  debug = false,
+}) {
   const canvasRef = useRef(null);
   const { x: mX, y: mY, rx: mRX, ry: mRY } = { ...DEFAULT_MOUTH, ...mouth };
 
@@ -42,7 +59,15 @@ export function ContactNovaPortrait({ ampRef, mouthRef, zoom = 0.96, mouth = DEF
     let drawnOpen = false;
 
     // geometry, filled in once the image has loaded
-    let size = 0, offX = 0, offY = 0, cx = 0, cy = 0, rx0 = 0, ry0 = 0, W = 0, H = 0;
+    let size = 0,
+      offX = 0,
+      offY = 0,
+      cx = 0,
+      cy = 0,
+      rx0 = 0,
+      ry0 = 0,
+      W = 0,
+      H = 0;
 
     const read = () => {
       const s = mouthRef && mouthRef.current;
@@ -114,7 +139,12 @@ export function ContactNovaPortrait({ ampRef, mouthRef, zoom = 0.96, mouth = DEF
           if (lowA > 0.05) {
             mx.globalAlpha = lowA;
             mx.fillStyle = "#e4d8cb";
-            mx.fillRect(lx - crx * 0.6, cyc + ch - th * 0.6, crx * 1.2, th * 0.6 + 1);
+            mx.fillRect(
+              lx - crx * 0.6,
+              cyc + ch - th * 0.6,
+              crx * 1.2,
+              th * 0.6 + 1,
+            );
             mx.globalAlpha = 1;
           }
         }
@@ -125,11 +155,27 @@ export function ContactNovaPortrait({ ampRef, mouthRef, zoom = 0.96, mouth = DEF
           mx.globalAlpha = tong;
           mx.fillStyle = "#b9475c";
           mx.beginPath();
-          mx.ellipse(lx, cyc + ch * 0.78, crx * 0.55, ch * 0.55, 0, 0, Math.PI * 2);
+          mx.ellipse(
+            lx,
+            cyc + ch * 0.78,
+            crx * 0.55,
+            ch * 0.55,
+            0,
+            0,
+            Math.PI * 2,
+          );
           mx.fill();
           mx.fillStyle = "rgba(255,170,185,0.35)";
           mx.beginPath();
-          mx.ellipse(lx, cyc + ch * 0.62, crx * 0.22, ch * 0.16, 0, 0, Math.PI * 2);
+          mx.ellipse(
+            lx,
+            cyc + ch * 0.62,
+            crx * 0.22,
+            ch * 0.16,
+            0,
+            0,
+            Math.PI * 2,
+          );
           mx.fill();
           mx.globalAlpha = 1;
         }
@@ -138,8 +184,28 @@ export function ContactNovaPortrait({ ampRef, mouthRef, zoom = 0.96, mouth = DEF
 
       // the original lips, halves displaced: the upper rises, the lower (the jaw) drops further
       const dx = lx - rx;
-      mx.drawImage(canvas, cx - rx0, cy - ry0, rx0 * 2, ry0, dx, ly - ry0 - opening * 0.42, rx * 2, ry0);
-      mx.drawImage(canvas, cx - rx0, cy, rx0 * 2, ry0, dx, ly + opening * 0.55, rx * 2, ry0);
+      mx.drawImage(
+        canvas,
+        cx - rx0,
+        cy - ry0,
+        rx0 * 2,
+        ry0,
+        dx,
+        ly - ry0 - opening * 0.42,
+        rx * 2,
+        ry0,
+      );
+      mx.drawImage(
+        canvas,
+        cx - rx0,
+        cy,
+        rx0 * 2,
+        ry0,
+        dx,
+        ly + opening * 0.55,
+        rx * 2,
+        ry0,
+      );
 
       // feather the edge of the patch so it melts into the face
       mx.globalCompositeOperation = "destination-in";

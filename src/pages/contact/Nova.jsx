@@ -1,59 +1,62 @@
-import React, { useEffect, useRef, useState } from "react";
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./Nova.css";
-import { getNovaVideo, novaClip, unlockNovaVideo, makeFacePainter } from "./novaVideo";
-
-/* ==========================================================
-   NOVA: the film moment that plays after a message is sent.
-   Shown only after the message has been sent successfully.
-
-     SLATE   black screen, a screenplay slugline types itself:
-             "INT. MANU'S INBOX - NIGHT / A message has just arrived."
-     SHOW    the black bars part like a curtain. Nova speaks inside a camera viewfinder
-             (REC, timecode, corner brackets). Her four lines appear as film subtitles and the
-             scrubber in the bottom bar follows the message on its way.
-     BEAT    after the third line a flash and a lens streak sweep the frame and the
-             title card "Delivered." wipes in.
-     DONE    she says her last line, the camera cuts (REC turns to CUT) and a small
-             delivery receipt with the Thanks button settles at the bottom.
-
-   Built to be smooth everywhere: the whole look is CSS that only moves transform and opacity,
-   there is no per-frame canvas drawing besides her face video, and a LITE mode (set automatically
-   on weak devices, or when frames run slow) drops the optional layers.
-
-   Her face is your video (public/videos/nova-sent-1.mp4 .. nova-sent-4.mp4) painted on a canvas
-   with its background removed. Each subtitle is the line that clip says.
-
-   Props (all optional): name, message, topic. When the contact page passes them, the delivery
-   receipt shows who it came from, the channel and a short quote of the message.
-   ========================================================== */
+import {
+  getNovaVideo,
+  novaClip,
+  unlockNovaVideo,
+  makeFacePainter,
+} from "./novaVideo";
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-// the subtitles: keep these identical to what is said in the four videos
 const LINES = [
   "Hi! I'm Nova, Manu's personal assistant.",
   "Thanks! Your message landed safely.",
   "I'm informing Manu about it right now. He'll reply to the email you gave me.",
   "Until then, relax. I've got this.",
 ];
-// marked on the scrubber at 25%, 50% and 75% (the end of clips 1, 2 and 3)
+
 const STEPS = ["Message sent", "Informing Manu", "In his inbox"];
 const EQ = [0.7, 1, 0.55, 0.9, 0.6];
 const RAYS = 16;
-const SLATE_MS = 4600; // how long the typed slugline plays on black
-const BEAT_MS = 2800; // how long the "Delivered." title card holds
+const SLATE_MS = 4600;
+const BEAT_MS = 2800;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// call this inside the Send click: it starts downloading the clips and unlocks sound.
-// Nothing plays until the overlay opens after a successful send.
 export const unlockNovaAudio = () => unlockNovaVideo();
 
 const prefersReduced = () =>
-  typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window !== "undefined" &&
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// weak phone / low memory / data saver: start in lite mode
 const detectLite = () => {
   try {
     const n = navigator;
@@ -124,7 +127,9 @@ export const Nova = ({ onClose, name, message, topic }) => {
   const [stage, setStage] = useState(0);
   const [beat, setBeat] = useState(false);
   // slate -> show -> done
-  const [phase, setPhase] = useState(() => (prefersReduced() ? "done" : "slate"));
+  const [phase, setPhase] = useState(() =>
+    prefersReduced() ? "done" : "slate",
+  );
   const [leaving, setLeaving] = useState(false);
 
   const slug = `INT. MANU'S INBOX - ${pass.tod}`;
@@ -151,7 +156,7 @@ export const Nova = ({ onClose, name, message, topic }) => {
 
   const onDown = (e) => {
     if (e.target && e.target.closest && e.target.closest(".nova-mute")) return;
-    // the first tap switches the sound on if the browser blocked it
+
     if (soundBlocked.current && !mutedRef.current) {
       getNovaVideo().muted = false;
       soundBlocked.current = false;
@@ -159,7 +164,6 @@ export const Nova = ({ onClose, name, message, topic }) => {
     }
   };
 
-  /* ---- the show: slate, four clips with a title card after the third ---- */
   useEffect(() => {
     if (reduced) return undefined;
     const video = getNovaVideo();
@@ -167,11 +171,15 @@ export const Nova = ({ onClose, name, message, topic }) => {
     holder.appendChild(video);
     video.volume = 1;
     video.loop = false;
-    // a smaller canvas on weak devices: this is the one heavy per-frame job
-    const painter = makeFacePainter({ video, canvas: cvRef.current, ghost: ghostRef.current, res: lite0 ? 380 : 520 });
+
+    const painter = makeFacePainter({
+      video,
+      canvas: cvRef.current,
+      ghost: ghostRef.current,
+      res: lite0 ? 380 : 520,
+    });
     let alive = true;
 
-    // play one clip and resolve when it ends (or fails)
     const playClip = (url) =>
       new Promise((resolve) => {
         let settled = false;
@@ -186,9 +194,9 @@ export const Nova = ({ onClose, name, message, topic }) => {
         };
         video.addEventListener("ended", finish);
         video.addEventListener("error", finish);
-        guard = setTimeout(finish, 90000); // never wait forever
+        guard = setTimeout(finish, 90000);
 
-        painter.swap(); // freezes the last frame of the previous clip so it can dissolve
+        painter.swap();
         video.muted = soundBlocked.current ? true : mutedRef.current;
         video.src = url;
         video.load();
@@ -197,7 +205,6 @@ export const Nova = ({ onClose, name, message, topic }) => {
           p.catch((err) => {
             if (!alive || settled || (err && err.name === "AbortError")) return;
             if (!video.muted) {
-              // sound blocked: keep going muted and ask for a tap
               video.muted = true;
               soundBlocked.current = true;
               setNeedsSound(true);
@@ -211,14 +218,14 @@ export const Nova = ({ onClose, name, message, topic }) => {
       });
 
     (async () => {
-      await sleep(SLATE_MS); // the slugline types itself on black
+      await sleep(SLATE_MS);
       if (!alive) return;
       vis.current.t0 = performance.now();
-      setPhase("show"); // the curtain opens, she arrives
+      setPhase("show");
       await sleep(1700);
       for (let i = 0; i < LINES.length; i++) {
         if (!alive) return;
-        const url = await novaClip(i); // already downloaded in almost every case
+        const url = await novaClip(i);
         if (!alive) return;
         sync.current = {
           i,
@@ -229,20 +236,21 @@ export const Nova = ({ onClose, name, message, topic }) => {
         };
         setCurrent(i);
         if (url) await playClip(url);
-        else await sleep(sync.current.ms); // file missing: captions only
+        else await sleep(sync.current.ms);
         if (!alive) return;
         sync.current.ended = true;
         if (i < STEPS.length) setStage(i + 1);
 
         if (i === 2) {
-          // the beat: flash, lens streak, and the title card "Delivered."
           setBeat(true);
-          try { if (navigator.vibrate) navigator.vibrate([20, 40, 40]); } catch (e) { /* not supported */ }
+          try {
+            if (navigator.vibrate) navigator.vibrate([20, 40, 40]);
+          } catch (e) {}
           await sleep(BEAT_MS);
           if (!alive) return;
           setBeat(false);
         }
-        if (i === LINES.length - 1) await sleep(900); // a pause on her face before the cut
+        if (i === LINES.length - 1) await sleep(900);
       }
       if (!alive) return;
       vis.current.stop = performance.now();
@@ -253,12 +261,12 @@ export const Nova = ({ onClose, name, message, topic }) => {
       alive = false;
       painter.dispose();
       video.pause();
-      try { holder.removeChild(video); } catch (e) { /* already moved */ }
+      try {
+        holder.removeChild(video);
+      } catch (e) {}
     };
   }, [reduced, lite0]);
 
-  /* ---- one light loop: subtitles, scrubber, timecode, voice level, cursor lean ----
-         It only touches the DOM when a value really changed, so it costs almost nothing. */
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
@@ -276,7 +284,7 @@ export const Nova = ({ onClose, name, message, topic }) => {
     let ty = 0;
     let mx = 0;
     let my = 0;
-    let wp = -1; // what was last written
+    let wp = -1;
     let wa = -1;
     let wx = 9;
     let wy = 9;
@@ -309,21 +317,23 @@ export const Nova = ({ onClose, name, message, topic }) => {
           frac = clamp((now - s.t0) / s.ms);
           talking = true;
         }
-        w = s.ended ? n : frac > 0 ? Math.min(n - 1, Math.floor(clamp((frac - 0.03) / 0.9) * n)) : -1;
+        w = s.ended
+          ? n
+          : frac > 0
+            ? Math.min(n - 1, Math.floor(clamp((frac - 0.03) / 0.9) * n))
+            : -1;
       }
       if (w !== lastW) {
         lastW = w;
         setWordIdx(w);
       }
 
-      // the scrubber: four clips, so the third one ends at 75%
       const p = s.i < 0 ? 0 : Math.min(1, (s.i + frac) / LINES.length);
       if (Math.abs(p - wp) > 0.0015) {
         wp = p;
         root.style.setProperty("--p", p.toFixed(4));
       }
 
-      // viewfinder timecode (straight to the DOM, no re-render); it freezes at the cut
       if (tcRef.current) {
         const t0 = vis.current.t0;
         const end = vis.current.stop || now;
@@ -334,10 +344,13 @@ export const Nova = ({ onClose, name, message, topic }) => {
         }
       }
 
-      // a speech-shaped loudness: drives the equaliser and the little equaliser
       const t = now / 1000;
       const target = talking
-        ? clamp(0.25 + 0.75 * Math.abs(Math.sin(t * 11.3) * Math.cos(t * 4.7)) + 0.15 * Math.sin(t * 27))
+        ? clamp(
+            0.25 +
+              0.75 * Math.abs(Math.sin(t * 11.3) * Math.cos(t * 4.7)) +
+              0.15 * Math.sin(t * 27),
+          )
         : 0;
       amp += (target - amp) * 0.3;
       if (Math.abs(amp - wa) > 0.012) {
@@ -345,7 +358,6 @@ export const Nova = ({ onClose, name, message, topic }) => {
         root.style.setProperty("--amp", amp.toFixed(2));
       }
 
-      // the frame leans a little toward the cursor (desktop only; touch never moves it)
       mx += (tx - mx) * 0.06;
       my += (ty - my) * 0.06;
       if (Math.abs(mx - wx) > 0.004 || Math.abs(my - wy) > 0.004) {
@@ -355,7 +367,6 @@ export const Nova = ({ onClose, name, message, topic }) => {
         root.style.setProperty("--my", my.toFixed(3));
       }
 
-      // self-protection: if frames run slow while the film plays, switch to lite mode
       if (root.dataset.q !== "lite" && root.dataset.phase === "show" && prev) {
         frames += 1;
         if (frames > 30) {
@@ -376,7 +387,6 @@ export const Nova = ({ onClose, name, message, topic }) => {
     };
   }, [reduced, lite0]);
 
-  /* ---- keyboard, scroll lock, cursor on top ---- */
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") close();
@@ -392,7 +402,6 @@ export const Nova = ({ onClose, name, message, topic }) => {
       document.body.classList.remove("nova-on");
       clearTimeout(closeTimer.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const words = current >= 0 ? LINES[current].split(" ") : [];
@@ -416,13 +425,21 @@ export const Nova = ({ onClose, name, message, topic }) => {
       <div className="nova-bg" aria-hidden="true" />
       <div className="nova-beam" aria-hidden="true" />
       <div className="nova-shaft" aria-hidden="true" />
-      <div className="nova-mark" aria-hidden="true"><span>Nova</span></div>
+      <div className="nova-mark" aria-hidden="true">
+        <span>Nova</span>
+      </div>
       <div className="nova-rays" aria-hidden="true">
         {THREADS.map((r, i) => (
           <i
             key={i}
             className="ray"
-            style={{ "--x": `${r.x}%`, "--h": `${r.h}vmin`, "--w": `${r.w}px`, "--d": `${r.d}s`, "--t": `${r.t}s` }}
+            style={{
+              "--x": `${r.x}%`,
+              "--h": `${r.h}vmin`,
+              "--w": `${r.w}px`,
+              "--d": `${r.d}s`,
+              "--t": `${r.t}s`,
+            }}
           />
         ))}
       </div>
@@ -432,7 +449,11 @@ export const Nova = ({ onClose, name, message, topic }) => {
         <div className="nova-par">
           <div className="nova-head">
             <canvas ref={cvRef} className="nova-cv" />
-            <canvas ref={ghostRef} className="nova-cv nova-ghost" style={{ opacity: 0 }} />
+            <canvas
+              ref={ghostRef}
+              className="nova-cv nova-ghost"
+              style={{ opacity: 0 }}
+            />
           </div>
         </div>
       </div>
@@ -470,11 +491,16 @@ export const Nova = ({ onClose, name, message, topic }) => {
           LINES.join(" ")
         ) : (
           <>
-            <span className="nova-sr" aria-live="polite">{inFilm && current >= 0 ? LINES[current] : ""}</span>
+            <span className="nova-sr" aria-live="polite">
+              {inFilm && current >= 0 ? LINES[current] : ""}
+            </span>
             <span aria-hidden="true">
               {current >= 0 && (
                 <span key={current} className="nova-line">
-                  <span className="nova-cap">{String(current + 1).padStart(2, "0")} / {String(LINES.length).padStart(2, "0")}</span>
+                  <span className="nova-cap">
+                    {String(current + 1).padStart(2, "0")} /{" "}
+                    {String(LINES.length).padStart(2, "0")}
+                  </span>
                   {words.map((w, i) => (
                     <span
                       key={`${current}-${i}`}
@@ -505,18 +531,31 @@ export const Nova = ({ onClose, name, message, topic }) => {
           </svg>
           <div className="done-txt">
             <b>Delivered to Manu</b>
-            <span>{pass.time} &middot; {pass.id}</span>
+            <span>
+              {pass.time} &middot; {pass.id}
+            </span>
           </div>
         </div>
         {(name || topic) && (
           <dl className="done-meta">
-            <div><dt>From</dt><dd>{name || "You"}</dd></div>
-            <div><dt>Channel</dt><dd>{topic || "Direct line"}</dd></div>
+            <div>
+              <dt>From</dt>
+              <dd>{name || "You"}</dd>
+            </div>
+            <div>
+              <dt>Channel</dt>
+              <dd>{topic || "Direct line"}</dd>
+            </div>
           </dl>
         )}
         {message && <blockquote className="done-quote">{message}</blockquote>}
         <div className="done-foot">
-          <button type="button" className="nova-btn" onClick={close} tabIndex={phase === "done" ? 0 : -1}>
+          <button
+            type="button"
+            className="nova-btn"
+            onClick={close}
+            tabIndex={phase === "done" ? 0 : -1}
+          >
             <span>Thanks, Nova</span>
           </button>
         </div>
@@ -527,24 +566,46 @@ export const Nova = ({ onClose, name, message, topic }) => {
       <div className="nova-bar nova-bar-bot" aria-hidden="true" />
 
       <div className="nova-inbox" aria-hidden="true">
-        <svg viewBox="0 0 64 48"><rect x="3" y="3" width="58" height="42" rx="9" /><path d="M6 10l26 21L58 10" /></svg>
+        <svg viewBox="0 0 64 48">
+          <rect x="3" y="3" width="58" height="42" rx="9" />
+          <path d="M6 10l26 21L58 10" />
+        </svg>
         <b>Manu&rsquo;s inbox</b>
         <span key={stage >= 3 ? 3 : stage} className="ib-status">
-          {stage < 1 ? "Receiving\u2026" : stage === 1 ? "Message sent" : stage === 2 ? "Informing Manu" : "1 new message"}
+          {stage < 1
+            ? "Receiving\u2026"
+            : stage === 1
+              ? "Message sent"
+              : stage === 2
+                ? "Informing Manu"
+                : "1 new message"}
         </span>
         {stage >= 3 && <em className="ib-badge">1</em>}
       </div>
 
       <div className="nova-hud">
-        <span className="hud-rec"><i aria-hidden="true" />{phase === "done" ? "CUT" : "REC"}</span>
-        <span className="hud-tc" ref={tcRef}>01:00:00:00</span>
+        <span className="hud-rec">
+          <i aria-hidden="true" />
+          {phase === "done" ? "CUT" : "REC"}
+        </span>
+        <span className="hud-tc" ref={tcRef}>
+          01:00:00:00
+        </span>
         <span className="hud-cam">Nova</span>
         <span className="nova-eq" aria-hidden="true">
-          {EQ.map((k, i) => <i key={i} style={{ "--k": k }} />)}
+          {EQ.map((k, i) => (
+            <i key={i} style={{ "--k": k }} />
+          ))}
         </span>
       </div>
 
-      <button type="button" className="nova-x" ref={closeBtn} onClick={close} aria-label="Close">
+      <button
+        type="button"
+        className="nova-x"
+        ref={closeBtn}
+        onClick={close}
+        aria-label="Close"
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
@@ -568,10 +629,16 @@ export const Nova = ({ onClose, name, message, topic }) => {
       </button>
 
       <div className="nova-foot">
-        <div className="nova-scrub" aria-hidden="true"><i /></div>
+        <div className="nova-scrub" aria-hidden="true">
+          <i />
+        </div>
         <ol className="nova-chap" aria-label="Delivery progress">
           {STEPS.map((label, i) => (
-            <li key={label} className={stage > i ? "is-done" : stage === i ? "is-now" : ""} style={{ left: `${(i + 1) * 25}%` }}>
+            <li
+              key={label}
+              className={stage > i ? "is-done" : stage === i ? "is-now" : ""}
+              style={{ left: `${(i + 1) * 25}%` }}
+            >
               {label}
             </li>
           ))}
@@ -585,17 +652,31 @@ export const Nova = ({ onClose, name, message, topic }) => {
             <rect x="2" y="2" width="60" height="44" rx="9" pathLength="1" />
             <path d="M5 9l27 22L59 9" pathLength="1" />
           </svg>
-          <p className="nova-slug" style={{ "--n": slug.length, "--ms": `${typeMs}ms`, "--d": `${slugDelay}s` }}>
+          <p
+            className="nova-slug"
+            style={{
+              "--n": slug.length,
+              "--ms": `${typeMs}ms`,
+              "--d": `${slugDelay}s`,
+            }}
+          >
             <span>{slug}</span>
           </p>
           <i className="slate-rule" />
-          <p className="nova-act" style={{ "--n": action.length, "--ms": `${typeMs}ms`, "--d": `${actDelay}s` }}>
+          <p
+            className="nova-act"
+            style={{
+              "--n": action.length,
+              "--ms": `${typeMs}ms`,
+              "--d": `${actDelay}s`,
+            }}
+          >
             <span>{action}</span>
           </p>
           {name && <p className="slate-from">from {name}</p>}
         </div>
       )}
     </div>,
-    document.body
+    document.body,
   );
 };

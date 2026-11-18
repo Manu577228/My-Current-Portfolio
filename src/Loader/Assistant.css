@@ -1,7 +1,27 @@
-/* Nova as film subtitles: a small name tag, large centred captions that light up word by word,
-   and a thin voice waveform, all over a soft black gradient at the lower third.
-   Lives inside the loader and inherits its font.
-   --amp (0..1) is written by Assistant.jsx from her speech loudness. */
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 .as {
   --amp: 0;
@@ -25,17 +45,18 @@
     opacity 0.6s ease,
     translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+
 .as.is-open {
   opacity: 1;
   translate: 0 0;
 }
 
-/* ---- name tag ---- */
 .as-meta {
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .as-name {
   font-size: 12px;
   font-weight: 700;
@@ -43,13 +64,14 @@
   text-transform: uppercase;
   color: #9be5d8;
 }
+
 .as-dim {
   font-size: 12px;
   letter-spacing: 0.08em;
   color: rgba(234, 250, 246, 0.5);
   white-space: nowrap;
 }
-/* pulses with her voice while she speaks */
+
 .as-live {
   flex: none;
   width: 8px;
@@ -61,7 +83,6 @@
     0 0 10px rgba(91, 206, 187, 0.8);
 }
 
-/* ---- captions: each word lights up as she says it ---- */
 .as-text {
   margin: 0;
   max-width: min(820px, 92vw);
@@ -69,23 +90,48 @@
   font-size: clamp(17px, 2.1vw, 26px);
   line-height: 1.4;
   font-weight: 600;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.8);
+  text-shadow:
+    0 2px 16px rgba(0, 0, 0, 0.95),
+    0 0 2px rgba(0, 0, 0, 0.8);
   overflow-wrap: anywhere;
 }
-.as-line { display: inline; animation: as-line-in 0.45s ease backwards; }
+
+.as-line {
+  display: inline;
+  animation: as-line-in 0.45s ease backwards;
+}
+
 @keyframes as-line-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
+
 .as-w {
-  transition: opacity 0.25s ease, color 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    color 0.25s ease;
 }
-.as-w.is-up { opacity: 0.38; }
-.as-w.is-said { opacity: 1; }
+
+.as-w.is-up {
+  opacity: 0.38;
+}
+
+.as-w.is-said {
+  opacity: 1;
+}
+
 .as-w.is-now {
   opacity: 1;
   color: #9be5d8;
 }
+
 .as-sr {
   position: absolute;
   width: 1px;
@@ -95,7 +141,6 @@
   white-space: nowrap;
 }
 
-/* ---- voice waveform ---- */
 .as-wv {
   display: flex;
   align-items: center;
@@ -103,6 +148,7 @@
   height: 16px;
   width: min(240px, 60vw);
 }
+
 .as-wv i {
   flex: 1;
   min-width: 2px;
@@ -112,13 +158,16 @@
   background: rgba(234, 250, 246, 0.16);
   transition: background 0.3s ease;
 }
-.as-wv i.is-on { background: #5bcebb; }
+
+.as-wv i.is-on {
+  background: #5bcebb;
+}
+
 .as-wv i.is-now {
   background: #eafaf6;
   transform: scaleY(calc(1 + var(--amp) * 0.45));
 }
 
-/* mute */
 .as-btn {
   flex: none;
   display: grid;
@@ -133,11 +182,16 @@
   color: #5bcebb;
   cursor: pointer;
   pointer-events: auto;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
-.as-btn:hover { background: #5bcebb; color: #000; }
 
-/* shown only when the browser blocked sound: the first tap anywhere turns it on */
+.as-btn:hover {
+  background: #5bcebb;
+  color: #000;
+}
+
 .as-sound {
   pointer-events: auto;
   display: inline-flex;
@@ -154,32 +208,73 @@
   cursor: pointer;
   animation: as-pulse 1.6s ease-out infinite;
 }
+
 @keyframes as-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(91, 206, 187, 0.55); }
-  100% { box-shadow: 0 0 0 14px rgba(91, 206, 187, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(91, 206, 187, 0.55);
+  }
+
+  100% {
+    box-shadow: 0 0 0 14px rgba(91, 206, 187, 0);
+  }
 }
+
 .as-btn:focus-visible,
 .as-sound:focus-visible {
   outline: 2px solid #5bcebb;
   outline-offset: 2px;
 }
 
-/* ---- phones ---- */
 @media (max-width: 640px) {
-  .as { bottom: 240px; padding: 56px 16px 6px; gap: 8px; }
-  .as-text { font-size: 16px; }
-  .as-dim { display: none; }
+  .as {
+    bottom: 240px;
+    padding: 56px 16px 6px;
+    gap: 8px;
+  }
+
+  .as-text {
+    font-size: 16px;
+  }
+
+  .as-dim {
+    display: none;
+  }
 }
-/* phones held sideways: captions sit at the right so they do not cover her face */
+
 @media (max-height: 520px) and (orientation: landscape) {
-  .as { left: auto; right: 0; width: 46vw; bottom: calc(var(--lb, 9vh) + 56px); padding: 40px 16px 4px; }
-  .as-text { font-size: 14px; }
-  .as-wv { height: 12px; }
+  .as {
+    left: auto;
+    right: 0;
+    width: 46vw;
+    bottom: calc(var(--lb, 9vh) + 56px);
+    padding: 40px 16px 4px;
+  }
+
+  .as-text {
+    font-size: 14px;
+  }
+
+  .as-wv {
+    height: 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .as { transition: opacity 0.2s ease; translate: 0 0; }
-  .as-sound, .as-line { animation: none; }
-  .as-wv i { transition: none; }
-  .as-wv i.is-now { transform: none; }
+  .as {
+    transition: opacity 0.2s ease;
+    translate: 0 0;
+  }
+
+  .as-sound,
+  .as-line {
+    animation: none;
+  }
+
+  .as-wv i {
+    transition: none;
+  }
+
+  .as-wv i.is-now {
+    transform: none;
+  }
 }

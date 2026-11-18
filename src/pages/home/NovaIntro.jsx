@@ -1,11 +1,27 @@
-// src/pages/home/NovaIntro.jsx
-// What Nova says on the home page. Edit the lines freely; the captions,
-// progress ring and mouth animation all follow whatever you write here.
-//
-// Optional recorded voice: put one MP3 of exactly this text at
-//   public/audio/home/nova-intro.mp3
-// If the file is missing, Nova falls back to the browser's en-IN voice, and
-// then to silent timed captions. It never breaks.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 export const NAME = "Manu";
 
@@ -19,4 +35,3 @@ export const lines = [
   "One fair warning. He locked his portrait behind a sliding puzzle. I voted for a normal photo, and I lost. Solve it, and he will say hello himself.",
   "Everything else is wide open. Browse his work, and if something catches your eye, the contact page is one click away. I would say more, but my contract says I must stop here. Thank you for listening.",
 ];
-

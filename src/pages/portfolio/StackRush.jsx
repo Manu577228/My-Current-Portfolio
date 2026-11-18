@@ -1,19 +1,27 @@
-// src/pages/portfolio/StackRush.jsx
-// "Stack Rush": a small arcade game for the Projects page.
-//
-// Tech chips fall down a glass tube. Send each one to the layer it belongs to
-// (screen, engine or storage). Every correct sort assembles the REAL screenshot
-// of the project in front, from coarse pixels to sharp. The whole stage takes
-// the colours of that project, and it follows the card on top of the reel.
-//
-// Props:  project  one item from `projects` in index.js (needs title, img, link, layers)
-//         index    position of that card (0-based)
-//         total    number of cards
-//         onNext   called by "Next build" (use deal(1) from index.js)
-//
-// Keys: 1 2 3 or A S D. The arrow keys are left alone: they still turn the reel.
-// Sound follows the page's existing "pf-muted" setting. Nothing here touches
-// the rest of the page.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -28,7 +36,7 @@ import {
 } from "react-icons/pi";
 import "./StackRush.css";
 
-const GOAL = 16; // points needed to ship
+const GOAL = 16;
 const LIVES = 3;
 const FONT = '"Instrument Sans", "Hanken Grotesk", system-ui, sans-serif';
 
@@ -38,14 +46,29 @@ const BINS = [
   { name: "The storage", key: "3", Icon: PiDatabase },
 ];
 
-/* Everything that can fall. [name, layer]  0 screen, 1 engine, 2 storage */
 const POOL = [
-  ["React", 0], ["Angular", 0], ["Next.js", 0], ["Vue", 0], ["Tailwind", 0], ["Vite", 0], ["Redux", 0],
-  ["Spring Boot", 1], ["Node.js", 1], ["Express", 1], ["Django", 1], ["Socket.IO", 1], ["JWT", 1], ["Flask", 1],
-  ["MySQL", 2], ["SQLite", 2], ["PostgreSQL", 2], ["MongoDB", 2], ["Redis", 2], ["Sanity.io", 2],
+  ["React", 0],
+  ["Angular", 0],
+  ["Next.js", 0],
+  ["Vue", 0],
+  ["Tailwind", 0],
+  ["Vite", 0],
+  ["Redux", 0],
+  ["Spring Boot", 1],
+  ["Node.js", 1],
+  ["Express", 1],
+  ["Django", 1],
+  ["Socket.IO", 1],
+  ["JWT", 1],
+  ["Flask", 1],
+  ["MySQL", 2],
+  ["SQLite", 2],
+  ["PostgreSQL", 2],
+  ["MongoDB", 2],
+  ["Redis", 2],
+  ["Sanity.io", 2],
 ];
 
-/* One palette per project: a = main light, b = second light, bg = the stage's night colour. */
 const PAL = {
   "URL Shortener Service": { a: "#22d3ee", b: "#818cf8", bg: "#07131c" },
   "Inshorts Clone": { a: "#fb7185", b: "#fb923c", bg: "#1a0a0e" },
@@ -69,7 +92,6 @@ const rgba = (hex, a) => {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 };
 
-/* Soft synthesized sounds, off when the page's sound is off. */
 let AC = null;
 const sfx = (f, d = 0.1, v = 0.07, type = "triangle", to = 0, delay = 0) => {
   try {
@@ -93,45 +115,86 @@ const sfx = (f, d = 0.1, v = 0.07, type = "triangle", to = 0, delay = 0) => {
     g.connect(AC.destination);
     o.start(t);
     o.stop(t + d + 0.02);
-  } catch {
-    /* sound is optional */
-  }
+  } catch {}
 };
 
 export default function StackRush({ project, index = 0, total = 0, onNext }) {
   const pal = PAL[project.title] || PAL.def;
   const cv = useRef(null);
   const api = useRef({});
-  const [hud, setHud] = useState({ status: "idle", prog: 0, lives: LIVES, combo: 0, best: 0, streak: 0 });
+  const [hud, setHud] = useState({
+    status: "idle",
+    prog: 0,
+    lives: LIVES,
+    combo: 0,
+    best: 0,
+    streak: 0,
+  });
 
-  /* ---------------- the game engine (runs once, reads everything from `g`) ---------------- */
   useEffect(() => {
     const canvas = cv.current;
     const ctx = canvas.getContext("2d");
-    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const g = {
-      W: 640, H: 360, dpr: 1, floor: 300,
-      chips: [], parts: [], t: 0, spawnIn: 0.6,
-      status: "idle", prog: 0, shown: 0, lives: LIVES, combo: 0, maxCombo: 0, best: 0,
-      shake: 0, flash: [0, 0, 0], img: null, off: null, visible: true,
-      pal: PAL.def, own: [], title: "",
+      W: 640,
+      H: 360,
+      dpr: 1,
+      floor: 300,
+      chips: [],
+      parts: [],
+      t: 0,
+      spawnIn: 0.6,
+      status: "idle",
+      prog: 0,
+      shown: 0,
+      lives: LIVES,
+      combo: 0,
+      maxCombo: 0,
+      best: 0,
+      shake: 0,
+      flash: [0, 0, 0],
+      img: null,
+      off: null,
+      visible: true,
+      pal: PAL.def,
+      own: [],
+      title: "",
     };
 
     const binX = (k) => (g.W * (k + 0.5)) / 3;
     const fs = () => (g.W < 420 ? 13 : 15);
     const sync = () =>
-      setHud({ status: g.status, prog: g.prog, lives: g.lives, combo: g.combo, best: g.best, streak: g.maxCombo });
+      setHud({
+        status: g.status,
+        prog: g.prog,
+        lives: g.lives,
+        combo: g.combo,
+        best: g.best,
+        streak: g.maxCombo,
+      });
 
     const burst = (x, y, c, n = 14, sp = 160) => {
       const m = calm ? Math.ceil(n / 3) : n;
       for (let i = 0; i < m; i++) {
         const a = Math.random() * Math.PI * 2;
         const s = sp * (0.3 + Math.random());
-        g.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 40, life: 0, max: 0.5 + Math.random() * 0.5, c, r: 1.5 + Math.random() * 2.5 });
+        g.parts.push({
+          x,
+          y,
+          vx: Math.cos(a) * s,
+          vy: Math.sin(a) * s - 40,
+          life: 0,
+          max: 0.5 + Math.random() * 0.5,
+          c,
+          r: 1.5 + Math.random() * 2.5,
+        });
       }
     };
-    const float = (x, y, txt, c) => g.parts.push({ x, y, vx: 0, vy: -38, life: 0, max: 0.9, c, txt });
+    const float = (x, y, txt, c) =>
+      g.parts.push({ x, y, vx: 0, vy: -38, life: 0, max: 0.9, c, txt });
 
     const end = (won) => {
       g.status = won ? "won" : "lost";
@@ -140,13 +203,17 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
         g.best = g.maxCombo;
         try {
           localStorage.setItem(`gm-best:${g.title}`, String(g.best));
-        } catch {
-          /* ignore */
-        }
+        } catch {}
       }
       if (won) {
         for (let i = 0; i < 6; i++) {
-          burst(g.W * (0.15 + Math.random() * 0.7), g.H * (0.2 + Math.random() * 0.4), i % 2 ? g.pal.a : g.pal.b, 26, 260);
+          burst(
+            g.W * (0.15 + Math.random() * 0.7),
+            g.H * (0.2 + Math.random() * 0.4),
+            i % 2 ? g.pal.a : g.pal.b,
+            26,
+            260,
+          );
         }
         sfx(523, 0.18, 0.08, "triangle", 0, 0);
         sfx(659, 0.18, 0.08, "triangle", 0, 0.12);
@@ -158,7 +225,6 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
       }
     };
 
-    /* send the lowest falling chip to a layer */
     const route = (k) => {
       if (g.status !== "play") return;
       let a = null;
@@ -176,7 +242,13 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
           g.prog += 1;
           float(binX(k), g.floor - 44, "streak +1", g.pal.b);
         }
-        sfx(520 + Math.min(g.combo, 12) * 40, 0.12, 0.07, "triangle", 900 + g.combo * 30);
+        sfx(
+          520 + Math.min(g.combo, 12) * 40,
+          0.12,
+          0.07,
+          "triangle",
+          900 + g.combo * 30,
+        );
       } else {
         g.lives -= 1;
         g.combo = 0;
@@ -191,7 +263,17 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
     };
 
     const start = () => {
-      Object.assign(g, { chips: [], parts: [], spawnIn: 0.5, status: "play", prog: 0, lives: LIVES, combo: 0, maxCombo: 0, shown: 0 });
+      Object.assign(g, {
+        chips: [],
+        parts: [],
+        spawnIn: 0.5,
+        status: "play",
+        prog: 0,
+        lives: LIVES,
+        combo: 0,
+        maxCombo: 0,
+        shown: 0,
+      });
       sfx(440, 0.14, 0.06, "triangle", 880);
       sync();
     };
@@ -205,7 +287,17 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
       } catch {
         g.best = 0;
       }
-      Object.assign(g, { chips: [], parts: [], status: "idle", prog: 0, lives: LIVES, combo: 0, maxCombo: 0, shown: 0, img: null });
+      Object.assign(g, {
+        chips: [],
+        parts: [],
+        status: "idle",
+        prog: 0,
+        lives: LIVES,
+        combo: 0,
+        maxCombo: 0,
+        shown: 0,
+        img: null,
+      });
       if (p.img) {
         const im = new Image();
         im.onload = () => {
@@ -221,10 +313,17 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
       const useOwn = g.own.length > 0 && Math.random() < 0.55;
       const [name, layer] = useOwn ? pick(g.own) : pick(POOL);
       ctx.font = `700 ${fs()}px ${FONT}`;
-      g.chips.push({ name, layer, own: useOwn, x: g.W / 2, y: -26, s: "fall", w: ctx.measureText(name).width + 36 });
+      g.chips.push({
+        name,
+        layer,
+        own: useOwn,
+        x: g.W / 2,
+        y: -26,
+        s: "fall",
+        w: ctx.measureText(name).width + 36,
+      });
     };
 
-    /* ---------- sizing ---------- */
     const fit = () => {
       const r = canvas.getBoundingClientRect();
       g.dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -248,10 +347,14 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
       io.observe(canvas);
     }
 
-    /* ---------- one step of the world ---------- */
     const update = (dt) => {
       g.t += dt;
-      const target = g.status === "won" ? 1 : g.status === "idle" ? 0.08 : Math.min(1, g.prog / GOAL);
+      const target =
+        g.status === "won"
+          ? 1
+          : g.status === "idle"
+            ? 0.08
+            : Math.min(1, g.prog / GOAL);
       g.shown += (target - g.shown) * (1 - Math.exp(-dt * 3.2));
       g.shake = Math.max(0, g.shake - dt * 2.4);
       for (let k = 0; k < 3; k++) g.flash[k] = Math.max(0, g.flash[k] - dt * 3);
@@ -292,7 +395,13 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
         c.t += dt / 0.2;
         if (c.t >= 1) {
           const tx = binX(c.k);
-          burst(tx, g.floor, c.ok ? g.pal.a : "#ff5468", c.ok ? 18 : 10, c.ok ? 200 : 120);
+          burst(
+            tx,
+            g.floor,
+            c.ok ? g.pal.a : "#ff5468",
+            c.ok ? 18 : 10,
+            c.ok ? 200 : 120,
+          );
           if (c.ok) float(tx, g.floor - 26, c.own ? "+2" : "+1", g.pal.b);
           g.flash[c.k] = 1;
           return false;
@@ -312,11 +421,20 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
         return true;
       });
       if (!calm && g.parts.length < 90 && Math.random() < dt * 14) {
-        g.parts.push({ x: Math.random() * g.W, y: g.H + 6, vx: 0, vy: -(20 + Math.random() * 30), life: 0, max: 3 + Math.random() * 2, c: Math.random() < 0.5 ? g.pal.a : g.pal.b, r: 1 + Math.random() * 1.5, mote: true });
+        g.parts.push({
+          x: Math.random() * g.W,
+          y: g.H + 6,
+          vx: 0,
+          vy: -(20 + Math.random() * 30),
+          life: 0,
+          max: 3 + Math.random() * 2,
+          c: Math.random() < 0.5 ? g.pal.a : g.pal.b,
+          r: 1 + Math.random() * 1.5,
+          mote: true,
+        });
       }
     };
 
-    /* ---------- drawing ---------- */
     const rr = (x, y, w, h, r) => {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -327,7 +445,6 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
       ctx.closePath();
     };
 
-    /* the real screenshot, built up from big blocks to sharp as you score */
     const shot = () => {
       const im = g.img;
       if (!im || !im.naturalWidth) return;
@@ -354,7 +471,11 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
       ctx.setTransform(g.dpr, 0, 0, g.dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.save();
-      if (g.shake > 0 && !calm) ctx.translate((Math.random() - 0.5) * g.shake * 10, (Math.random() - 0.5) * g.shake * 10);
+      if (g.shake > 0 && !calm)
+        ctx.translate(
+          (Math.random() - 0.5) * g.shake * 10,
+          (Math.random() - 0.5) * g.shake * 10,
+        );
 
       ctx.fillStyle = P.bg;
       ctx.fillRect(-12, -12, W + 24, H + 24);
@@ -367,13 +488,19 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
       ctx.fillStyle = dg;
       ctx.fillRect(-12, -12, W + 24, H + 24);
 
-      const wg = ctx.createRadialGradient(W / 2, g.floor, 10, W / 2, g.floor, W * 0.7);
+      const wg = ctx.createRadialGradient(
+        W / 2,
+        g.floor,
+        10,
+        W / 2,
+        g.floor,
+        W * 0.7,
+      );
       wg.addColorStop(0, rgba(P.a, 0.22));
       wg.addColorStop(1, rgba(P.a, 0));
       ctx.fillStyle = wg;
       ctx.fillRect(0, 0, W, H);
 
-      // the glass tube the chips fall through
       const tw = Math.min(W * 0.3, 150);
       ctx.strokeStyle = rgba(P.b, 0.24);
       ctx.lineWidth = 1;
@@ -387,7 +514,6 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // the floor line and the three landing pads
       const fg = ctx.createLinearGradient(0, 0, W, 0);
       fg.addColorStop(0, P.a);
       fg.addColorStop(1, P.b);
@@ -414,15 +540,18 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
         rr(x - pw / 2, g.floor + 9, pw, 6, 3);
         ctx.fillStyle = rgba(P.a, 0.25 + 0.75 * f);
         ctx.fill();
-        // layer label under each pad, so touch players know what each third of the screen does
+
         ctx.fillStyle = rgba("#ffffff", 0.55 + 0.45 * f);
         ctx.font = `700 ${W < 420 ? 10 : 11}px ${FONT}`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(BINS[k].name.replace("The ", "").toUpperCase(), x, g.floor + 25);
+        ctx.fillText(
+          BINS[k].name.replace("The ", "").toUpperCase(),
+          x,
+          g.floor + 25,
+        );
       }
 
-      // chips
       let act = null;
       g.chips.forEach((c) => {
         if (c.s === "fall" && (!act || c.y > act.y)) act = c;
@@ -448,7 +577,14 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
         ctx.fill();
         ctx.shadowBlur = 0;
         ctx.lineWidth = c === act ? 2 : 1.2;
-        ctx.strokeStyle = c.s === "fly" && !c.ok ? "#ff5468" : c === act ? "#ffffff" : c.own ? P.a : "rgba(255,255,255,0.3)";
+        ctx.strokeStyle =
+          c.s === "fly" && !c.ok
+            ? "#ff5468"
+            : c === act
+              ? "#ffffff"
+              : c.own
+                ? P.a
+                : "rgba(255,255,255,0.3)";
         ctx.stroke();
         ctx.fillStyle = "#fff";
         ctx.textAlign = "center";
@@ -464,7 +600,6 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
         ctx.restore();
       });
 
-      // sparks and floating text
       g.parts.forEach((p) => {
         const a = 1 - p.life / p.max;
         ctx.globalAlpha = p.mote ? a * 0.5 : a;
@@ -504,7 +639,13 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
       const k = KEYS[String(e.key).toLowerCase()];
       if (k === undefined || g.status !== "play" || !g.visible) return;
       const t = e.target;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      if (
+        t &&
+        (t.tagName === "INPUT" ||
+          t.tagName === "TEXTAREA" ||
+          t.isContentEditable)
+      )
+        return;
       route(k);
     };
     window.addEventListener("keydown", onKey);
@@ -517,17 +658,12 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
     };
   }, []);
 
-  // a new card on top of the reel: new level, new colours
   useEffect(() => {
     api.current.reset(project, pal);
-    // eslint-disable-next-line
   }, [project.id]);
 
   const pct = Math.round((hud.prog / GOAL) * 100);
 
-  /* Touch and mouse play on the stage itself: tap the left, middle or right third
-     to send the lowest chip to that layer, or swipe (left = screen, down = engine,
-     right = storage). No keyboard needed. */
   const touch = useRef(null);
   const stageDown = (e) => {
     if (hud.status !== "play") return;
@@ -551,12 +687,16 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
   };
 
   return (
-    <section className="gm" style={{ "--a": pal.a, "--b": pal.b, "--night": pal.bg }} aria-label="Stack Rush, a small game">
+    <section
+      className="gm"
+      style={{ "--a": pal.a, "--b": pal.b, "--night": pal.bg }}
+      aria-label="Stack Rush, a small game"
+    >
       <header className="gm-head">
         <h2>Ship it yourself.</h2>
         <p>
-          Sort each tech chip into the layer it belongs to. Every correct sort rebuilds the real {project.title}{" "}
-          screen, block by block.
+          Sort each tech chip into the layer it belongs to. Every correct sort
+          rebuilds the real {project.title} screen, block by block.
         </p>
       </header>
 
@@ -570,7 +710,11 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
       >
         <canvas ref={cv} aria-hidden="true" />
 
-        <div className="gm-bar" style={{ "--p": hud.prog / GOAL }} aria-hidden="true">
+        <div
+          className="gm-bar"
+          style={{ "--p": hud.prog / GOAL }}
+          aria-hidden="true"
+        >
           <i />
         </div>
 
@@ -585,7 +729,11 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
           </span>
           <span className="gm-lives" aria-label={`${hud.lives} lives left`}>
             {Array.from({ length: LIVES }, (_, i) => (
-              <PiHeartFill key={i} className={i >= hud.lives ? "is-lost" : ""} aria-hidden="true" />
+              <PiHeartFill
+                key={i}
+                className={i >= hud.lives ? "is-lost" : ""}
+                aria-hidden="true"
+              />
             ))}
           </span>
         </div>
@@ -595,13 +743,23 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
             x{hud.combo}
           </span>
         )}
-        {hud.status === "play" && <span className="gm-pct" aria-hidden="true">{pct}%</span>}
+        {hud.status === "play" && (
+          <span className="gm-pct" aria-hidden="true">
+            {pct}%
+          </span>
+        )}
 
         {hud.status === "idle" && (
           <div className="gm-ov">
             <h3>Assemble {project.title}</h3>
-            <p>Chips with a glowing dot belong to this project and score double.</p>
-            <button type="button" className="gm-btn solid" onClick={() => api.current.start()}>
+            <p>
+              Chips with a glowing dot belong to this project and score double.
+            </p>
+            <button
+              type="button"
+              className="gm-btn solid"
+              onClick={() => api.current.start()}
+            >
               <PiPlay aria-hidden="true" />
               Start building
             </button>
@@ -611,7 +769,9 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
         {hud.status === "won" && (
           <div className="gm-ov">
             <h3>Shipped.</h3>
-            <p>{project.title} is live. Best streak this run: {hud.streak}.</p>
+            <p>
+              {project.title} is live. Best streak this run: {hud.streak}.
+            </p>
             <div className="gm-ovbtns">
               {total > 1 && onNext && (
                 <button type="button" className="gm-btn solid" onClick={onNext}>
@@ -620,12 +780,21 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
                 </button>
               )}
               {project.link && (
-                <a className="gm-btn" href={project.link} target="_blank" rel="noopener noreferrer">
+                <a
+                  className="gm-btn"
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Open project
                   <PiArrowUpRight aria-hidden="true" />
                 </a>
               )}
-              <button type="button" className="gm-btn" onClick={() => api.current.start()}>
+              <button
+                type="button"
+                className="gm-btn"
+                onClick={() => api.current.start()}
+              >
                 <PiArrowClockwise aria-hidden="true" />
                 Play again
               </button>
@@ -636,8 +805,15 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
         {hud.status === "lost" && (
           <div className="gm-ov">
             <h3>Build failed.</h3>
-            <p>Three chips went to the wrong layer or hit the floor. Sort faster this time.</p>
-            <button type="button" className="gm-btn solid" onClick={() => api.current.start()}>
+            <p>
+              Three chips went to the wrong layer or hit the floor. Sort faster
+              this time.
+            </p>
+            <button
+              type="button"
+              className="gm-btn solid"
+              onClick={() => api.current.start()}
+            >
               <PiArrowClockwise aria-hidden="true" />
               Try again
             </button>
@@ -645,7 +821,11 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
         )}
       </div>
 
-      <div className="gm-bins" role="group" aria-label="Send the lowest chip to a layer">
+      <div
+        className="gm-bins"
+        role="group"
+        aria-label="Send the lowest chip to a layer"
+      >
         {BINS.map(({ name, key, Icon }, k) => (
           <button
             key={name}
@@ -657,7 +837,7 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
               api.current.route(k);
             }}
             onClick={(e) => {
-              if (e.detail === 0) api.current.route(k); // keyboard activation
+              if (e.detail === 0) api.current.route(k);
             }}
           >
             <Icon aria-hidden="true" />
@@ -667,8 +847,14 @@ export default function StackRush({ project, index = 0, total = 0, onNext }) {
         ))}
       </div>
       <p className="gm-hint">
-        <span className="gm-hint-touch">Tap the left, middle or right of the game (or the buttons) to sort the chip. Swiping works too.</span>
-        <span className="gm-hint-keys">Tap a layer, or press 1, 2, 3 (or A, S, D). The arrow keys still turn the deck.</span>
+        <span className="gm-hint-touch">
+          Tap the left, middle or right of the game (or the buttons) to sort the
+          chip. Swiping works too.
+        </span>
+        <span className="gm-hint-keys">
+          Tap a layer, or press 1, 2, 3 (or A, S, D). The arrow keys still turn
+          the deck.
+        </span>
       </p>
     </section>
   );

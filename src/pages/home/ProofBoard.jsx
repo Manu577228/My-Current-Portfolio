@@ -1,11 +1,29 @@
-// src/pages/home/ProofBoard.jsx
-// "Receipts": a departure-board style scoreboard that replaces the Role Drum.
-// Every number is a set of mechanical split-flap tiles. They clatter into place
-// when the page settles, and re-flip when you hover a card. Cards with a link
-// open the proof (GitHub repo, YouTube, projects page).
-// Data lives in ./proofData.js.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   PiArrowUpRight,
@@ -35,7 +53,6 @@ const calmMotion = () =>
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- one split-flap tile ---------- */
 const Flap = ({ ch, run, delay, idx, calm }) => {
   const [cur, setCur] = useState(calm ? ch : " ");
   const [prev, setPrev] = useState(" ");
@@ -44,12 +61,13 @@ const Flap = ({ ch, run, delay, idx, calm }) => {
 
   useEffect(() => {
     if (calm || !run) return undefined;
-    // the tiles it rattles through before landing: a few digits, ending on `ch`
+
     const seq = [];
     if (/\d/.test(ch)) {
       const d = Number(ch);
-      const steps = 5 + idx * 3; // later tiles spin longer: a left-to-right cascade
-      for (let k = 0; k < steps; k++) seq.push(DIGITS[(d - (steps - 1) + k + 100) % 10]);
+      const steps = 5 + idx * 3;
+      for (let k = 0; k < steps; k++)
+        seq.push(DIGITS[(d - (steps - 1) + k + 100) % 10]);
     } else {
       seq.push("7", "3", ch);
     }
@@ -71,26 +89,33 @@ const Flap = ({ ch, run, delay, idx, calm }) => {
   const narrow = ch === "." ? " is-narrow" : "";
   return (
     <span className={`pf${narrow}`} aria-hidden="true">
-      <span className="pf-h pf-top"><b>{cur}</b></span>
-      <span className="pf-h pf-bot"><b>{flip ? prev : cur}</b></span>
+      <span className="pf-h pf-top">
+        <b>{cur}</b>
+      </span>
+      <span className="pf-h pf-bot">
+        <b>{flip ? prev : cur}</b>
+      </span>
       {flip > 0 && (
         <>
-          <span key={`f${flip}`} className="pf-h pf-top pf-fold"><b>{prev}</b></span>
-          <span key={`u${flip}`} className="pf-h pf-bot pf-unfold"><b>{cur}</b></span>
+          <span key={`f${flip}`} className="pf-h pf-top pf-fold">
+            <b>{prev}</b>
+          </span>
+          <span key={`u${flip}`} className="pf-h pf-bot pf-unfold">
+            <b>{cur}</b>
+          </span>
         </>
       )}
     </span>
   );
 };
 
-/* ---------- one card ---------- */
 const Cell = ({ item, shown, order, calm }) => {
   const [run, setRun] = useState(0);
   const lastRun = useRef(0);
 
   const replay = () => {
     const now = performance.now();
-    if (now - lastRun.current < 1800) return; // let it finish first
+    if (now - lastRun.current < 1800) return;
     lastRun.current = now;
     setRun((r) => r + 1);
   };
@@ -131,7 +156,11 @@ const Cell = ({ item, shown, order, calm }) => {
         </span>
         <span className="pb-label">{item.label}</span>
       </span>
-      <span className="pb-val" role="img" aria-label={`${item.value} ${item.label}`}>
+      <span
+        className="pb-val"
+        role="img"
+        aria-label={`${item.value} ${item.label}`}
+      >
         {chars.map((c, i) => (
           <Flap
             key={i}
@@ -144,7 +173,9 @@ const Cell = ({ item, shown, order, calm }) => {
         ))}
       </span>
       <span className="pb-sub">{item.sub}</span>
-      {(item.href || item.to) && <PiArrowUpRight className="pb-go" aria-hidden="true" />}
+      {(item.href || item.to) && (
+        <PiArrowUpRight className="pb-go" aria-hidden="true" />
+      )}
     </>
   );
 
@@ -179,7 +210,6 @@ const Cell = ({ item, shown, order, calm }) => {
   );
 };
 
-/* ---------- the board ---------- */
 const ProofBoard = () => {
   const rootRef = useRef(null);
   const [shown, setShown] = useState(false);
@@ -190,7 +220,7 @@ const ProofBoard = () => {
     if (!el) return undefined;
     let t;
     const go = () => {
-      t = setTimeout(() => setShown(true), 900); // after the page has finished rising
+      t = setTimeout(() => setShown(true), 900);
     };
     if (typeof IntersectionObserver === "undefined") {
       go();
@@ -203,7 +233,7 @@ const ProofBoard = () => {
           io.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
     io.observe(el);
     return () => {
@@ -235,11 +265,19 @@ const ProofBoard = () => {
           Now showing
         </span>
         <span className="pb-title">Receipts.</span>
-        <span className="pb-note">Numbers, not adjectives. Hover a card, or tap to open the proof.</span>
+        <span className="pb-note">
+          Numbers, not adjectives. Hover a card, or tap to open the proof.
+        </span>
       </div>
       <div className="pb-row">
         {PROOF.map((item, i) => (
-          <Cell key={item.label} item={item} order={i} shown={shown} calm={calm} />
+          <Cell
+            key={item.label}
+            item={item}
+            order={i}
+            shown={shown}
+            calm={calm}
+          />
         ))}
       </div>
     </div>

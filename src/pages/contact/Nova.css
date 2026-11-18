@@ -1,30 +1,34 @@
-/* ==========================================================
-   NOVA: the film moment after a message is sent. Always dark, in any theme.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
-   Built for smoothness on every device:
-     - only transform and opacity ever animate (GPU-composited, no layout, no blur filters)
-     - no backdrop-filter, no blend modes except her face's screen blend
-     - no individual transform properties (translate / scale), no `inset`, no flex `gap`,
-       so older iPads and iPhones render it too
-     - data-q="lite" (set automatically on weak devices, or when frames run slow)
-       switches off the optional layers: rising threads, light shaft, grain, slow push-in
-
-   Phases, written by Nova.jsx on .nova as data-phase:
-     slate   black screen, a screenplay slugline types itself
-     show    the bars part like a curtain, Nova speaks inside a viewfinder
-     done    REC turns to CUT, a delivery receipt settles at the bottom
-   data-beat is set while the "Delivered." title card is on screen.
-
-   Live variables written by Nova.jsx:
-     --p    0..1  how far the message has travelled (the four clips)
-     --amp  0..1  her voice loudness
-     --mx --my  -1..1  cursor lean
-   Tune: --say (below) is where the centred subtitles sit, in % of the screen height (50 = dead centre).
-   ========================================================== */
-
-/* keep the page's own cursor and lens above the overlay */
-body.nova-on .ct-cursor { z-index: 20002; }
-body.nova-on .ct-lens { z-index: 20001; }
+body.nova-on .ct-cursor {
+  z-index: 20002;
+}
+body.nova-on .ct-lens {
+  z-index: 20001;
+}
 
 .nova {
   --p: 0;
@@ -37,7 +41,8 @@ body.nova-on .ct-lens { z-index: 20001; }
   --cream: #f4ecdc;
   --ink: #f4ecdc;
   --serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans:
+    "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Courier Prime", "Courier New", ui-monospace, monospace;
   --bar: clamp(3.4rem, calc(var(--u) * 11), 6.2rem);
   --pad: max(clamp(1.1rem, 3vw, 2rem), env(safe-area-inset-left, 0px));
@@ -60,15 +65,23 @@ body.nova-on .ct-lens { z-index: 20001; }
   animation: nova-open 0.9s ease both;
 }
 @supports (height: 1dvh) {
-  .nova { --u: 1dvh; }
+  .nova {
+    --u: 1dvh;
+  }
 }
-.nova.is-leaving { animation: nova-out 0.95s ease forwards; }
+.nova.is-leaving {
+  animation: nova-out 0.95s ease forwards;
+}
 .nova *,
 .nova *::before,
-.nova *::after { box-sizing: border-box; }
-.nova :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.nova *::after {
+  box-sizing: border-box;
+}
+.nova :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 
-/* ---------- the atmosphere (CSS only) ---------- */
 .nova-bg,
 .nova-shaft,
 .nova-beam,
@@ -84,22 +97,46 @@ body.nova-on .ct-lens { z-index: 20001; }
 }
 .nova-bg {
   z-index: 0;
-  background:
-    linear-gradient(180deg, #04100f 0%, #07181b 46%, #071110 78%, #050909 100%);
+  background: linear-gradient(
+    180deg,
+    #04100f 0%,
+    #07181b 46%,
+    #071110 78%,
+    #050909 100%
+  );
 }
-/* a stage spotlight falling from above: she stands in the light, no rings, no discs */
+
 .nova-beam {
   z-index: 1;
   clip-path: polygon(41% 0, 59% 0, 97% 100%, 3% 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
-  background: linear-gradient(180deg, rgba(190, 240, 232, 0.24), rgba(190, 240, 232, 0.07) 62%, rgba(190, 240, 232, 0));
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 28%,
+    #000 72%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 28%,
+    #000 72%,
+    transparent
+  );
+  background: linear-gradient(
+    180deg,
+    rgba(190, 240, 232, 0.24),
+    rgba(190, 240, 232, 0.07) 62%,
+    rgba(190, 240, 232, 0)
+  );
   opacity: 0;
 }
 .nova:not([data-phase="slate"]) .nova-beam {
-  animation: nova-beam-in 1.8s ease 0.3s both, nova-beam 7s ease-in-out 2.1s infinite alternate;
+  animation:
+    nova-beam-in 1.8s ease 0.3s both,
+    nova-beam 7s ease-in-out 2.1s infinite alternate;
 }
-/* a huge outlined wordmark behind her, drifting against the cursor */
+
 .nova-mark {
   position: absolute;
   left: 0;
@@ -118,9 +155,14 @@ body.nova-on .ct-lens { z-index: 20001; }
   opacity: 0;
   transition: opacity 2.2s ease 0.6s;
 }
-.nova:not([data-phase="slate"]) .nova-mark { opacity: 1; }
-.nova[data-beat] .nova-mark { opacity: 0.4; transition-delay: 0s; }
-/* a warm floor under her and a cream horizon line */
+.nova:not([data-phase="slate"]) .nova-mark {
+  opacity: 1;
+}
+.nova[data-beat] .nova-mark {
+  opacity: 0.4;
+  transition-delay: 0s;
+}
+
 .nova-floor {
   position: absolute;
   left: 0;
@@ -129,7 +171,11 @@ body.nova-on .ct-lens { z-index: 20001; }
   height: calc(var(--u) * 24);
   z-index: 3;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(244, 236, 220, 0), rgba(244, 236, 220, 0.1));
+  background: linear-gradient(
+    180deg,
+    rgba(244, 236, 220, 0),
+    rgba(244, 236, 220, 0.1)
+  );
   opacity: 0;
   transition: opacity 1.6s ease 1s;
 }
@@ -140,22 +186,39 @@ body.nova-on .ct-lens { z-index: 20001; }
   right: 8%;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, rgba(244, 236, 220, 0), rgba(244, 236, 220, 0.75), rgba(244, 236, 220, 0));
+  background: linear-gradient(
+    90deg,
+    rgba(244, 236, 220, 0),
+    rgba(244, 236, 220, 0.75),
+    rgba(244, 236, 220, 0)
+  );
 }
-.nova:not([data-phase="slate"]) .nova-floor { opacity: 1; }
-/* two soft beams of light through a window, slowly breathing */
+.nova:not([data-phase="slate"]) .nova-floor {
+  opacity: 1;
+}
+
 .nova-shaft {
   z-index: 1;
   left: -8%;
   right: -8%;
   background:
-    linear-gradient(115deg, rgba(0, 0, 0, 0) 36%, rgba(190, 240, 232, 0.075) 45%, rgba(0, 0, 0, 0) 54%),
-    linear-gradient(115deg, rgba(0, 0, 0, 0) 56%, rgba(190, 240, 232, 0.05) 62%, rgba(0, 0, 0, 0) 69%);
+    linear-gradient(
+      115deg,
+      rgba(0, 0, 0, 0) 36%,
+      rgba(190, 240, 232, 0.075) 45%,
+      rgba(0, 0, 0, 0) 54%
+    ),
+    linear-gradient(
+      115deg,
+      rgba(0, 0, 0, 0) 56%,
+      rgba(190, 240, 232, 0.05) 62%,
+      rgba(0, 0, 0, 0) 69%
+    );
   opacity: 0;
   animation: nova-shaft 9s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
-/* thin threads of light rising: a message in transit */
+
 .nova-rays {
   position: absolute;
   top: 0;
@@ -168,21 +231,32 @@ body.nova-on .ct-lens { z-index: 20001; }
   opacity: 0;
   transition: opacity 2s ease 0.8s;
 }
-.nova:not([data-phase="slate"]) .nova-rays { opacity: 1; }
+.nova:not([data-phase="slate"]) .nova-rays {
+  opacity: 1;
+}
 .ray {
   position: absolute;
   left: var(--x);
   bottom: -30vmin;
   width: var(--w);
   height: var(--h);
-  background: linear-gradient(0deg, rgba(125, 216, 202, 0), rgba(125, 216, 202, 0.6));
+  background: linear-gradient(
+    0deg,
+    rgba(125, 216, 202, 0),
+    rgba(125, 216, 202, 0.6)
+  );
   opacity: 0;
   animation: nova-float var(--d) linear var(--t) infinite;
   will-change: transform, opacity;
 }
-.ray:nth-child(3n) { background: linear-gradient(0deg, rgba(244, 236, 220, 0), rgba(244, 236, 220, 0.6)); }
+.ray:nth-child(3n) {
+  background: linear-gradient(
+    0deg,
+    rgba(244, 236, 220, 0),
+    rgba(244, 236, 220, 0.6)
+  );
+}
 
-/* ---------- her face ---------- */
 .nova-fig {
   --fig: min(calc(var(--u) * 92 - var(--bar)), 100vw);
   position: absolute;
@@ -192,7 +266,7 @@ body.nova-on .ct-lens { z-index: 20001; }
   width: var(--fig);
   height: var(--fig);
   transform: translateX(-50%);
-  mix-blend-mode: screen; /* the video's black becomes see-through, so she sits on the stage */
+  mix-blend-mode: screen;
   opacity: 0;
   transition: opacity 0.7s ease;
 }
@@ -200,19 +274,21 @@ body.nova-on .ct-lens { z-index: 20001; }
   opacity: 1;
   animation: nova-arrive 1.8s var(--ease) backwards;
 }
-/* the title card takes the stage: she steps back into the dark for a moment */
-.nova[data-beat] .nova-fig { opacity: 0.32; }
 
-/* a slow push-in over the whole scene, and a lean against the cursor */
+.nova[data-beat] .nova-fig {
+  opacity: 0.32;
+}
+
 .nova-par {
   position: relative;
   width: 100%;
   height: 100%;
-  transform: translate3d(calc(var(--mx) * 12px), calc(var(--my) * 6px), 0) scale(calc(1 + var(--p) * 0.06));
+  transform: translate3d(calc(var(--mx) * 12px), calc(var(--my) * 6px), 0)
+    scale(calc(1 + var(--p) * 0.06));
   transform-origin: 50% 38%;
   will-change: transform;
 }
-/* one beat at 118 BPM = 0.5085s, the bob swings every two beats */
+
 .nova-head {
   position: relative;
   width: 100%;
@@ -228,7 +304,7 @@ body.nova-on .ct-lens { z-index: 20001; }
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-  /* feather the four edges into the stage, so the video has no visible border */
+
   -webkit-mask-image:
     linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
     linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
@@ -238,8 +314,10 @@ body.nova-on .ct-lens { z-index: 20001; }
     linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
   mask-composite: intersect;
 }
-.nova-ghost { transition: none; }
-/* the real <video> only supplies frames and sound; it is never visible */
+.nova-ghost {
+  transition: none;
+}
+
 .nova-src {
   position: absolute;
   width: 1px;
@@ -249,7 +327,6 @@ body.nova-on .ct-lens { z-index: 20001; }
   pointer-events: none;
 }
 
-/* ---------- the "Delivered." title card ---------- */
 .nova-title {
   position: absolute;
   left: 0;
@@ -271,8 +348,18 @@ body.nova-on .ct-lens { z-index: 20001; }
   width: 100vw;
   height: 26vmin;
   margin: -13vmin 0 0 -50vw;
-  background: linear-gradient(90deg, rgba(244, 236, 220, 0), rgba(244, 236, 220, 0.34) 50%, rgba(244, 236, 220, 0));
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 50%, transparent);
+  background: linear-gradient(
+    90deg,
+    rgba(244, 236, 220, 0),
+    rgba(244, 236, 220, 0.34) 50%,
+    rgba(244, 236, 220, 0)
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 50%,
+    transparent
+  );
   mask-image: linear-gradient(180deg, transparent, #000 50%, transparent);
   opacity: 0;
   animation: nova-glow 2.8s ease-out both;
@@ -287,13 +374,22 @@ body.nova-on .ct-lens { z-index: 20001; }
   font-size: min(16vw, calc(var(--u) * 26));
   line-height: 1;
   letter-spacing: -0.01em;
-  color: #f4ecdc; /* fallback where background-clip text is missing */
-  background-image: linear-gradient(100deg, #fff8ec 0%, #f4ecdc 42%, #8fe9d8 54%, #f4ecdc 66%, #cfc3a8 100%);
+  color: #f4ecdc;
+  background-image: linear-gradient(
+    100deg,
+    #fff8ec 0%,
+    #f4ecdc 42%,
+    #8fe9d8 54%,
+    #f4ecdc 66%,
+    #cfc3a8 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   background-size: 230% 100%;
-  animation: nova-title 2.8s ease-out both, nova-shine 2.8s linear both;
+  animation:
+    nova-title 2.8s ease-out both,
+    nova-shine 2.8s linear both;
 }
 .t-rule {
   position: relative;
@@ -301,7 +397,12 @@ body.nova-on .ct-lens { z-index: 20001; }
   width: min(34vw, 15rem);
   height: 1px;
   margin-top: 0.9rem;
-  background: linear-gradient(90deg, rgba(244, 236, 220, 0), rgba(244, 236, 220, 0.9), rgba(244, 236, 220, 0));
+  background: linear-gradient(
+    90deg,
+    rgba(244, 236, 220, 0),
+    rgba(244, 236, 220, 0.9),
+    rgba(244, 236, 220, 0)
+  );
   transform: scaleX(0);
   animation: nova-rule 2.8s ease-out both;
 }
@@ -314,10 +415,15 @@ body.nova-on .ct-lens { z-index: 20001; }
   opacity: 0;
   animation: nova-sub 2.8s ease-out both;
 }
-/* flash and a long lens streak sweep the frame */
+
 .nova-flash {
   z-index: 5;
-  background: radial-gradient(circle at 50% 50%, rgba(244, 236, 220, 0.8), rgba(244, 236, 220, 0.25) 42%, rgba(0, 0, 0, 0) 72%);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(244, 236, 220, 0.8),
+    rgba(244, 236, 220, 0.25) 42%,
+    rgba(0, 0, 0, 0) 72%
+  );
   opacity: 0;
   animation: nova-flash 1.6s ease-out both;
 }
@@ -329,21 +435,36 @@ body.nova-on .ct-lens { z-index: 20001; }
   height: 2px;
   z-index: 5;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(125, 216, 202, 0), #cdf5ee 30%, #fff 50%, #cdf5ee 70%, rgba(125, 216, 202, 0));
+  background: linear-gradient(
+    90deg,
+    rgba(125, 216, 202, 0),
+    #cdf5ee 30%,
+    #fff 50%,
+    #cdf5ee 70%,
+    rgba(125, 216, 202, 0)
+  );
   box-shadow: 0 0 22px 5px rgba(125, 216, 202, 0.5);
   opacity: 0;
   transform: scaleX(0);
   animation: nova-streak 1.5s ease-out both;
 }
 
-/* ---------- the film look ---------- */
 .nova-grade {
   z-index: 4;
-  background: linear-gradient(180deg, rgba(10, 80, 90, 0.26), rgba(0, 0, 0, 0) 48%, rgba(0, 18, 16, 0.4));
+  background: linear-gradient(
+    180deg,
+    rgba(10, 80, 90, 0.26),
+    rgba(0, 0, 0, 0) 48%,
+    rgba(0, 18, 16, 0.4)
+  );
 }
 .nova-vig {
   z-index: 7;
-  background: radial-gradient(ellipse 82% 74% at 50% 48%, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0.74));
+  background: radial-gradient(
+    ellipse 82% 74% at 50% 48%,
+    rgba(0, 0, 0, 0) 48%,
+    rgba(0, 0, 0, 0.74)
+  );
 }
 .nova-grain {
   position: absolute;
@@ -358,7 +479,6 @@ body.nova-on .ct-lens { z-index: 20001; }
   animation: nova-grain 0.8s steps(1) infinite;
 }
 
-/* ---------- viewfinder corners ---------- */
 .nova-vf {
   position: absolute;
   z-index: 5;
@@ -369,13 +489,35 @@ body.nova-on .ct-lens { z-index: 20001; }
   pointer-events: none;
   transition: opacity 1s ease;
 }
-.vf-tl { top: calc(var(--bar) + 1.1rem); left: var(--pad); border-top-width: 1.5px; border-left-width: 1.5px; }
-.vf-tr { top: calc(var(--bar) + 1.1rem); right: var(--pad); border-top-width: 1.5px; border-right-width: 1.5px; }
-.vf-bl { bottom: calc(var(--bar) + 1.1rem); left: var(--pad); border-bottom-width: 1.5px; border-left-width: 1.5px; }
-.vf-br { bottom: calc(var(--bar) + 1.1rem); right: var(--pad); border-bottom-width: 1.5px; border-right-width: 1.5px; }
-.nova[data-phase="show"] .nova-vf { opacity: 1; transition-delay: 1.4s; }
+.vf-tl {
+  top: calc(var(--bar) + 1.1rem);
+  left: var(--pad);
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+.vf-tr {
+  top: calc(var(--bar) + 1.1rem);
+  right: var(--pad);
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+.vf-bl {
+  bottom: calc(var(--bar) + 1.1rem);
+  left: var(--pad);
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+.vf-br {
+  bottom: calc(var(--bar) + 1.1rem);
+  right: var(--pad);
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+.nova[data-phase="show"] .nova-vf {
+  opacity: 1;
+  transition-delay: 1.4s;
+}
 
-/* ---------- subtitles: centred, large, word by word ---------- */
 .nova-sub {
   position: absolute;
   left: 50%;
@@ -391,13 +533,15 @@ body.nova-on .ct-lens { z-index: 20001; }
   text-align: center;
   font: 500 clamp(1.3rem, 3.1vw, 2.35rem) / 1.28 var(--serif);
   letter-spacing: -0.01em;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 2px rgba(0, 0, 0, 0.9);
+  text-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.92),
+    0 0 2px rgba(0, 0, 0, 0.9);
   transform: translate3d(-50%, -50%, 0);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.7s ease;
 }
-/* a soft dark band keeps the words readable over her shoulders */
+
 .nova-sub::before {
   content: "";
   position: absolute;
@@ -406,15 +550,45 @@ body.nova-on .ct-lens { z-index: 20001; }
   top: -34%;
   bottom: -34%;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(3, 9, 11, 0), rgba(3, 9, 11, 0.68) 32%, rgba(3, 9, 11, 0.68) 68%, rgba(3, 9, 11, 0));
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+  background: linear-gradient(
+    180deg,
+    rgba(3, 9, 11, 0),
+    rgba(3, 9, 11, 0.68) 32%,
+    rgba(3, 9, 11, 0.68) 68%,
+    rgba(3, 9, 11, 0)
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 16%,
+    #000 84%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 16%,
+    #000 84%,
+    transparent
+  );
 }
-.nova[data-phase="show"] .nova-sub { opacity: 1; transition-delay: 0.6s; }
-.nova[data-phase="show"][data-beat] .nova-sub { opacity: 0; transition-delay: 0s; }
-.nova[data-phase="done"] .nova-sub { opacity: 0; transition-delay: 0s; }
-/* each new line rises into place */
-.nova-line { display: block; animation: nova-line 0.55s var(--ease) backwards; }
+.nova[data-phase="show"] .nova-sub {
+  opacity: 1;
+  transition-delay: 0.6s;
+}
+.nova[data-phase="show"][data-beat] .nova-sub {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.nova[data-phase="done"] .nova-sub {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.nova-line {
+  display: block;
+  animation: nova-line 0.55s var(--ease) backwards;
+}
 .nova-cap {
   display: flex;
   align-items: center;
@@ -433,11 +607,28 @@ body.nova-on .ct-lens { z-index: 20001; }
   margin: 0 1.2em;
   background: linear-gradient(90deg, rgba(244, 236, 220, 0), currentColor);
 }
-.nova-cap::after { transform: scaleX(-1); }
-.nova-w { transition: opacity 0.25s ease, color 0.25s ease, text-shadow 0.25s ease; }
-.nova-w.is-up { opacity: 0.32; }
-.nova-w.is-said { opacity: 1; }
-.nova-w.is-now { opacity: 1; color: #9ff2e1; text-shadow: 0 0 24px rgba(125, 216, 202, 0.7), 0 2px 18px rgba(0, 0, 0, 0.92); }
+.nova-cap::after {
+  transform: scaleX(-1);
+}
+.nova-w {
+  transition:
+    opacity 0.25s ease,
+    color 0.25s ease,
+    text-shadow 0.25s ease;
+}
+.nova-w.is-up {
+  opacity: 0.32;
+}
+.nova-w.is-said {
+  opacity: 1;
+}
+.nova-w.is-now {
+  opacity: 1;
+  color: #9ff2e1;
+  text-shadow:
+    0 0 24px rgba(125, 216, 202, 0.7),
+    0 2px 18px rgba(0, 0, 0, 0.92);
+}
 .nova-sr {
   position: absolute;
   width: 1px;
@@ -447,7 +638,6 @@ body.nova-on .ct-lens { z-index: 20001; }
   white-space: nowrap;
 }
 
-/* shown only when the browser blocked sound: the first tap turns it on */
 .nova-sound {
   position: absolute;
   left: 50%;
@@ -463,7 +653,6 @@ body.nova-on .ct-lens { z-index: 20001; }
   transform: translateX(-50%);
 }
 
-/* ---------- the delivery receipt: a ticket ---------- */
 .nova-done {
   position: absolute;
   left: 50%;
@@ -473,14 +662,22 @@ body.nova-on .ct-lens { z-index: 20001; }
   width: min(92vw, 25rem);
   border: 1px solid rgba(244, 236, 220, 0.42);
   border-radius: 22px;
-  background: linear-gradient(160deg, rgba(244, 236, 220, 0.14), rgba(244, 236, 220, 0.04));
+  background: linear-gradient(
+    160deg,
+    rgba(244, 236, 220, 0.14),
+    rgba(244, 236, 220, 0.04)
+  );
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   backdrop-filter: blur(22px) saturate(150%);
-  box-shadow: 0 34px 70px -28px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 34px 70px -28px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transform: translate3d(-50%, 18px, 0);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.9s ease, transform 0.9s var(--ease);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s var(--ease);
 }
 .nova-done::before {
   content: "";
@@ -494,24 +691,76 @@ body.nova-on .ct-lens { z-index: 20001; }
   transform: translate3d(-50%, 0, 0);
   transition-delay: 0.5s;
 }
-.done-top { display: flex; align-items: center; padding: 1.1rem 1.3rem 0.95rem; }
-.done-check { flex: 0 0 auto; width: 2.8rem; height: 2.8rem; margin-right: 0.9rem; fill: rgba(244, 236, 220, 0.08); stroke-linecap: round; stroke-linejoin: round; }
-.done-check rect { stroke: var(--cream); stroke-width: 2.2; stroke-dasharray: 150; stroke-dashoffset: 0; }
-.done-check path { stroke: #fff8ec; fill: none; stroke-width: 3.4; stroke-dasharray: 40; stroke-dashoffset: 0; }
-.nova[data-phase="done"] .done-check rect { animation: nova-draw-c 0.9s ease 0.7s backwards; }
-.nova[data-phase="done"] .done-check path { animation: nova-draw-p 0.6s ease 1.3s backwards; }
-.done-txt { min-width: 0; }
-.done-txt b { display: block; font: 700 1.2rem/1.2 var(--serif); }
-.done-txt span { display: block; margin-top: 0.3rem; font: 500 0.76rem/1.3 var(--mono); letter-spacing: 0.05em; opacity: 0.6; }
+.done-top {
+  display: flex;
+  align-items: center;
+  padding: 1.1rem 1.3rem 0.95rem;
+}
+.done-check {
+  flex: 0 0 auto;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-right: 0.9rem;
+  fill: rgba(244, 236, 220, 0.08);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.done-check rect {
+  stroke: var(--cream);
+  stroke-width: 2.2;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 0;
+}
+.done-check path {
+  stroke: #fff8ec;
+  fill: none;
+  stroke-width: 3.4;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 0;
+}
+.nova[data-phase="done"] .done-check rect {
+  animation: nova-draw-c 0.9s ease 0.7s backwards;
+}
+.nova[data-phase="done"] .done-check path {
+  animation: nova-draw-p 0.6s ease 1.3s backwards;
+}
+.done-txt {
+  min-width: 0;
+}
+.done-txt b {
+  display: block;
+  font: 700 1.2rem/1.2 var(--serif);
+}
+.done-txt span {
+  display: block;
+  margin-top: 0.3rem;
+  font: 500 0.76rem/1.3 var(--mono);
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+}
 .done-meta {
   display: flex;
   margin: 0;
   padding: 0.8rem 1.3rem;
   border-top: 1px dashed rgba(255, 255, 255, 0.16);
 }
-.done-meta > div { flex: 1 1 0; min-width: 0; }
-.done-meta dt { font: 600 0.6rem/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.5; }
-.done-meta dd { margin: 0.4rem 0 0; overflow: hidden; font: 600 0.98rem/1.2 var(--serif); text-overflow: ellipsis; white-space: nowrap; }
+.done-meta > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.done-meta dt {
+  font: 600 0.6rem/1 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+.done-meta dd {
+  margin: 0.4rem 0 0;
+  overflow: hidden;
+  font: 600 0.98rem/1.2 var(--serif);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .done-quote {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -524,16 +773,30 @@ body.nova-on .ct-lens { z-index: 20001; }
   opacity: 0.85;
   overflow-wrap: anywhere;
 }
-.done-foot { padding: 1rem 1.3rem 1.25rem; }
-.done-foot .nova-btn { width: 100%; }
+.done-foot {
+  padding: 1rem 1.3rem 1.25rem;
+}
+.done-foot .nova-btn {
+  width: 100%;
+}
 .nova[data-phase="done"] .done-top,
 .nova[data-phase="done"] .done-meta,
 .nova[data-phase="done"] .done-quote,
-.nova[data-phase="done"] .done-foot { animation: nova-up 0.8s var(--ease) backwards; }
-.nova[data-phase="done"] .done-top { animation-delay: 0.7s; }
-.nova[data-phase="done"] .done-meta { animation-delay: 0.9s; }
-.nova[data-phase="done"] .done-quote { animation-delay: 1.05s; }
-.nova[data-phase="done"] .done-foot { animation-delay: 1.2s; }
+.nova[data-phase="done"] .done-foot {
+  animation: nova-up 0.8s var(--ease) backwards;
+}
+.nova[data-phase="done"] .done-top {
+  animation-delay: 0.7s;
+}
+.nova[data-phase="done"] .done-meta {
+  animation-delay: 0.9s;
+}
+.nova[data-phase="done"] .done-quote {
+  animation-delay: 1.05s;
+}
+.nova[data-phase="done"] .done-foot {
+  animation-delay: 1.2s;
+}
 
 .nova-btn {
   position: relative;
@@ -549,7 +812,10 @@ body.nova-on .ct-lens { z-index: 20001; }
   box-shadow: 0 12px 26px -14px rgba(244, 236, 220, 0.9);
   transition: transform 0.3s var(--ease);
 }
-.nova-btn span { position: relative; z-index: 1; }
+.nova-btn span {
+  position: relative;
+  z-index: 1;
+}
 .nova-btn::after {
   content: "";
   position: absolute;
@@ -557,15 +823,25 @@ body.nova-on .ct-lens { z-index: 20001; }
   right: 0;
   bottom: 0;
   left: 0;
-  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 65%);
+  background: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0) 35%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0) 65%
+  );
   transform: translateX(-120%);
   transition: transform 0.8s ease;
 }
-.nova-btn:hover { transform: translateY(-2px); }
-.nova-btn:hover::after { transform: translateX(120%); }
-.nova-btn:active { transform: scale(0.97); }
+.nova-btn:hover {
+  transform: translateY(-2px);
+}
+.nova-btn:hover::after {
+  transform: translateX(120%);
+}
+.nova-btn:active {
+  transform: scale(0.97);
+}
 
-/* ---------- the letterbox: two black bars that part like a curtain ---------- */
 .nova-bar {
   position: absolute;
   left: 0;
@@ -577,14 +853,28 @@ body.nova-on .ct-lens { z-index: 20001; }
   transition: transform 1.8s var(--curtain);
   will-change: transform;
 }
-.nova-bar-top { top: 0; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07); transform: translate3d(0, 0, 0); }
-.nova-bar-bot { bottom: 0; box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.07); transform: translate3d(0, 0, 0); }
-.nova:not([data-phase="slate"]) .nova-bar-top { transform: translate3d(0, calc(var(--bar) - var(--u) * 50.5), 0); }
-.nova:not([data-phase="slate"]) .nova-bar-bot { transform: translate3d(0, calc(var(--u) * 50.5 - var(--bar)), 0); }
+.nova-bar-top {
+  top: 0;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+  transform: translate3d(0, 0, 0);
+}
+.nova-bar-bot {
+  bottom: 0;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.07);
+  transform: translate3d(0, 0, 0);
+}
+.nova:not([data-phase="slate"]) .nova-bar-top {
+  transform: translate3d(0, calc(var(--bar) - var(--u) * 50.5), 0);
+}
+.nova:not([data-phase="slate"]) .nova-bar-bot {
+  transform: translate3d(0, calc(var(--u) * 50.5 - var(--bar)), 0);
+}
 .nova.is-leaving .nova-bar-top,
-.nova.is-leaving .nova-bar-bot { transform: translate3d(0, 0, 0); transition-duration: 0.7s; }
+.nova.is-leaving .nova-bar-bot {
+  transform: translate3d(0, 0, 0);
+  transition-duration: 0.7s;
+}
 
-/* ---------- HUD in the top bar ---------- */
 .nova-hud {
   position: absolute;
   top: 0;
@@ -599,8 +889,16 @@ body.nova-on .ct-lens { z-index: 20001; }
   opacity: 0;
   transition: opacity 1s ease;
 }
-.nova:not([data-phase="slate"]) .nova-hud { opacity: 1; transition-delay: 1.5s; }
-.hud-rec { display: inline-flex; align-items: center; margin-right: 0.85rem; color: #7dd8ca; }
+.nova:not([data-phase="slate"]) .nova-hud {
+  opacity: 1;
+  transition-delay: 1.5s;
+}
+.hud-rec {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.85rem;
+  color: #7dd8ca;
+}
 .hud-rec i {
   width: 0.62rem;
   height: 0.62rem;
@@ -610,9 +908,19 @@ body.nova-on .ct-lens { z-index: 20001; }
   box-shadow: 0 0 10px rgba(125, 216, 202, 0.8);
   animation: nova-rec 1.4s steps(1) infinite;
 }
-.nova[data-phase="done"] .hud-rec { color: rgba(255, 255, 255, 0.55); }
-.nova[data-phase="done"] .hud-rec i { animation: none; background: rgba(255, 255, 255, 0.4); box-shadow: none; }
-.hud-tc { margin-right: 0.85rem; font-variant-numeric: tabular-nums; opacity: 0.88; }
+.nova[data-phase="done"] .hud-rec {
+  color: rgba(255, 255, 255, 0.55);
+}
+.nova[data-phase="done"] .hud-rec i {
+  animation: none;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+}
+.hud-tc {
+  margin-right: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.88;
+}
 .hud-cam {
   margin-right: 0.7rem;
   padding-left: 0.85rem;
@@ -623,7 +931,11 @@ body.nova-on .ct-lens { z-index: 20001; }
   font-size: 0.95rem;
   letter-spacing: 0;
 }
-.nova-eq { display: inline-flex; align-items: center; height: 0.9rem; }
+.nova-eq {
+  display: inline-flex;
+  align-items: center;
+  height: 0.9rem;
+}
 .nova-eq i {
   display: block;
   width: 2.5px;
@@ -634,7 +946,6 @@ body.nova-on .ct-lens { z-index: 20001; }
   transform: scaleY(calc(0.18 + var(--amp) * var(--k)));
 }
 
-/* ---------- close and mute, in the top bar ---------- */
 .nova-x {
   position: absolute;
   top: calc((var(--bar) - 2.6rem) / 2);
@@ -650,9 +961,15 @@ body.nova-on .ct-lens { z-index: 20001; }
   color: #fff;
   cursor: pointer;
   opacity: 0;
-  transition: background-color 0.25s ease, transform 0.35s var(--ease), opacity 1s ease;
+  transition:
+    background-color 0.25s ease,
+    transform 0.35s var(--ease),
+    opacity 1s ease;
 }
-.nova:not([data-phase="slate"]) .nova-x { opacity: 1; transition-delay: 0s, 0s, 1.5s; }
+.nova:not([data-phase="slate"]) .nova-x {
+  opacity: 1;
+  transition-delay: 0s, 0s, 1.5s;
+}
 .nova-x svg {
   display: block;
   width: 1.1rem;
@@ -664,11 +981,19 @@ body.nova-on .ct-lens { z-index: 20001; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.nova-x:hover { background: rgba(255, 255, 255, 0.2); transform: rotate(90deg); }
-.nova-mute { right: calc(max(clamp(1.1rem, 3vw, 2rem), env(safe-area-inset-right, 0px)) + 3.3rem); }
-.nova-mute:hover { transform: none; }
+.nova-x:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+.nova-mute {
+  right: calc(
+    max(clamp(1.1rem, 3vw, 2rem), env(safe-area-inset-right, 0px)) + 3.3rem
+  );
+}
+.nova-mute:hover {
+  transform: none;
+}
 
-/* ---------- the scrubber, in the bottom bar ---------- */
 .nova-foot {
   position: absolute;
   left: 0;
@@ -679,8 +1004,15 @@ body.nova-on .ct-lens { z-index: 20001; }
   opacity: 0;
   transition: opacity 1s ease;
 }
-.nova:not([data-phase="slate"]) .nova-foot { opacity: 1; transition-delay: 1.5s; }
-.nova[data-phase="done"] .nova-foot { opacity: 0; transition-delay: 0s; transition-duration: 0.6s; }
+.nova:not([data-phase="slate"]) .nova-foot {
+  opacity: 1;
+  transition-delay: 1.5s;
+}
+.nova[data-phase="done"] .nova-foot {
+  opacity: 0;
+  transition-delay: 0s;
+  transition-duration: 0.6s;
+}
 .nova-scrub {
   position: absolute;
   left: var(--pad);
@@ -710,7 +1042,9 @@ body.nova-on .ct-lens { z-index: 20001; }
   margin: -0.325rem 0 0 -0.325rem;
   border-radius: 50%;
   background: #fff8ec;
-  box-shadow: 0 0 0 4px rgba(244, 236, 220, 0.22), 0 0 16px 3px rgba(244, 236, 220, 0.7);
+  box-shadow:
+    0 0 0 4px rgba(244, 236, 220, 0.22),
+    0 0 16px 3px rgba(244, 236, 220, 0.7);
   opacity: min(1, calc(var(--p) * 40));
 }
 .nova-chap {
@@ -731,7 +1065,9 @@ body.nova-on .ct-lens { z-index: 20001; }
   letter-spacing: 0.02em;
   white-space: nowrap;
   opacity: 0.38;
-  transition: opacity 0.5s ease, color 0.5s ease;
+  transition:
+    opacity 0.5s ease,
+    color 0.5s ease;
 }
 .nova-chap li::after {
   content: "";
@@ -742,10 +1078,14 @@ body.nova-on .ct-lens { z-index: 20001; }
   height: 0.4rem;
   background: currentColor;
 }
-.nova-chap li.is-now { opacity: 0.85; }
-.nova-chap li.is-done { opacity: 1; color: var(--cream); }
+.nova-chap li.is-now {
+  opacity: 0.85;
+}
+.nova-chap li.is-done {
+  opacity: 1;
+  color: var(--cream);
+}
 
-/* ---------- the slate: Manu's inbox, centred on black ---------- */
 .nova-slate {
   position: absolute;
   top: 0;
@@ -759,7 +1099,11 @@ body.nova-on .ct-lens { z-index: 20001; }
   justify-content: center;
   padding: 0 1.4rem;
   text-align: center;
-  background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(244, 236, 220, 0.07), rgba(0, 0, 0, 0) 70%);
+  background: radial-gradient(
+    ellipse 60% 40% at 50% 50%,
+    rgba(244, 236, 220, 0.07),
+    rgba(0, 0, 0, 0) 70%
+  );
   animation: nova-slate-out 0.6s ease 4s forwards;
 }
 .slate-mail {
@@ -774,21 +1118,41 @@ body.nova-on .ct-lens { z-index: 20001; }
   filter: drop-shadow(0 0 14px rgba(244, 236, 220, 0.45));
 }
 .slate-mail rect,
-.slate-mail path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nova-draw-m 0.9s ease 0.15s forwards; }
-.slate-mail path { animation-delay: 0.6s; }
+.slate-mail path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: nova-draw-m 0.9s ease 0.15s forwards;
+}
+.slate-mail path {
+  animation-delay: 0.6s;
+}
 .nova-slug,
-.nova-act { margin: 0; max-width: 100%; font-family: var(--mono); color: var(--ink); }
-.nova-slug { font-weight: 700; font-size: clamp(0.9rem, 3.3vw, 1.45rem); letter-spacing: 0.1em; }
-.nova-act { font-size: clamp(0.82rem, 3vw, 1.15rem); letter-spacing: 0.04em; opacity: 0.82; }
+.nova-act {
+  margin: 0;
+  max-width: 100%;
+  font-family: var(--mono);
+  color: var(--ink);
+}
+.nova-slug {
+  font-weight: 700;
+  font-size: clamp(0.9rem, 3.3vw, 1.45rem);
+  letter-spacing: 0.1em;
+}
+.nova-act {
+  font-size: clamp(0.82rem, 3vw, 1.15rem);
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+}
 .nova-slug span,
 .nova-act span {
   display: inline-block;
   vertical-align: bottom;
   white-space: nowrap;
   clip-path: inset(0 100% 0 0);
-  animation: nova-type calc(var(--n) * var(--ms)) steps(var(--n), end) var(--d) forwards;
+  animation: nova-type calc(var(--n) * var(--ms)) steps(var(--n), end) var(--d)
+    forwards;
 }
-/* a caret that starts blinking once the line is fully typed */
+
 .nova-act::after {
   content: "";
   display: inline-block;
@@ -798,14 +1162,20 @@ body.nova-on .ct-lens { z-index: 20001; }
   vertical-align: text-bottom;
   background: var(--cream);
   opacity: 0;
-  animation: nova-caret calc(var(--ms) * 22) step-end calc(var(--d) + var(--n) * var(--ms)) infinite;
+  animation: nova-caret calc(var(--ms) * 22) step-end
+    calc(var(--d) + var(--n) * var(--ms)) infinite;
 }
 .slate-rule {
   display: block;
   width: min(46vw, 17rem);
   height: 1px;
   margin: 1.15rem 0 1.05rem;
-  background: linear-gradient(90deg, rgba(244, 236, 220, 0), rgba(244, 236, 220, 0.85), rgba(244, 236, 220, 0));
+  background: linear-gradient(
+    90deg,
+    rgba(244, 236, 220, 0),
+    rgba(244, 236, 220, 0.85),
+    rgba(244, 236, 220, 0)
+  );
   transform: scaleX(0);
   animation: nova-rule-in 1.1s var(--ease) 1.9s forwards;
 }
@@ -819,7 +1189,6 @@ body.nova-on .ct-lens { z-index: 20001; }
   animation: nova-up 0.9s var(--ease) 3.3s forwards;
 }
 
-/* ---------- the inbox chip: top centre, follows the delivery ---------- */
 .nova-inbox {
   position: absolute;
   left: 50%;
@@ -834,17 +1203,29 @@ body.nova-on .ct-lens { z-index: 20001; }
   background: rgba(244, 236, 220, 0.08);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   backdrop-filter: blur(16px) saturate(150%);
-  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 14px 34px -18px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
   font: 600 0.74rem/1 var(--sans);
   letter-spacing: 0.04em;
   white-space: nowrap;
   transform: translate3d(-50%, -8px, 0);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.9s ease, transform 0.9s var(--ease);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s var(--ease);
 }
-.nova:not([data-phase="slate"]) .nova-inbox { opacity: 1; transform: translate3d(-50%, 0, 0); transition-delay: 1.7s; }
-.nova[data-beat] .nova-inbox { opacity: 0; transition-delay: 0s; transition-duration: 0.3s; }
+.nova:not([data-phase="slate"]) .nova-inbox {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+  transition-delay: 1.7s;
+}
+.nova[data-beat] .nova-inbox {
+  opacity: 0;
+  transition-delay: 0s;
+  transition-duration: 0.3s;
+}
 .nova-inbox svg {
   flex: 0 0 auto;
   width: 1.25rem;
@@ -856,7 +1237,12 @@ body.nova-on .ct-lens { z-index: 20001; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.nova-inbox b { font-family: var(--serif); font-style: italic; font-size: 0.9rem; letter-spacing: 0; }
+.nova-inbox b {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+}
 .ib-status {
   margin-left: 0.7rem;
   padding-left: 0.7rem;
@@ -879,138 +1265,407 @@ body.nova-on .ct-lens { z-index: 20001; }
   animation: nova-pop 0.7s var(--ease) both;
 }
 
-/* ---------- keyframes ---------- */
-@keyframes nova-open { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nova-open {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 @keyframes nova-out {
-  0%   { opacity: 1; }
-  70%  { opacity: 1; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 @keyframes nova-arrive {
-  from { opacity: 0; transform: translateX(-50%) translateY(3%) scale(1.08); }
-  to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(3%) scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
 }
 @keyframes nova-bob {
-  from { transform: rotate(-1.4deg) translateY(0); }
-  to   { transform: rotate(1.4deg) translateY(-5px); }
+  from {
+    transform: rotate(-1.4deg) translateY(0);
+  }
+  to {
+    transform: rotate(1.4deg) translateY(-5px);
+  }
 }
 @keyframes nova-shaft {
-  from { opacity: 0.55; transform: translate3d(-2.5%, 0, 0); }
-  to   { opacity: 1; transform: translate3d(2.5%, 0, 0); }
+  from {
+    opacity: 0.55;
+    transform: translate3d(-2.5%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(2.5%, 0, 0);
+  }
 }
 @keyframes nova-float {
-  0%   { opacity: 0; transform: translate3d(0, 0, 0); }
-  15%  { opacity: 1; }
-  85%  { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(0, calc(var(--u) * -122), 0); }
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--u) * -122), 0);
+  }
 }
-@keyframes nova-type { to { clip-path: inset(0 0 0 0); } }
+@keyframes nova-type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
 @keyframes nova-caret {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
-@keyframes nova-draw-m { to { stroke-dashoffset: 0; } }
-@keyframes nova-rule-in { to { transform: scaleX(1); } }
-@keyframes nova-pop { 0% { transform: scale(0); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
-@keyframes nova-shine { from { background-position: 100% 0; } to { background-position: 0% 0; } }
-@keyframes nova-slate-out { to { opacity: 0; } }
-@keyframes nova-rec { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+@keyframes nova-draw-m {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes nova-rule-in {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes nova-pop {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes nova-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+@keyframes nova-slate-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes nova-rec {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
 @keyframes nova-line {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes nova-title {
-  0%   { opacity: 0; clip-path: inset(-10% 100% -10% -5%); transform: scale(1.05); }
-  22%  { opacity: 1; clip-path: inset(-10% -5% -10% -5%); transform: scale(1); }
-  80%  { opacity: 1; clip-path: inset(-10% -5% -10% -5%); transform: scale(1.02); }
-  100% { opacity: 0; clip-path: inset(-10% -5% -10% -5%); transform: scale(1.06); }
+  0% {
+    opacity: 0;
+    clip-path: inset(-10% 100% -10% -5%);
+    transform: scale(1.05);
+  }
+  22% {
+    opacity: 1;
+    clip-path: inset(-10% -5% -10% -5%);
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    clip-path: inset(-10% -5% -10% -5%);
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(-10% -5% -10% -5%);
+    transform: scale(1.06);
+  }
 }
 @keyframes nova-glow {
-  0%   { opacity: 0; transform: scale(0.7); }
-  25%  { opacity: 1; transform: scale(1); }
-  80%  { opacity: 0.8; transform: scale(1.08); }
-  100% { opacity: 0; transform: scale(1.15); }
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
 }
 @keyframes nova-rule {
-  0%, 18% { opacity: 0; transform: scaleX(0); }
-  40%     { opacity: 1; transform: scaleX(1); }
-  78%     { opacity: 1; transform: scaleX(1); }
-  100%    { opacity: 0; transform: scaleX(1.2); }
+  0%,
+  18% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  78% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.2);
+  }
 }
 @keyframes nova-sub {
-  0%, 26% { opacity: 0; transform: translateY(8px); }
-  44%     { opacity: 0.85; transform: none; }
-  78%     { opacity: 0.85; }
-  100%    { opacity: 0; }
+  0%,
+  26% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  44% {
+    opacity: 0.85;
+    transform: none;
+  }
+  78% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 @keyframes nova-flash {
-  0%   { opacity: 0; }
-  10%  { opacity: 1; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 @keyframes nova-streak {
-  0%   { opacity: 0; transform: scaleX(0); }
-  25%  { opacity: 1; transform: scaleX(0.9); }
-  100% { opacity: 0; transform: scaleX(1.25); }
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  25% {
+    opacity: 1;
+    transform: scaleX(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.25);
+  }
 }
 @keyframes nova-grain {
-  0%   { transform: translate3d(0, 0, 0); }
-  20%  { transform: translate3d(-4%, 3%, 0); }
-  40%  { transform: translate3d(3%, -5%, 0); }
-  60%  { transform: translate3d(-2%, 5%, 0); }
-  80%  { transform: translate3d(5%, 2%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-4%, 3%, 0);
+  }
+  40% {
+    transform: translate3d(3%, -5%, 0);
+  }
+  60% {
+    transform: translate3d(-2%, 5%, 0);
+  }
+  80% {
+    transform: translate3d(5%, 2%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
-@keyframes nova-draw-c { from { stroke-dashoffset: 150; } to { stroke-dashoffset: 0; } }
-@keyframes nova-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes nova-beam-in { from { opacity: 0; } to { opacity: 0.6; } }
-@keyframes nova-beam { from { opacity: 0.6; } to { opacity: 1; } }
-@keyframes nova-draw-p { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+@keyframes nova-draw-c {
+  from {
+    stroke-dashoffset: 150;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes nova-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nova-beam-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+@keyframes nova-beam {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes nova-draw-p {
+  from {
+    stroke-dashoffset: 40;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 
-/* ---------- LITE mode: weak devices, or when frames run slow ---------- */
 .nova[data-q="lite"] .nova-rays,
 .nova[data-q="lite"] .nova-shaft,
-.nova[data-q="lite"] .nova-grain { display: none; }
-.nova[data-q="lite"] .nova-par { transform: none; will-change: auto; }
-.nova[data-q="lite"] .nova-head { animation-duration: 1.4s; }
+.nova[data-q="lite"] .nova-grain {
+  display: none;
+}
+.nova[data-q="lite"] .nova-par {
+  transform: none;
+  will-change: auto;
+}
+.nova[data-q="lite"] .nova-head {
+  animation-duration: 1.4s;
+}
 
-/* ---------- small screens ---------- */
 @media (max-width: 620px) {
-  .nova { --bar: clamp(3.4rem, calc(var(--u) * 10), 5rem); }
+  .nova {
+    --bar: clamp(3.4rem, calc(var(--u) * 10), 5rem);
+  }
   .hud-cam,
-  .nova-eq { display: none; }
-  .nova-chap li { font-size: 0.64rem; }
-  .nova-vf { width: 1.1rem; height: 1.1rem; }
-  .nova { --say: 64; }
-  .nova-sub { min-height: 6.2em; }
-  .nova-mark { top: calc(var(--u) * 28); }
-  .nova-inbox { top: calc(var(--bar) + 0.6rem); font-size: 0.7rem; }
-  .nova-inbox b { font-size: 0.82rem; }
-  .nova-done { bottom: calc(var(--bar) + var(--u) * 3); }
+  .nova-eq {
+    display: none;
+  }
+  .nova-chap li {
+    font-size: 0.64rem;
+  }
+  .nova-vf {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .nova {
+    --say: 64;
+  }
+  .nova-sub {
+    min-height: 6.2em;
+  }
+  .nova-mark {
+    top: calc(var(--u) * 28);
+  }
+  .nova-inbox {
+    top: calc(var(--bar) + 0.6rem);
+    font-size: 0.7rem;
+  }
+  .nova-inbox b {
+    font-size: 0.82rem;
+  }
+  .nova-done {
+    bottom: calc(var(--bar) + var(--u) * 3);
+  }
 }
 
-/* phones held sideways */
 @media (max-height: 520px) and (orientation: landscape) {
-  .nova { --bar: 2.9rem; }
-  .nova-x { width: 2.1rem; height: 2.1rem; top: calc((var(--bar) - 2.1rem) / 2); }
-  .nova-mute { right: calc(max(clamp(1.1rem, 3vw, 2rem), env(safe-area-inset-right, 0px)) + 2.7rem); }
-  .nova-fig { --fig: min(calc(var(--u) * 100 - var(--bar) * 2 + var(--u) * 12), 60vw); }
-  .nova { --say: 60; }
-  .nova-sub { font-size: 1.05rem; min-height: 3.4em; }
-  .nova-cap { display: none; }
-  .nova-chap li { display: none; }
-  .nova-scrub { top: 50%; }
-  .nova-vf { display: none; }
-  .nova-inbox { display: none; }
-  .nova-done { bottom: calc(var(--bar) + 0.6rem); }
+  .nova {
+    --bar: 2.9rem;
+  }
+  .nova-x {
+    width: 2.1rem;
+    height: 2.1rem;
+    top: calc((var(--bar) - 2.1rem) / 2);
+  }
+  .nova-mute {
+    right: calc(
+      max(clamp(1.1rem, 3vw, 2rem), env(safe-area-inset-right, 0px)) + 2.7rem
+    );
+  }
+  .nova-fig {
+    --fig: min(calc(var(--u) * 100 - var(--bar) * 2 + var(--u) * 12), 60vw);
+  }
+  .nova {
+    --say: 60;
+  }
+  .nova-sub {
+    font-size: 1.05rem;
+    min-height: 3.4em;
+  }
+  .nova-cap {
+    display: none;
+  }
+  .nova-chap li {
+    display: none;
+  }
+  .nova-scrub {
+    top: 50%;
+  }
+  .nova-vf {
+    display: none;
+  }
+  .nova-inbox {
+    display: none;
+  }
+  .nova-done {
+    bottom: calc(var(--bar) + 0.6rem);
+  }
   .done-meta,
-  .done-quote { display: none; }
-  .done-top { padding: 0.8rem 1.1rem 0.6rem; }
-  .done-foot { padding: 0.5rem 1.1rem 0.9rem; }
-  .nova-btn { min-height: 2.4rem; padding: 0.55rem 1.4rem; }
+  .done-quote {
+    display: none;
+  }
+  .done-top {
+    padding: 0.8rem 1.1rem 0.6rem;
+  }
+  .done-foot {
+    padding: 0.5rem 1.1rem 0.9rem;
+  }
+  .nova-btn {
+    min-height: 2.4rem;
+    padding: 0.55rem 1.4rem;
+  }
 }
 
-/* ---------- reduced motion: no curtain, no typing, just the finished picture ---------- */
 @media (prefers-reduced-motion: reduce) {
   .nova,
   .nova-head,
@@ -1039,21 +1694,42 @@ body.nova-on .ct-lens { z-index: 20001; }
   .done-top,
   .done-meta,
   .done-quote,
-  .done-foot { animation: none !important; }
+  .done-foot {
+    animation: none !important;
+  }
   .nova-bar,
   .nova-fig,
   .nova-done,
   .nova-sub,
   .nova-hud,
   .nova-foot,
-  .nova-x { transition: none !important; }
-  .nova-par { transform: none; }
-  /* the receipt says it all; her lines stay available to screen readers only */
-  .nova-sub { width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nova-x {
+    transition: none !important;
+  }
+  .nova-par {
+    transform: none;
+  }
+
+  .nova-sub {
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .nova-rays,
   .nova-grain,
-  .nova-shaft { display: none; }
-  .nova-sub::before { display: none; }
-  .nova-beam { opacity: 0.7; }
-  .nova.is-leaving { animation: nova-out 0.4s ease forwards; }
+  .nova-shaft {
+    display: none;
+  }
+  .nova-sub::before {
+    display: none;
+  }
+  .nova-beam {
+    opacity: 0.7;
+  }
+  .nova.is-leaving {
+    animation: nova-out 0.4s ease forwards;
+  }
 }

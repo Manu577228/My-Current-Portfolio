@@ -1,29 +1,39 @@
-// src/pages/portfolio/NovaDeck.jsx
-// Nova on the Projects page: a slim glass bar that gives a one-line take on
-// whichever card is on top. Tap her face for another comment. Voice is opt-in.
-//
-// Voice engine order: MP3 in /public/audio/projects  ->  browser en-IN voice
-//                     ->  silent (captions only). It never breaks.
-//
-// Every spoken line is { file, text }. The MP3 file name must match `file`
-// (lowercase, .mp3) and live in  public/audio/projects/
-// Reads --bg from .pf-page, so light and dark both work.
-//
-// Play button: shows Play when idle, Pause while she is speaking, and Play
-// (resume) when paused. MP3 lines pause and resume; browser-voice lines stop.
-//
-// Lip sync lives in novaLipSync.js: MP3 clips are analysed once (loudness, vowel
-// colour, sibilance) and the mouth follows the track; browser-voice lines use a
-// text-to-viseme timeline that re-syncs on every word. The caption highlights the
-// word being spoken, and the wink fires on the word "wink".
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { PiPlayFill, PiPauseFill, PiSpeakerHigh, PiSpeakerSlash } from "react-icons/pi";
+import {
+  PiPlayFill,
+  PiPauseFill,
+  PiSpeakerHigh,
+  PiSpeakerSlash,
+} from "react-icons/pi";
 import { NovaPortrait } from "./NovaFaceImage";
 import { LipDriver, parseText, analyzeAudio } from "./novaLipSync";
 import "./Novadeck.css";
 
-// public/audio/projects/<file>.mp3   (PUBLIC_URL keeps it working in sub-folder deploys)
 const PUBLIC =
   typeof process !== "undefined" && process.env && process.env.PUBLIC_URL
     ? process.env.PUBLIC_URL
@@ -40,7 +50,6 @@ const VOICE_ON = {
   text: "Voice on. I'll narrate the deck.",
 };
 
-/* One take per project, keyed by title (same keys as STACKS in Portfolio.jsx). */
 const LINES = {
   "URL Shortener Service": {
     file: "url-shortener-service",
@@ -92,13 +101,11 @@ const LINES = {
   },
 };
 
-// a project that is not listed above: captions and browser voice only, no MP3
 const FALLBACK = {
   file: null,
   text: "A fresh card from the deck. Flip it and see what's under the hood.",
 };
 
-/* Deck-level quips for when you tap her face. */
 const POOL = [
   {
     file: "quip-1",
@@ -128,30 +135,31 @@ const POOL = [
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 
-/* Each MP3 is analysed once and remembered. Resolves to null if anything fails,
-   in which case the live analyser / text timeline takes over. */
 const TRACKS = new Map();
 const loadTrack = (file) => {
   if (!TRACKS.has(file)) {
     TRACKS.set(
       file,
       fetch(`${AUDIO_BASE}/${file}.mp3`)
-        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("missing"))))
+        .then((r) =>
+          r.ok ? r.arrayBuffer() : Promise.reject(new Error("missing")),
+        )
         .then(analyzeAudio)
-        .catch(() => null)
+        .catch(() => null),
     );
   }
   return TRACKS.get(file);
 };
 const pad = (x) => String(x + 1).padStart(2, "0");
 const reduced = () =>
-  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* Browser voice (used only when an MP3 is missing): prefer a natural Indian
-   English female voice, then any en-IN voice, then Hindi-India, then English. */
 const pickVoice = () => {
-  const vs = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
-  const female = /(neerja|heera|veena|priya|raveena|lekha|kalpana|swara|aditi|female)/i;
+  const vs =
+    (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+  const female =
+    /(neerja|heera|veena|priya|raveena|lekha|kalpana|swara|aditi|female)/i;
   const natural = /(natural|online|neural)/i;
   const inVoices = vs.filter((v) => /en[-_]IN/i.test(v.lang));
 
@@ -166,7 +174,6 @@ const pickVoice = () => {
   );
 };
 
-/* ---------- moves her picture for one frame: bob and tilt on the 118 BPM beat, turn toward the cursor ---------- */
 const poseHead = (el, { time, k = 1, look = 0, calm = false }) => {
   if (!el) return;
   const { sin, abs, exp, floor, PI } = Math;
@@ -180,11 +187,10 @@ const poseHead = (el, { time, k = 1, look = 0, calm = false }) => {
   el.style.transform = `translate(${dx.toFixed(2)}%, ${dy.toFixed(2)}%) rotate(${roll.toFixed(2)}deg)`;
 };
 
-/* ---------- Nova's face: your illustration as a round portrait, lips follow her voice ---------- */
 const NovaFace = ({ sig, winkRef }) => {
   const box = useRef(null);
   const head = useRef(null);
-  const pose = useRef({ jaw: 0, shape: 0, fric: 0, tongue: 0 }); // read by the portrait
+  const pose = useRef({ jaw: 0, shape: 0, fric: 0, tongue: 0 });
 
   useEffect(() => {
     const calm = reduced();
@@ -209,7 +215,7 @@ const NovaFace = ({ sig, winkRef }) => {
       const p = pose.current;
       let live = null;
       if (s0.on && !calm) {
-        live = s0.driver.update(now); // jaw / shape / teeth / tongue + the word she is on
+        live = s0.driver.update(now);
         p.jaw = live.jaw;
         p.shape = live.shape;
         p.fric = live.fric;
@@ -227,16 +233,18 @@ const NovaFace = ({ sig, winkRef }) => {
           bars = root ? root.querySelectorAll(".nv-pf-live i") : null;
         }
       }
-      if (root && live) root.style.setProperty("--nv-p", live.progress.toFixed(3));
+      if (root && live)
+        root.style.setProperty("--nv-p", live.progress.toFixed(3));
 
-      // equaliser bars show the real spectrum of what she is saying
       if (bars && bars.length && !calm) {
         let any = false;
         for (let k = 0; k < bars.length; k++) {
           const t = live ? live.bars[k % 5] : 0;
           barSm[k] += (t - barSm[k]) * (t > barSm[k] ? 0.5 : 0.18);
           if (barSm[k] > 0.01) any = true;
-          if (live || barsOn) bars[k].style.transform = `scaleY(${(0.2 + 0.8 * barSm[k]).toFixed(3)})`;
+          if (live || barsOn)
+            bars[k].style.transform =
+              `scaleY(${(0.2 + 0.8 * barSm[k]).toFixed(3)})`;
         }
         if (live) barsOn = true;
         else if (barsOn && !any) {
@@ -248,7 +256,7 @@ const NovaFace = ({ sig, winkRef }) => {
       lookS += (look - lookS) * 0.06;
       poseHead(head.current, {
         time: now / 1000,
-        k: s0.on ? 1 : 0.35, // she dances more while she talks
+        k: s0.on ? 1 : 0.35,
         look: lookS,
         calm,
       });
@@ -258,25 +266,38 @@ const NovaFace = ({ sig, winkRef }) => {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
-      if (bars) for (let k = 0; k < bars.length; k++) bars[k].style.transform = "";
+      if (bars)
+        for (let k = 0; k < bars.length; k++) bars[k].style.transform = "";
     };
-    // eslint-disable-next-line
   }, []);
 
   return (
     <div
       ref={box}
       className="nv-pf-cv"
-      style={{ display: "block", width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden" }}
+      style={{
+        display: "block",
+        width: "100%",
+        height: "100%",
+        borderRadius: "50%",
+        overflow: "hidden",
+      }}
     >
-      <div ref={head} style={{ width: "100%", height: "100%", transformOrigin: "50% 85%", willChange: "transform" }}>
+      <div
+        ref={head}
+        style={{
+          width: "100%",
+          height: "100%",
+          transformOrigin: "50% 85%",
+          willChange: "transform",
+        }}
+      >
         <NovaPortrait poseRef={pose} winkRef={winkRef} zoom={0.96} />
       </div>
     </div>
   );
 };
 
-/* ---------- the bar ---------- */
 const NovaDeck = ({ title, index = 0, total = 0 }) => {
   const [line, setLine] = useState(GREETING);
   const [voiceOn, setVoiceOn] = useState(() => {
@@ -286,27 +307,30 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
       return false;
     }
   });
-  // what the play button shows: "idle" (Play), "playing" (Pause), "paused" (Play = resume)
+
   const [status, setStatus] = useState("idle");
 
-  // on: is she speaking right now?  driver: turns audio / text into a mouth pose
   const sig = useRef(null);
   if (!sig.current) sig.current = { on: false, driver: new LipDriver() };
-  const [activeWord, setActiveWord] = useState(-1); // the word she is on, for the caption
+  const [activeWord, setActiveWord] = useState(-1);
   const winkRef = useRef(0);
   const winkDone = useRef(false);
-  const wink = () => { if (!winkDone.current) { winkDone.current = true; winkRef.current = performance.now(); } };
+  const wink = () => {
+    if (!winkDone.current) {
+      winkDone.current = true;
+      winkRef.current = performance.now();
+    }
+  };
   const audioContextRef = useRef(null);
   const sourceNodes = useRef(new WeakMap());
-  const audioRef = useRef(null); // the MP3 that is currently loaded, if any
-  const utterRef = useRef(null); // the browser-voice utterance that is current, if any
+  const audioRef = useRef(null);
+  const utterRef = useRef(null);
   const mounted = useRef(true);
   const first = useRef(true);
   const quip = useRef(0);
   const voiceRef = useRef(voiceOn);
   voiceRef.current = voiceOn;
 
-  /* One place that updates both the mouth animation and the button. */
   const mark = (st) => {
     sig.current.on = st === "playing";
     if (mounted.current) {
@@ -315,26 +339,22 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
     }
   };
 
-  /* Stop whatever is playing, MP3 or browser voice, and reset the button. */
   const hush = () => {
     winkDone.current = false;
     winkRef.current = 0;
     sig.current.driver.reset();
     const a = audioRef.current;
     audioRef.current = null;
-    utterRef.current = null; // late events from the old utterance are now ignored
+    utterRef.current = null;
     if (a) {
       try {
         a.pause();
-      } catch (e) {
-        /* ignore */
-      }
+      } catch (e) {}
     }
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     mark("idle");
   };
 
-  /* Browser voice, used when there is no MP3 for the line. */
   const speak = (text) => {
     const ss = window.speechSynthesis;
     if (!ss || typeof window.SpeechSynthesisUtterance === "undefined") {
@@ -351,12 +371,11 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
     u.pitch = 1.08;
     u.onstart = () => {
       if (utterRef.current === u) {
-        sig.current.driver.playSpeech(text, u.rate); // text -> mouth shapes, timed to the voice
+        sig.current.driver.playSpeech(text, u.rate);
         mark("playing");
       }
     };
     u.onboundary = (event) => {
-      // every word the voice reaches re-syncs the mouth and the caption
       if (utterRef.current === u) sig.current.driver.boundary(event.charIndex);
     };
     const done = () => {
@@ -365,12 +384,14 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
         mark("idle");
       }
     };
-    u.onend = () => { if (text === GREETING.text) wink(); done(); }; // safety net
+    u.onend = () => {
+      if (text === GREETING.text) wink();
+      done();
+    };
     u.onerror = done;
     ss.speak(u);
   };
 
-  /* Say a line: MP3 first, browser voice if the file is missing. */
   const say = (item) => {
     hush();
     if (!item) return;
@@ -380,7 +401,7 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
     }
 
     const a = new Audio(`${AUDIO_BASE}/${item.file}.mp3`);
-    // Live analyser: only a stand-in for the first moments, until the offline analysis is ready.
+
     let analyser = null;
     let latency = 0;
     try {
@@ -398,14 +419,15 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
         ctx.resume().catch(() => {});
       }
     } catch (e) {
-      analyser = null; // playback and the text timeline still work
+      analyser = null;
     }
     a.preload = "auto";
     audioRef.current = a;
     sig.current.driver.playAudio(a, item.text, { analyser, latency });
-    // exact lip sync: analyse the whole clip, then follow it frame by frame
+
     loadTrack(item.file).then((track) => {
-      if (track && audioRef.current === a) sig.current.driver.setTrack(a, track);
+      if (track && audioRef.current === a)
+        sig.current.driver.setTrack(a, track);
     });
 
     let fell = false;
@@ -421,11 +443,10 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
       if (audioRef.current === a) mark("playing");
     });
     a.addEventListener("pause", () => {
-      // "pause" also fires right before "ended", so ignore that one
       if (audioRef.current === a && !a.ended) mark("paused");
     });
     a.addEventListener("ended", () => {
-      if (item.file === GREETING.file) wink(); // safety net if the word never fired
+      if (item.file === GREETING.file) wink();
       if (audioRef.current === a) {
         audioRef.current = null;
         mark("idle");
@@ -436,9 +457,8 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
     if (p && p.catch) {
       p.catch((err) => {
         if (audioRef.current !== a) return;
-        if (err && err.name === "AbortError") return; // paused or replaced while loading
+        if (err && err.name === "AbortError") return;
         if (err && err.name === "NotAllowedError") {
-          // autoplay blocked: stay quiet until the visitor taps Play
           audioRef.current = null;
           mark("idle");
         } else {
@@ -448,7 +468,6 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
     }
   };
 
-  // a new card on top: she has something to say about it
   useEffect(() => {
     if (first.current) {
       first.current = false;
@@ -457,8 +476,7 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
     const item = LINES[title] || FALLBACK;
     setLine(item);
     if (voiceRef.current) say(item);
-    else hush(); // do not keep reading out the card that just left
-    // eslint-disable-next-line
+    else hush();
   }, [title]);
 
   useEffect(() => {
@@ -471,18 +489,18 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
     }
     return () => {
       mounted.current = false;
-      if (ss && ss.removeEventListener) ss.removeEventListener("voiceschanged", onVoices);
+      if (ss && ss.removeEventListener)
+        ss.removeEventListener("voiceschanged", onVoices);
       hush();
-      if (audioContextRef.current) audioContextRef.current.close().catch(() => {});
+      if (audioContextRef.current)
+        audioContextRef.current.close().catch(() => {});
     };
-    // eslint-disable-next-line
   }, []);
 
-  /* Play / Pause / Resume, one button. */
   const togglePlay = () => {
     if (status === "playing") {
-      if (audioRef.current) audioRef.current.pause(); // MP3: pause, resume later
-      else hush(); // browser voice: stop
+      if (audioRef.current) audioRef.current.pause();
+      else hush();
       return;
     }
     if (status === "paused" && audioRef.current) {
@@ -498,9 +516,7 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
     setVoiceOn(on);
     try {
       localStorage.setItem("pf-nova-voice", on ? "1" : "0");
-    } catch {
-      /* storage can be blocked; that is fine */
-    }
+    } catch {}
     if (on) say(VOICE_ON);
     else hush();
   };
@@ -513,7 +529,6 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
     else hush();
   };
 
-  // the caption, split into the same words the lip sync uses
   const words = useMemo(() => parseText(line.text), [line.text]);
   const wordsRef = useRef(words);
   wordsRef.current = words;
@@ -522,12 +537,17 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
   sig.current.driver.onWord = (i) => {
     setActiveWord(i);
     const w = wordsRef.current[i];
-    // the wink lands on the word "wink" itself
-    if (w && lineRef.current.text === GREETING.text && /^wink/i.test(w.text)) wink();
+
+    if (w && lineRef.current.text === GREETING.text && /^wink/i.test(w.text))
+      wink();
   };
 
   const playLabel =
-    status === "playing" ? "Pause Nova" : status === "paused" ? "Resume Nova" : "Hear this line";
+    status === "playing"
+      ? "Pause Nova"
+      : status === "paused"
+        ? "Resume Nova"
+        : "Hear this line";
 
   return (
     <div
@@ -554,25 +574,42 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
           <b>Nova</b>
           <small>Manu&rsquo;s assistant</small>
           {total ? (
-            <span className="nv-pf-count" aria-label={`Card ${index + 1} of ${total}`}>
+            <span
+              className="nv-pf-count"
+              aria-label={`Card ${index + 1} of ${total}`}
+            >
               {pad(index)}
               <i>/</i>
               {String(total).padStart(2, "0")}
             </span>
           ) : null}
           <span className="nv-pf-live" aria-hidden="true">
-            <i /><i /><i /><i /><i />
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
           </span>
         </div>
-        <p className={`nv-pf-line${activeWord >= 0 ? " is-reading" : ""}`} key={line.text} aria-live="polite">
+        <p
+          className={`nv-pf-line${activeWord >= 0 ? " is-reading" : ""}`}
+          key={line.text}
+          aria-live="polite"
+        >
           {words.map((w, i) => (
             <React.Fragment key={i}>
-              <span className={`nv-w${i < activeWord ? " is-said" : i === activeWord ? " is-now" : ""}`}>{w.text}</span>
+              <span
+                className={`nv-w${i < activeWord ? " is-said" : i === activeWord ? " is-now" : ""}`}
+              >
+                {w.text}
+              </span>
               {i < words.length - 1 ? " " : ""}
             </React.Fragment>
           ))}
         </p>
-        <div className="nv-pf-light-rail" aria-hidden="true"><span /></div>
+        <div className="nv-pf-light-rail" aria-hidden="true">
+          <span />
+        </div>
       </div>
 
       <div className="nv-pf-btns">
@@ -583,18 +620,30 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
           aria-label={playLabel}
           title={playLabel}
         >
-          {status === "playing" ? <PiPauseFill aria-hidden="true" /> : <PiPlayFill aria-hidden="true" />}
+          {status === "playing" ? (
+            <PiPauseFill aria-hidden="true" />
+          ) : (
+            <PiPlayFill aria-hidden="true" />
+          )}
         </button>
         <button
           type="button"
           className={`nv-pf-b nv-pf-voice${voiceOn ? " is-on" : ""}`}
           onClick={toggleVoice}
           aria-pressed={voiceOn}
-          aria-label={voiceOn ? "Turn Nova's voice off" : "Turn Nova's voice on"}
+          aria-label={
+            voiceOn ? "Turn Nova's voice off" : "Turn Nova's voice on"
+          }
           title={voiceOn ? "Voice on" : "Voice off"}
         >
-          {voiceOn ? <PiSpeakerHigh aria-hidden="true" /> : <PiSpeakerSlash aria-hidden="true" />}
-          <span className="nv-pf-b-t" aria-hidden="true">{voiceOn ? "Voice on" : "Voice off"}</span>
+          {voiceOn ? (
+            <PiSpeakerHigh aria-hidden="true" />
+          ) : (
+            <PiSpeakerSlash aria-hidden="true" />
+          )}
+          <span className="nv-pf-b-t" aria-hidden="true">
+            {voiceOn ? "Voice on" : "Voice off"}
+          </span>
         </button>
       </div>
     </div>

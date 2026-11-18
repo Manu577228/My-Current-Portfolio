@@ -1,9 +1,27 @@
-/* ==========================================================
-   CONTACT: Nova, the host bar (Signal edition).
-   Same glass bar as the Projects page. Lives inside .ct-signal,
-   so it reads --ink, --muted, --line, --glass, --glass-2,
-   --inv, --inv-ink and --shelf-rgb / --clay from there.
-   ========================================================== */
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 .nv-ct {
   --nv-a: 43, 196, 168;
@@ -22,16 +40,27 @@
   border-radius: 34px;
   color: var(--ink);
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(var(--nv-a), 0.16), transparent 55%),
-    radial-gradient(90% 120% at 100% 100%, rgba(var(--nv-c), 0.14), transparent 60%),
+    radial-gradient(
+      120% 140% at 0% 0%,
+      rgba(var(--nv-a), 0.16),
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 120% at 100% 100%,
+      rgba(var(--nv-c), 0.14),
+      transparent 60%
+    ),
     linear-gradient(140deg, var(--glass-2), var(--glass));
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   backdrop-filter: blur(22px) saturate(150%);
-  box-shadow: inset 0 1px 0 var(--glass-2), 0 28px 50px -34px rgba(0, 0, 0, 0.55);
-  transition: box-shadow 0.5s ease, border-color 0.5s ease;
+  box-shadow:
+    inset 0 1px 0 var(--glass-2),
+    0 28px 50px -34px rgba(0, 0, 0, 0.55);
+  transition:
+    box-shadow 0.5s ease,
+    border-color 0.5s ease;
 }
 
-/* a thin gradient edge that wakes up while she talks */
 .nv-ct::before {
   content: "";
   position: absolute;
@@ -39,18 +68,30 @@
   z-index: -1;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(115deg, rgba(var(--nv-a), 0.9), rgba(var(--nv-b), 0.35) 35%, rgba(var(--nv-c), 0.9) 65%, rgba(var(--nv-a), 0.9));
+  background: linear-gradient(
+    115deg,
+    rgba(var(--nv-a), 0.9),
+    rgba(var(--nv-b), 0.35) 35%,
+    rgba(var(--nv-c), 0.9) 65%,
+    rgba(var(--nv-a), 0.9)
+  );
   background-size: 220% 100%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
   opacity: 0.38;
   transition: opacity 0.5s ease;
   pointer-events: none;
 }
 
 .nv-ct.is-playing {
-  box-shadow: inset 0 1px 0 var(--glass-2), 0 30px 60px -30px rgba(var(--nv-b), 0.55);
+  box-shadow:
+    inset 0 1px 0 var(--glass-2),
+    0 30px 60px -30px rgba(var(--nv-b), 0.55);
 }
 
 .nv-ct.is-playing::before {
@@ -58,7 +99,6 @@
   animation: nv-ct-edge 5s linear infinite;
 }
 
-/* ---------- orb ---------- */
 .nv-ct-orb {
   position: relative;
   flex: 0 0 auto;
@@ -71,10 +111,19 @@
   inset: -5px;
   border-radius: 50%;
   padding: 2px;
-  background: conic-gradient(rgb(var(--nv-a)), rgb(var(--nv-b)), rgb(var(--nv-c)), rgb(var(--nv-a)));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  background: conic-gradient(
+    rgb(var(--nv-a)),
+    rgb(var(--nv-b)),
+    rgb(var(--nv-c)),
+    rgb(var(--nv-a))
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
   opacity: 0.42;
   transition: opacity 0.4s ease;
   pointer-events: none;
@@ -89,7 +138,6 @@
   opacity: 0.7;
 }
 
-/* a tiny spark on the rim: "tap me for another comment" */
 .nv-ct-orb::after {
   content: "\2726";
   position: absolute;
@@ -117,11 +165,20 @@
   border: 1px solid rgba(79, 227, 200, 0.4);
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 34%, rgba(79, 227, 200, 0.28), transparent 62%),
-    radial-gradient(circle at 50% 100%, rgba(30, 150, 130, 0.3), transparent 70%),
+    radial-gradient(
+      circle at 50% 34%,
+      rgba(79, 227, 200, 0.28),
+      transparent 62%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(30, 150, 130, 0.3),
+      transparent 70%
+    ),
     rgba(43, 33, 25, 0.7);
   box-shadow:
-    0 0 calc(6px + var(--lvl) * 26px) rgba(79, 227, 200, calc(0.18 + var(--lvl) * 0.3)),
+    0 0 calc(6px + var(--lvl) * 26px)
+      rgba(79, 227, 200, calc(0.18 + var(--lvl) * 0.3)),
     inset 0 0 14px rgba(79, 227, 200, 0.14);
   cursor: pointer;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -140,7 +197,6 @@
   overflow: hidden;
 }
 
-/* ---------- text ---------- */
 .nv-ct-body {
   flex: 1 1 auto;
   min-width: 0;
@@ -169,7 +225,6 @@
   color: var(--muted);
 }
 
-/* equaliser: only visible while she speaks */
 .nv-ct-live {
   display: inline-flex;
   align-items: center;
@@ -199,15 +254,22 @@
   animation: nv-ct-eq 0.9s ease-in-out infinite;
 }
 
-.nv-ct-live i:nth-child(2) { animation-delay: 0.12s; }
-.nv-ct-live i:nth-child(3) { animation-delay: 0.26s; }
-.nv-ct-live i:nth-child(4) { animation-delay: 0.08s; }
-.nv-ct-live i:nth-child(5) { animation-delay: 0.2s; }
+.nv-ct-live i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.nv-ct-live i:nth-child(3) {
+  animation-delay: 0.26s;
+}
+.nv-ct-live i:nth-child(4) {
+  animation-delay: 0.08s;
+}
+.nv-ct-live i:nth-child(5) {
+  animation-delay: 0.2s;
+}
 
-/* the speech bubble: its top-left corner points back at the orb */
 .nv-ct-line {
   position: relative;
-  min-height: calc(4.2em + 1.1rem); /* up to three lines reserved, so the bar does not jump */
+  min-height: calc(4.2em + 1.1rem);
   margin: 0.5rem 0 0;
   padding: 0.55rem 0.9rem 0.55rem 1.05rem;
   border: 1px solid var(--line);
@@ -231,7 +293,6 @@
   opacity: 0.85;
 }
 
-/* ---------- buttons ---------- */
 .nv-ct-btns {
   display: flex;
   flex: 0 0 auto;
@@ -253,7 +314,12 @@
   color: var(--ink);
   font-size: 1.05rem;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -284,7 +350,11 @@
 
 .nv-ct-voice.is-on {
   border-color: rgba(var(--nv-b), 0.7);
-  background: linear-gradient(135deg, rgba(var(--nv-a), 0.35), rgba(var(--nv-b), 0.35));
+  background: linear-gradient(
+    135deg,
+    rgba(var(--nv-a), 0.35),
+    rgba(var(--nv-b), 0.35)
+  );
   color: var(--ink);
 }
 
@@ -299,13 +369,20 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nv-ct-face:hover { transform: scale(1.05); }
-  .nv-ct-face:active { transform: scale(0.94); }
-  .nv-ct-play:hover { transform: scale(1.06); }
-  .nv-ct-voice:not(.is-on):hover { background: var(--glass-2); }
+  .nv-ct-face:hover {
+    transform: scale(1.05);
+  }
+  .nv-ct-face:active {
+    transform: scale(0.94);
+  }
+  .nv-ct-play:hover {
+    transform: scale(1.06);
+  }
+  .nv-ct-voice:not(.is-on):hover {
+    background: var(--glass-2);
+  }
 }
 
-/* ---------- captions follow her voice, word by word ---------- */
 .nv-ct-sr {
   position: absolute;
   width: 1px;
@@ -316,45 +393,91 @@
 }
 
 .nv-ct-w {
-  transition: opacity 0.22s ease, color 0.22s ease;
+  transition:
+    opacity 0.22s ease,
+    color 0.22s ease;
 }
 
-.nv-ct-w.is-up { opacity: 0.42; }
-.nv-ct-w.is-said { opacity: 1; }
-.nv-ct-w.is-now { opacity: 1; color: var(--accent, #0a6e5f); }
+.nv-ct-w.is-up {
+  opacity: 0.42;
+}
+.nv-ct-w.is-said {
+  opacity: 1;
+}
+.nv-ct-w.is-now {
+  opacity: 1;
+  color: var(--accent, #0a6e5f);
+}
 
-/* ---------- the equaliser rides her real voice (one frequency band per bar) ---------- */
 .nv-ct {
-  --b1: 0; --b2: 0; --b3: 0; --b4: 0; --b5: 0;
+  --b1: 0;
+  --b2: 0;
+  --b3: 0;
+  --b4: 0;
+  --b5: 0;
 }
 
 .nv-ct.is-playing .nv-ct-live i {
   animation: none;
   transition: transform 0.06s linear;
 }
-.nv-ct.is-playing .nv-ct-live i:nth-child(1) { transform: scaleY(calc(0.18 + var(--b1) * 0.82)); }
-.nv-ct.is-playing .nv-ct-live i:nth-child(2) { transform: scaleY(calc(0.18 + var(--b2) * 0.82)); }
-.nv-ct.is-playing .nv-ct-live i:nth-child(3) { transform: scaleY(calc(0.18 + var(--b3) * 0.82)); }
-.nv-ct.is-playing .nv-ct-live i:nth-child(4) { transform: scaleY(calc(0.18 + var(--b4) * 0.82)); }
-.nv-ct.is-playing .nv-ct-live i:nth-child(5) { transform: scaleY(calc(0.18 + var(--b5) * 0.82)); }
+.nv-ct.is-playing .nv-ct-live i:nth-child(1) {
+  transform: scaleY(calc(0.18 + var(--b1) * 0.82));
+}
+.nv-ct.is-playing .nv-ct-live i:nth-child(2) {
+  transform: scaleY(calc(0.18 + var(--b2) * 0.82));
+}
+.nv-ct.is-playing .nv-ct-live i:nth-child(3) {
+  transform: scaleY(calc(0.18 + var(--b3) * 0.82));
+}
+.nv-ct.is-playing .nv-ct-live i:nth-child(4) {
+  transform: scaleY(calc(0.18 + var(--b4) * 0.82));
+}
+.nv-ct.is-playing .nv-ct-live i:nth-child(5) {
+  transform: scaleY(calc(0.18 + var(--b5) * 0.82));
+}
 
 @keyframes nv-ct-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-@keyframes nv-ct-spin { to { transform: rotate(360deg); } }
-@keyframes nv-ct-edge { to { background-position: -220% 0; } }
+@keyframes nv-ct-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes nv-ct-edge {
+  to {
+    background-position: -220% 0;
+  }
+}
 @keyframes nv-ct-eq {
-  0%, 100% { transform: scaleY(0.25); }
-  50%      { transform: scaleY(1); }
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
 @keyframes nv-ct-beat {
-  0%   { box-shadow: 0 0 0 0 rgba(var(--nv-b), 0.55); }
-  70%  { box-shadow: 0 0 0 11px rgba(var(--nv-b), 0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--nv-b), 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--nv-b), 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(var(--nv-b), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--nv-b), 0);
+  }
 }
 
-/* ---------- phones: same row, icon-only buttons stacked ---------- */
 @media (max-width: 620px) {
   .nv-ct {
     gap: 0.7rem;
@@ -362,20 +485,47 @@
     padding: 0.55rem 0.6rem 0.55rem 0.55rem;
     border-radius: 28px;
   }
-  .nv-ct-orb { width: 3rem; height: 3rem; }
-  .nv-ct-orb::after { width: 1rem; height: 1rem; font-size: 0.52rem; }
-  .nv-ct-name b { font-size: 1rem; }
-  .nv-ct-name small { font-size: 0.72rem; }
-  .nv-ct-live { display: none; }
+  .nv-ct-orb {
+    width: 3rem;
+    height: 3rem;
+  }
+  .nv-ct-orb::after {
+    width: 1rem;
+    height: 1rem;
+    font-size: 0.52rem;
+  }
+  .nv-ct-name b {
+    font-size: 1rem;
+  }
+  .nv-ct-name small {
+    font-size: 0.72rem;
+  }
+  .nv-ct-live {
+    display: none;
+  }
   .nv-ct-line {
     min-height: calc(5.6em + 1rem);
     padding: 0.5rem 0.7rem 0.5rem 0.95rem;
     font-size: 0.84rem;
   }
-  .nv-ct-btns { flex-direction: column; gap: 0.4rem; }
-  .nv-ct-play { width: 2.6rem; height: 2.6rem; font-size: 1.05rem; }
-  .nv-ct-voice { width: 2.6rem; height: 2.6rem; padding: 0; font-size: 1rem; }
-  .nv-ct-b-t { display: none; }
+  .nv-ct-btns {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .nv-ct-play {
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.05rem;
+  }
+  .nv-ct-voice {
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    font-size: 1rem;
+  }
+  .nv-ct-b-t {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -394,5 +544,12 @@
   }
 }
 
-/* Nova portrait from public/images/nova-face.png */
-.nv-ct-photo { display:block; width:100%; height:100%; object-fit:contain; object-position:center; pointer-events:none; user-select:none; }
+.nv-ct-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}

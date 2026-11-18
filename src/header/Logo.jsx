@@ -1,16 +1,39 @@
-import React, { useEffect, useRef, useState } from "react";
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { logotext } from "../content_option"; // Logo.jsx sits in src/header/
+import { logotext } from "../content_option";
 import "./Logo.css";
 
-// Every letter is alive:
-//  - it floats and breathes (weight) on its own rhythm, and a teal glint
-//    runs through the name every few seconds
-//  - the cursor lifts, tilts, grows and colours the letters it is near
-//  - a click makes the letters explode outward and spring back
-//  - a little ball hops after the last word
-const COLORS = ["var(--hd-a, #2bc4a8)", "var(--hd-b, #d68c46)", "var(--hd-c, #0a6e5f)"]; // teal, clay, deep teal / light teal
-const REACH = 72; // px: how far the cursor's pull reaches
+const COLORS = [
+  "var(--hd-a, #2bc4a8)",
+  "var(--hd-b, #d68c46)",
+  "var(--hd-c, #0a6e5f)",
+];
+const REACH = 72;
 
 export const Logo = () => {
   const words = logotext.split(" ").filter(Boolean);
@@ -27,7 +50,7 @@ export const Logo = () => {
       const r = el.getBoundingClientRect();
       const d = Math.hypot(
         e.clientX - (r.left + r.width / 2),
-        e.clientY - (r.top + r.height / 2)
+        e.clientY - (r.top + r.height / 2),
       );
       el.style.setProperty("--t", Math.max(0, 1 - d / REACH).toFixed(3));
     });
@@ -68,9 +91,9 @@ export const Logo = () => {
                   ref={(el) => (letters.current[k - 1] = el)}
                   style={{
                     "--i": k,
-                    "--r": ((k * 37) % 25) - 12, // tilt, degrees
-                    "--x": (((k * 53) % 7) - 3) / 3, // explode sideways
-                    "--y": 0.6 + ((k * 29) % 5) / 5, // explode upwards
+                    "--r": ((k * 37) % 25) - 12,
+                    "--x": (((k * 53) % 7) - 3) / 3,
+                    "--y": 0.6 + ((k * 29) % 5) / 5,
                     "--hc": COLORS[k % 3],
                   }}
                 >

@@ -1,4 +1,27 @@
-/* First screen: particle globe + hyperspace jump. Always dark so the teal reads cleanly. */
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 @property --ang {
   syntax: "<angle>";
@@ -11,21 +34,28 @@
   inset: 0;
   z-index: 6;
 }
+
 .eg-layer {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 40% 42% at 50% 50%, rgba(91, 206, 187, 0.14), transparent 72%),
+    radial-gradient(
+      ellipse 40% 42% at 50% 50%,
+      rgba(91, 206, 187, 0.14),
+      transparent 72%
+    ),
     #03100e;
   color: #eafaf6;
 }
+
 .eg-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
+
 .eg-center {
   position: absolute;
   inset: 0;
@@ -34,7 +64,6 @@
   pointer-events: none;
 }
 
-/* ---- the button: glass pill with a light that runs around its edge ---- */
 .eg-btn {
   pointer-events: auto;
   display: inline-flex;
@@ -45,28 +74,50 @@
   border-radius: 999px;
   background:
     linear-gradient(rgba(4, 22, 20, 0.72), rgba(4, 22, 20, 0.72)) padding-box,
-    conic-gradient(from var(--ang), rgba(91, 206, 187, 0.18), #9be5d8 12%, rgba(91, 206, 187, 0.18) 38%, rgba(91, 206, 187, 0.18)) border-box;
+    conic-gradient(
+        from var(--ang),
+        rgba(91, 206, 187, 0.18),
+        #9be5d8 12%,
+        rgba(91, 206, 187, 0.18) 38%,
+        rgba(91, 206, 187, 0.18)
+      )
+      border-box;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   color: #eafaf6;
   font: inherit;
-  font-family: "Syne", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    "Syne",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   cursor: pointer;
   box-shadow: 0 0 60px -10px rgba(91, 206, 187, 0.55);
   animation: eg-run 4s linear infinite;
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s ease;
   -webkit-tap-highlight-color: transparent;
 }
+
 .eg-btn:hover,
 .eg-btn:focus-visible {
   transform: scale(1.05);
   box-shadow: 0 0 90px -8px rgba(91, 206, 187, 0.85);
 }
-.eg-btn:active { transform: scale(0.97); }
-.eg-btn:focus-visible { outline: 2px solid #9be5d8; outline-offset: 5px; }
+
+.eg-btn:active {
+  transform: scale(0.97);
+}
+
+.eg-btn:focus-visible {
+  outline: 2px solid #9be5d8;
+  outline-offset: 5px;
+}
 
 .eg-icon {
   display: grid;
@@ -78,11 +129,19 @@
   background:
     radial-gradient(circle at 32% 28%, #c4f1e9 0%, rgba(166, 247, 230, 0) 45%),
     radial-gradient(circle at 50% 50%, #5bcebb, #3a9c8c);
-  box-shadow: inset 0 -6px 14px rgba(4, 33, 28, 0.35), 0 0 28px rgba(91, 206, 187, 0.7);
+  box-shadow:
+    inset 0 -6px 14px rgba(4, 33, 28, 0.35),
+    0 0 28px rgba(91, 206, 187, 0.7);
 }
-.eg-icon svg { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+.eg-icon svg {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 .eg-btn:hover .eg-icon svg,
-.eg-btn:focus-visible .eg-icon svg { transform: translateX(4px); }
+.eg-btn:focus-visible .eg-icon svg {
+  transform: translateX(4px);
+}
 
 .eg-hint {
   position: absolute;
@@ -91,42 +150,104 @@
   bottom: max(28px, 5vh);
   margin: 0;
   text-align: center;
-  font-family: "Syne", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    "Syne",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
   font-size: 13px;
   color: rgba(234, 250, 246, 0.5);
 }
 
-@keyframes eg-run { to { --ang: 360deg; } }
+@keyframes eg-run {
+  to {
+    --ang: 360deg;
+  }
+}
 
-/* ---- the jump ---- */
 .eg-flash {
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #d3f6f0 22%, #5bcebb 62%, #2b7d70 100%);
+  background: radial-gradient(
+    circle at 50% 50%,
+    #ffffff 0%,
+    #d3f6f0 22%,
+    #5bcebb 62%,
+    #2b7d70 100%
+  );
 }
-.eg.is-open { pointer-events: none; animation: eg-out 1.6s linear forwards; }
-.eg.is-open .eg-btn { animation: eg-btn-out 0.4s ease forwards; }
-.eg.is-open .eg-hint { opacity: 0; transition: opacity 0.3s ease; }
-.eg.is-open .eg-flash { animation: eg-flash 1.6s ease-in forwards; }
+
+.eg.is-open {
+  pointer-events: none;
+  animation: eg-out 1.6s linear forwards;
+}
+
+.eg.is-open .eg-btn {
+  animation: eg-btn-out 0.4s ease forwards;
+}
+
+.eg.is-open .eg-hint {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.eg.is-open .eg-flash {
+  animation: eg-flash 1.6s ease-in forwards;
+}
 
 @keyframes eg-out {
-  0%, 56% { opacity: 1; }
-  92%, 100% { opacity: 0; }
+  0%,
+  56% {
+    opacity: 1;
+  }
+
+  92%,
+  100% {
+    opacity: 0;
+  }
 }
+
 @keyframes eg-flash {
-  0%, 30% { opacity: 0; }
-  58% { opacity: 1; }
-  100% { opacity: 1; }
+  0%,
+  30% {
+    opacity: 0;
+  }
+
+  58% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+  }
 }
+
 @keyframes eg-btn-out {
-  to { opacity: 0; transform: scale(0.8); }
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .eg-btn { animation: none; }
-  .eg.is-open { animation: eg-fade 0.4s ease forwards; }
-  .eg.is-open .eg-flash { animation: none; }
+  .eg-btn {
+    animation: none;
+  }
+
+  .eg.is-open {
+    animation: eg-fade 0.4s ease forwards;
+  }
+
+  .eg.is-open .eg-flash {
+    animation: none;
+  }
 }
-@keyframes eg-fade { to { opacity: 0; } }
+
+@keyframes eg-fade {
+  to {
+    opacity: 0;
+  }
+}

@@ -1,20 +1,29 @@
-// src/pages/home/HomePanels.jsx
-// Two pop-ups for the home page.
-//
-//   <SupportPanel />  a "ticket": the UPI QR on a scan-line tile, the UPI id
-//                     with a one-tap copy, and (on phones) a button that opens
-//                     the user's UPI app directly.
-//   <HirePanel />     a paper sheet holding the resume PDF, with a Download
-//                     button. Phones get a compact card instead, because
-//                     mobile browsers cannot scroll a PDF inside a page.
-//
-// On phones and tablets the resume is drawn page by page with pdf.js (PdfPages.jsx),
-// because mobile browsers cannot show a PDF inside a page.
-// Both grow out of the button that opened them and shrink back into it.
-// Values (UPI id, resume path) live in ./panelsData.js. The resume always
-// comes from public/resume/Manu-Bharadwaj-Resume.pdf (RESUME_SRC).
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
-import React, {
+import {
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -49,17 +58,13 @@ const calmMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// phones and tablets: their browsers cannot scroll a PDF inside an iframe
 const isTouch = () =>
-  typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+  typeof window !== "undefined" &&
+  window.matchMedia("(pointer: coarse)").matches;
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
 
-/* ------------------------------------------------------------------
-   Panel: the shared shell. Lives in <body>, so it copies the page's
-   resolved colours first. Opens from the clicked button's rectangle.
-   ------------------------------------------------------------------ */
 const Panel = ({ themeRef, from, label, className, onClose, children }) => {
   const cardRef = useRef(null);
   const backRef = useRef(null);
@@ -68,7 +73,8 @@ const Panel = ({ themeRef, from, label, className, onClose, children }) => {
 
   const [theme] = useState(() => {
     const cs = getComputedStyle(themeRef.current);
-    const pick = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
+    const pick = (name, fallback) =>
+      cs.getPropertyValue(name).trim() || fallback;
     return {
       "--ink": pick("--ink", "#f4f4f4"),
       "--paper": pick("--paper", "#0a0a0a"),
@@ -77,7 +83,6 @@ const Panel = ({ themeRef, from, label, className, onClose, children }) => {
     };
   });
 
-  // how far the card has to travel to sit on the button that opened it
   const origin = useCallback(() => {
     const el = cardRef.current;
     const to = el.getBoundingClientRect();
@@ -96,18 +101,22 @@ const Panel = ({ themeRef, from, label, className, onClose, children }) => {
     if (o && !calm) {
       a = el.animate(
         [
-          { transform: `translate(${o.dx}px, ${o.dy}px) scale(${o.s})`, opacity: 0 },
+          {
+            transform: `translate(${o.dx}px, ${o.dy}px) scale(${o.s})`,
+            opacity: 0,
+          },
           { opacity: 1, offset: 0.35 },
           { transform: "translate(0, 0) scale(1)", opacity: 1 },
         ],
-        { duration: 650, easing: EASE, fill: "both" }
+        { duration: 650, easing: EASE, fill: "both" },
       );
     } else {
-      a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm ? 1 : 300, fill: "both" });
+      a = el.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: calm ? 1 : 300,
+        fill: "both",
+      });
     }
-    // Once the card has landed, drop the fill. Otherwise a transform stays
-    // applied to the card forever, and the PDF plugin inside it renders badly.
-    // Cancelling is safe: the natural end state is the same as the last keyframe.
+
     a.finished.then(() => a.cancel()).catch(() => {});
 
     const b = backRef.current.animate([{ opacity: 0 }, { opacity: 1 }], {
@@ -115,7 +124,6 @@ const Panel = ({ themeRef, from, label, className, onClose, children }) => {
       fill: "both",
     });
     b.finished.then(() => b.cancel()).catch(() => {});
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const close = useCallback(() => {
@@ -129,11 +137,17 @@ const Panel = ({ themeRef, from, label, className, onClose, children }) => {
             [
               { transform: "translate(0, 0) scale(1)", opacity: 1 },
               { opacity: 0, offset: 0.7 },
-              { transform: `translate(${o.dx}px, ${o.dy}px) scale(${o.s})`, opacity: 0 },
+              {
+                transform: `translate(${o.dx}px, ${o.dy}px) scale(${o.s})`,
+                opacity: 0,
+              },
             ],
-            { duration: 480, easing: EASE, fill: "both" }
+            { duration: 480, easing: EASE, fill: "both" },
           )
-        : el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm ? 1 : 200, fill: "both" });
+        : el.animate([{ opacity: 1 }, { opacity: 0 }], {
+            duration: calm ? 1 : 200,
+            fill: "both",
+          });
     backRef.current.animate([{ opacity: 1 }, { opacity: 0 }], {
       duration: calm ? 1 : 420,
       fill: "both",
@@ -141,7 +155,6 @@ const Panel = ({ themeRef, from, label, className, onClose, children }) => {
     out.finished.then(onClose).catch(onClose);
   }, [onClose, origin, calm]);
 
-  // Esc closes, Tab stays inside, page scroll is locked, focus goes back after
   useEffect(() => {
     const before = document.activeElement;
     const prevOverflow = document.body.style.overflow;
@@ -157,9 +170,9 @@ const Panel = ({ themeRef, from, label, className, onClose, children }) => {
         return;
       }
       if (e.key !== "Tab") return;
-      const items = Array.from(cardRef.current.querySelectorAll(FOCUSABLE)).filter(
-        (n) => n.offsetParent !== null
-      );
+      const items = Array.from(
+        cardRef.current.querySelectorAll(FOCUSABLE),
+      ).filter((n) => n.offsetParent !== null);
       if (!items.length) return;
       const a = items[0];
       const z = items[items.length - 1];
@@ -180,20 +193,22 @@ const Panel = ({ themeRef, from, label, className, onClose, children }) => {
   }, [close]);
 
   return createPortal(
-    <div className="hp" style={theme} role="dialog" aria-modal="true" aria-label={label}>
+    <div
+      className="hp"
+      style={theme}
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+    >
       <div className="hp-back" ref={backRef} onClick={close} />
       <div className={`hp-card ${className}`} ref={cardRef}>
         {children(close)}
       </div>
     </div>,
-    document.body
+    document.body,
   );
 };
 
-/* ------------------------------------------------------------------
-   Support me: the ticket. <SupportTicket> is the content only, so the
-   pop-up (SupportPanel) and the standalone /support page share it.
-   ------------------------------------------------------------------ */
 export const SupportTicket = ({ onClose, showTitle = true }) => {
   const [copied, setCopied] = useState(false);
   const [qrOk, setQrOk] = useState(true);
@@ -204,7 +219,6 @@ export const SupportTicket = ({ onClose, showTitle = true }) => {
     try {
       await navigator.clipboard.writeText(UPI_ID);
     } catch (e) {
-      // older browsers / blocked clipboard: select-and-copy fallback
       const t = document.createElement("textarea");
       t.value = UPI_ID;
       t.setAttribute("readonly", "");
@@ -213,9 +227,7 @@ export const SupportTicket = ({ onClose, showTitle = true }) => {
       t.select();
       try {
         document.execCommand("copy");
-      } catch (err) {
-        /* nothing else to try */
-      }
+      } catch (err) {}
       document.body.removeChild(t);
     }
     setCopied(true);
@@ -228,7 +240,13 @@ export const SupportTicket = ({ onClose, showTitle = true }) => {
   return (
     <>
       {onClose && (
-        <button type="button" className="hp-x" onClick={onClose} aria-label="Close" data-autofocus>
+        <button
+          type="button"
+          className="hp-x"
+          onClick={onClose}
+          aria-label="Close"
+          data-autofocus
+        >
           <PiX />
         </button>
       )}
@@ -236,12 +254,15 @@ export const SupportTicket = ({ onClose, showTitle = true }) => {
       <p className="hp-eyebrow">Support me</p>
       {showTitle && <h2 className="hp-title">Support my work</h2>}
       <p className="hp-sub">
-        If something I built helped you, you can chip in. In India, scan the code with any UPI
-        app or copy my UPI ID. Anywhere else, use PayPal.Me.
+        If something I built helped you, you can chip in. In India, scan the
+        code with any UPI app or copy my UPI ID. Anywhere else, use PayPal.Me.
       </p>
 
       <div className="hp-qr">
-        <i /><i /><i /><i />
+        <i />
+        <i />
+        <i />
+        <i />
         {qrOk ? (
           <img
             src={QR_SRC}
@@ -250,7 +271,9 @@ export const SupportTicket = ({ onClose, showTitle = true }) => {
             draggable="false"
           />
         ) : (
-          <span className="hp-qr-miss">QR image not found. Add it at {QR_SRC}</span>
+          <span className="hp-qr-miss">
+            QR image not found. Add it at {QR_SRC}
+          </span>
         )}
         <span className="hp-scan" aria-hidden="true" />
       </div>
@@ -270,12 +293,16 @@ export const SupportTicket = ({ onClose, showTitle = true }) => {
           </code>
         </div>
         <button type="button" className="hp-btn is-solid" onClick={copy}>
-          {copied ? <PiCheck aria-hidden="true" /> : <PiCopy aria-hidden="true" />}
+          {copied ? (
+            <PiCheck aria-hidden="true" />
+          ) : (
+            <PiCopy aria-hidden="true" />
+          )}
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
 
-      {/* phones only (see CSS): opens GPay, PhonePe, Paytm, BHIM... */}
+      {}
       <a className="hp-btn hp-pay" href={payHref}>
         <PiDeviceMobile aria-hidden="true" />
         Pay with a UPI app
@@ -316,28 +343,23 @@ export const SupportPanel = ({ themeRef, from, onClose }) => (
   </Panel>
 );
 
-/* ------------------------------------------------------------------
-   Hire me: the paper sheet. Preview and Download both use RESUME_SRC
-   (public/resume/Manu-Bharadwaj-Resume.pdf). Desktop shows the PDF in an
-   iframe; phones and tablets cannot scroll a PDF inside a page, so there it
-   is drawn page by page with pdf.js. Only if that fails too does the card
-   with the Download button appear.
-   ------------------------------------------------------------------ */
-export const HirePanel = ({ themeRef, from, onClose, name = "Manu Bharadwaj", role = "" }) => {
+export const HirePanel = ({
+  themeRef,
+  from,
+  onClose,
+  name = "Manu Bharadwaj",
+  role = "",
+}) => {
   const [first, ...restName] = name.trim().split(/\s+/);
   const rest = restName.join(" ");
 
   const [loaded, setLoaded] = useState(false);
-  const [engine] = useState(() => (isTouch() ? "pdfjs" : "iframe")); // "iframe" | "pdfjs"
+  const [engine] = useState(() => (isTouch() ? "pdfjs" : "iframe"));
   const [pdfFailed, setPdfFailed] = useState(false);
   const readyPdf = useCallback(() => setLoaded(true), []);
   const failPdf = useCallback(() => setPdfFailed(true), []);
   const showCard = engine === "pdfjs" && pdfFailed;
 
-  // Mount the PDF only after the card has finished its open animation (650ms).
-  // If the viewer starts while the card is still scaled and moving, it lays the
-  // text out at the wrong size and the letters come out scrambled. (pdf.js draws
-  // into its own canvases, so on touch devices it can start earlier.)
   const [mountPdf, setMountPdf] = useState(false);
   useEffect(() => {
     const wait = engine === "iframe" ? 800 : 150;
@@ -375,7 +397,12 @@ export const HirePanel = ({ themeRef, from, onClose, name = "Manu Bharadwaj", ro
                 <PiDownloadSimple aria-hidden="true" />
                 Download
               </a>
-              <button type="button" className="hp-x is-inline" onClick={close} aria-label="Close">
+              <button
+                type="button"
+                className="hp-x is-inline"
+                onClick={close}
+                aria-label="Close"
+              >
                 <PiX />
               </button>
             </div>
@@ -384,7 +411,13 @@ export const HirePanel = ({ themeRef, from, onClose, name = "Manu Bharadwaj", ro
           {!showCard ? (
             <div className={`hp-sheet${loaded ? " is-loaded" : ""}`}>
               <div className="hp-skel" aria-hidden="true">
-                <i /><i /><i /><i /><i /><i /><i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
               </div>
               {mountPdf &&
                 (engine === "iframe" ? (
@@ -394,15 +427,19 @@ export const HirePanel = ({ themeRef, from, onClose, name = "Manu Bharadwaj", ro
                     onLoad={readyPdf}
                   />
                 ) : (
-                  <PdfPages src={RESUME_SRC} onReady={readyPdf} onFail={failPdf} />
+                  <PdfPages
+                    src={RESUME_SRC}
+                    onReady={readyPdf}
+                    onFail={failPdf}
+                  />
                 ))}
             </div>
           ) : (
             <div className="hp-fb">
               <PiFilePdf aria-hidden="true" />
               <p>
-                The preview could not load on this device. Tap <b>Download</b> to get my resume
-                as a PDF.
+                The preview could not load on this device. Tap <b>Download</b>{" "}
+                to get my resume as a PDF.
               </p>
             </div>
           )}

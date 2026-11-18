@@ -1,33 +1,38 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import React, { useEffect, useRef } from "react";
 import { voice } from "./voiceMotion";
 
 const portrait = `${process.env.PUBLIC_URL || ""}/images/nova-face.png`;
 
-// src/pages/about/NovaFaceCanvas.jsx
-// Nova's face with a lip-sync rig that FINDS HER LIPS IN THE PICTURE.
-//
-// Needs only  public/images/nova-face.png.
-//
-// Why this version: hard-coded lip coordinates only work for one exact picture. Now, when the image
-// loads, the rig scans the mouth area for the red lips and measures, per column, the top edge of
-// the upper lip, the dark line between the lips, and the bottom edge of the lower lip. Everything
-// (opening, teeth, which pixels move) is built from those measurements, so it fits the real lips
-// even if you swap or resize the picture.
-//
-// While she speaks, a layer is painted over the lips:
-//   dark mouth interior (hint of tongue) -> soft upper teeth -> shadow under the upper lip
-//   -> her real upper lip, lifting a touch -> her real lower lip, dropping.
-// The corners stay put and the middle moves most. It reads `voice` (see voiceMotion.js):
-// open, wide, round, sib. Fully closed = the untouched original picture.
-//
-// Tuning: open the page with  ?mouth=debug  to see the detected lip lines (cyan = top edge,
-// yellow = lip line, magenta = bottom edge) and to make her talk on a loop without audio.
-
-const STEP = 2; // sample spacing in picture px
+const STEP = 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const DEBUG = typeof window !== "undefined" && /[?&]mouth=debug/.test(window.location.search);
-
-/* ---------- find the lips ---------- */
+const DEBUG =
+  typeof window !== "undefined" &&
+  /[?&]mouth=debug/.test(window.location.search);
 
 const smooth = (a, r) => {
   const out = a.slice();
@@ -54,7 +59,6 @@ const median = (a, r) =>
     return w[Math.floor(w.length / 2)];
   });
 
-// fallback if the scan finds nothing: a typical smiling mouth at the centre of the picture
 const fallbackGeometry = (W, H) => {
   const xl = W * 0.428;
   const xr = W * 0.61;
@@ -93,11 +97,15 @@ const detectLips = (img) => {
     cx.drawImage(img, wx0, wy0, w, h, 0, 0, w, h);
     const d = cx.getImageData(0, 0, w, h).data;
 
-    // lip red: strongly red, green and blue far below it (skin is much paler)
     const lip = (x, y) => {
       const i = (y * w + x) * 4;
       const r = d[i];
-      return r > 80 && d[i + 1] < r * 0.46 && d[i + 2] < r * 0.52 && r - d[i + 1] > 55;
+      return (
+        r > 80 &&
+        d[i + 1] < r * 0.46 &&
+        d[i + 2] < r * 0.52 &&
+        r - d[i + 1] > 55
+      );
     };
     const lum = (x, y) => {
       const i = (y * w + x) * 4;
@@ -135,7 +143,8 @@ const detectLips = (img) => {
         break;
       }
     }
-    if (xl < 0 || xr - xl < W * 0.1 || xr - xl > W * 0.3) return fallbackGeometry(W, H);
+    if (xl < 0 || xr - xl < W * 0.1 || xr - xl > W * 0.3)
+      return fallbackGeometry(W, H);
 
     const n = Math.floor((xr - xl - 6) / STEP) + 1;
     let top = [];
@@ -158,7 +167,7 @@ const detectLips = (img) => {
         seam.push((top[i] + bot[i]) / 2);
         continue;
       }
-      // the line between the lips is the darkest row in the middle of the lip
+
       let best = top[i] + span * 0.4;
       let bl = 1e9;
       const y0 = Math.round(top[i] + span * 0.2);
@@ -174,7 +183,6 @@ const detectLips = (img) => {
     }
     const seamS = smooth(smooth(median(seam, 3), 3), 3);
 
-    // back to picture coordinates
     return {
       xl: wx0 + xl,
       xr: wx0 + xr,
@@ -187,8 +195,6 @@ const detectLips = (img) => {
     return fallbackGeometry(W, H);
   }
 };
-
-/* ---------- build the lip layers from the picture ---------- */
 
 const buildRig = (img) => {
   const g = detectLips(img);
@@ -219,7 +225,11 @@ const buildRig = (img) => {
     }),
     teethU: g.xs.map((x) => {
       const u = clamp((x - g.xl) / width);
-      return Math.pow(Math.sin(Math.PI * u), 0.5) * clamp((u - 0.1) / 0.18) * clamp((0.9 - u) / 0.18);
+      return (
+        Math.pow(Math.sin(Math.PI * u), 0.5) *
+        clamp((u - 0.1) / 0.18) *
+        clamp((0.9 - u) / 0.18)
+      );
     }),
   };
 
@@ -228,7 +238,6 @@ const buildRig = (img) => {
   base.height = h;
   base.getContext("2d").drawImage(img, x0, y0, w, h, 0, 0, w, h);
 
-  // cut a layer out of `base` with a per-column soft mask
   const cut = (paintMask) => {
     const cv = document.createElement("canvas");
     cv.width = w;
@@ -245,7 +254,6 @@ const buildRig = (img) => {
     return cv;
   };
 
-  // lower lip: from the lip line to the bottom edge, fading into the chin over a few px
   rig.lower = cut((m, sx, i) => {
     const ya = rig.seam[i] - 0.5;
     const yb = rig.bot[i] + 7;
@@ -257,7 +265,6 @@ const buildRig = (img) => {
     m.fillRect(sx, ya, STEP, yb - ya);
   });
 
-  // upper lip: from just above its top edge (soft) down to the lip line
   rig.upper = cut((m, sx, i) => {
     const ya = rig.top[i] - 4;
     const yb = rig.seam[i] + 0.5;
@@ -275,23 +282,21 @@ const buildRig = (img) => {
   return rig;
 };
 
-/* ---------- paint one frame of the mouth ---------- */
-
 const drawMouth = (rig, s) => {
   const { n, w, h, xs, seam, top, colU, teethU } = rig;
   const ctx = rig.cv.getContext("2d");
-  const dl = s.o * rig.maxOpen; // lower lip drop
-  const du = Math.min(7, dl * 0.12); // upper lip lifts a little
+  const dl = s.o * rig.maxOpen;
+  const du = Math.min(7, dl * 0.12);
   ctx.clearRect(0, 0, w, h);
 
-  // ----- the opening, between the (lifted) upper lip line and the dropped lower lip -----
   ctx.save();
   ctx.beginPath();
   for (let i = 0; i < n; i++) {
     const y = seam[i] - du * colU[i] - 0.6;
     i ? ctx.lineTo(xs[i], y) : ctx.moveTo(xs[i], y);
   }
-  for (let i = n - 1; i >= 0; i--) ctx.lineTo(xs[i], seam[i] + dl * colU[i] + 1.2);
+  for (let i = n - 1; i >= 0; i--)
+    ctx.lineTo(xs[i], seam[i] + dl * colU[i] + 1.2);
   ctx.closePath();
   ctx.clip();
 
@@ -304,12 +309,15 @@ const drawMouth = (rig, s) => {
   const g = ctx.createLinearGradient(0, tMin, 0, tMax + 2);
   g.addColorStop(0, "#1c0309");
   g.addColorStop(0.55, "#3a0a16");
-  g.addColorStop(1, "#6a1b2b"); // a hint of tongue near the lower lip
+  g.addColorStop(1, "#6a1b2b");
   ctx.fillStyle = g;
   ctx.fillRect(0, tMin - 2, w, tMax - tMin + 6);
 
-  // upper teeth: also on "s", "sh" and "ee", even with a small opening
-  const teethAmt = Math.max(clamp((dl - 4) / 14), s.s * 0.85, s.w * 0.45 * clamp(dl / 7));
+  const teethAmt = Math.max(
+    clamp((dl - 4) / 14),
+    s.s * 0.85,
+    s.w * 0.45 * clamp(dl / 7),
+  );
   if (teethAmt > 0.02) {
     const tall = Math.min(Math.max(dl * 0.42, 3 + s.s * 2), rig.maxOpen * 0.28);
     ctx.beginPath();
@@ -318,7 +326,10 @@ const drawMouth = (rig, s) => {
       i ? ctx.lineTo(xs[i], y) : ctx.moveTo(xs[i], y);
     }
     for (let i = n - 1; i >= 0; i--) {
-      ctx.lineTo(xs[i], seam[i] - du * colU[i] + 0.4 + tall * teethU[i] * teethAmt);
+      ctx.lineTo(
+        xs[i],
+        seam[i] - du * colU[i] + 0.4 + tall * teethU[i] * teethAmt,
+      );
     }
     ctx.closePath();
     const tg = ctx.createLinearGradient(0, tMin, 0, tMin + tall + 2);
@@ -329,7 +340,6 @@ const drawMouth = (rig, s) => {
     ctx.fill();
   }
 
-  // shadow the upper lip casts into the mouth
   const sh = ctx.createLinearGradient(0, tMin, 0, tMin + 7);
   sh.addColorStop(0, "rgba(30,2,10,0.55)");
   sh.addColorStop(1, "rgba(30,2,10,0)");
@@ -337,7 +347,6 @@ const drawMouth = (rig, s) => {
   ctx.fillRect(0, tMin - 1, w, 8);
   ctx.restore();
 
-  // ----- her real upper lip (lifting) and lower lip (dropping), column by column -----
   for (let i = 0; i < n; i++) {
     const sx = xs[i] - STEP / 2;
     ctx.drawImage(rig.upper, sx, 0, STEP, h, sx, -du * colU[i], STEP, h);
@@ -347,7 +356,6 @@ const drawMouth = (rig, s) => {
     ctx.drawImage(rig.lower, sx, 0, STEP, h, sx, dl * colU[i], STEP, h);
   }
 
-  // thin dark rim where the dropped lip meets the mouth, so its top edge reads as a lip edge
   ctx.beginPath();
   for (let i = 0; i < n; i++) {
     const y = seam[i] + dl * colU[i] + 0.8;
@@ -358,8 +366,6 @@ const drawMouth = (rig, s) => {
   ctx.lineJoin = "round";
   ctx.stroke();
 };
-
-/* ---------- the component ---------- */
 
 export function NovaPortrait({ ampRef, zoom = 0.96 }) {
   const canvasRef = useRef(null);
@@ -375,14 +381,19 @@ export function NovaPortrait({ ampRef, zoom = 0.96 }) {
     let wasOpen = false;
     let last = performance.now();
     const st = { o: 0, w: 0, r: 0, s: 0 };
-    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // smoothing independent of the frame rate: quick to open, a little slower to close
-    const ease = (cur, tar, dt, up, down) => cur + (tar - cur) * (1 - Math.exp(-dt / (tar > cur ? up : down)));
+    const ease = (cur, tar, dt, up, down) =>
+      cur + (tar - cur) * (1 - Math.exp(-dt / (tar > cur ? up : down)));
 
     const fit = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const want = Math.max(160, Math.min(720, Math.round((canvas.clientWidth || 120) * dpr)));
+      const want = Math.max(
+        160,
+        Math.min(720, Math.round((canvas.clientWidth || 120) * dpr)),
+      );
       if (Math.abs(canvas.width - want) > 8) {
         canvas.width = want;
         canvas.height = want;
@@ -407,7 +418,7 @@ export function NovaPortrait({ ampRef, zoom = 0.96 }) {
 
       if (dl >= 0.6) {
         drawMouth(rig, st);
-        // lips purse for "oo", stretch for "ee": scale the layer sideways around the mouth centre
+
         const cx = (rig.xl + rig.xr) / 2;
         const sx = 1 + 0.035 * st.w - 0.05 * st.r;
         ctx.save();
@@ -449,8 +460,12 @@ export function NovaPortrait({ ampRef, zoom = 0.96 }) {
       if (!rig) {
         rig = buildRig(img);
         dirty = true;
-        // eslint-disable-next-line no-console
-        if (DEBUG) console.log("[Nova mouth] detected lips", { x: [rig.xl, rig.xr], box: [rig.x0, rig.y0, rig.w, rig.h] });
+
+        if (DEBUG)
+          console.log("[Nova mouth] detected lips", {
+            x: [rig.xl, rig.xr],
+            box: [rig.x0, rig.y0, rig.w, rig.h],
+          });
       }
 
       const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
@@ -461,7 +476,6 @@ export function NovaPortrait({ ampRef, zoom = 0.96 }) {
       let rd;
       let sb;
       if (DEBUG) {
-        // talk on a loop so the mouth can be checked without audio
         const t = now / 1000;
         o = clamp(0.5 + 0.5 * Math.sin(t * 5.2));
         wd = clamp(Math.sin(t * 1.7));
@@ -483,7 +497,7 @@ export function NovaPortrait({ ampRef, zoom = 0.96 }) {
 
       fit();
       const open = rig ? st.o * rig.maxOpen >= 0.6 : false;
-      if (!dirty && !open && !wasOpen && !DEBUG) return; // closed and unchanged: nothing to repaint
+      if (!dirty && !open && !wasOpen && !DEBUG) return;
       wasOpen = open;
       dirty = false;
       paint();

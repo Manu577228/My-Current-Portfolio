@@ -1,128 +1,219 @@
-/* Standalone theme toggler, recoloured to the site palette:
-   teal #2bc4a8 / #4fe3c8 and warm clay #d68c46, brown ink. No yellow. */
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 .theme_toggler {
-    background: var(--primary-color);
-    z-index: 999999999;
-    left: 10px;
-    display: flex;
-    height: 50px;
-    align-items: center;
-    padding-left: 10px;
+  background: var(--primary-color);
+  z-index: 999999999;
+  left: 10px;
+  display: flex;
+  height: 50px;
+  align-items: center;
+  padding-left: 10px;
 }
 
-.theme_toggler svg { width: 2em; height: 2em; }
+.theme_toggler svg {
+  width: 2em;
+  height: 2em;
+}
 
-/* round outlined button */
 .theme_toggler .nav_ac {
-    position: relative;
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    border: 2px solid var(--text-color);
-    color: var(--text-color);
-    cursor: pointer;
-    transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background .2s ease,
-        border-color .2s ease, box-shadow .2s ease, color .2s ease;
-    animation: tt-pop .7s cubic-bezier(.34, 1.56, .64, 1) both;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--text-color);
+  color: var(--text-color);
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+  animation: tt-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 .theme_toggler .nav_ac svg {
-    position: relative;
-    width: 24px;
-    height: 24px;
-    fill: currentColor;
-    animation: tt-sway 3.2s ease-in-out infinite;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  animation: tt-sway 3.2s ease-in-out infinite;
 }
 
-/* spinning teal-to-clay ring */
 .theme_toggler .nav_ac::before {
-    content: "";
-    position: absolute;
-    inset: -7px;
-    border-radius: 50%;
-    background: conic-gradient(#2bc4a8, #4fe3c8, #d68c46, #0a6e5f, #2bc4a8);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-    opacity: 0;
-    transform: scale(.6);
-    transition: opacity .2s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1);
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: conic-gradient(#2bc4a8, #4fe3c8, #d68c46, #0a6e5f, #2bc4a8);
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2px)
+  );
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.2s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
 }
 
-/* speech-bubble label */
 .theme_toggler .nav_ac::after {
-    content: "Theme";
-    position: absolute;
-    left: calc(100% + 18px);
-    top: 50%;
-    padding: 4px 11px;
-    border-radius: 14px 14px 14px 3px;
-    border: 2px solid var(--text-color);
-    background: linear-gradient(135deg, #2bc4a8, #d68c46);
-    color: #2b2119;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    box-shadow: 3px 3px 0 var(--text-color);
-    opacity: 0;
-    transform: translateY(-50%) scale(.3) rotate(-12deg);
-    transform-origin: left center;
-    transition: opacity .15s ease, transform .35s cubic-bezier(.34, 1.56, .64, 1);
-    pointer-events: none;
+  content: "Theme";
+  position: absolute;
+  left: calc(100% + 18px);
+  top: 50%;
+  padding: 4px 11px;
+  border-radius: 14px 14px 14px 3px;
+  border: 2px solid var(--text-color);
+  background: linear-gradient(135deg, #2bc4a8, #d68c46);
+  color: #2b2119;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--text-color);
+  opacity: 0;
+  transform: translateY(-50%) scale(0.3) rotate(-12deg);
+  transform-origin: left center;
+  transition:
+    opacity 0.15s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
 }
 
-/* funky hover */
 .theme_toggler .nav_ac:hover {
-    background: linear-gradient(135deg, #2bc4a8, #d68c46);
-    border-color: transparent;
-    color: #2b2119;
-    box-shadow: 5px 5px 0 var(--text-color);
-    transform: translate(-3px, -3px) rotate(-14deg) scale(1.2);
-    animation: tt-jelly .7s both;
+  background: linear-gradient(135deg, #2bc4a8, #d68c46);
+  border-color: transparent;
+  color: #2b2119;
+  box-shadow: 5px 5px 0 var(--text-color);
+  transform: translate(-3px, -3px) rotate(-14deg) scale(1.2);
+  animation: tt-jelly 0.7s both;
 }
 
 .theme_toggler .nav_ac:hover::before {
-    opacity: 1;
-    transform: scale(1);
-    animation: tt-spin 1.4s linear infinite;
+  opacity: 1;
+  transform: scale(1);
+  animation: tt-spin 1.4s linear infinite;
 }
 
 .theme_toggler .nav_ac:hover::after {
-    opacity: 1;
-    transform: translateY(-50%) scale(1) rotate(0);
+  opacity: 1;
+  transform: translateY(-50%) scale(1) rotate(0);
 }
 
-.theme_toggler .nav_ac:focus-visible { outline: 2px solid var(--text-color); outline-offset: 4px; }
+.theme_toggler .nav_ac:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 4px;
+}
 
-.theme_toggler .nav_ac:active svg { animation: tt-flip .5s ease-in-out; }
+.theme_toggler .nav_ac:active svg {
+  animation: tt-flip 0.5s ease-in-out;
+}
 
 @keyframes tt-pop {
-    from { opacity: 0; transform: scale(0) rotate(-180deg); }
-    to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
+
 @keyframes tt-sway {
-    0%, 100% { transform: rotate(-10deg); }
-    50%      { transform: rotate(10deg); }
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
 }
+
 @keyframes tt-jelly {
-    0%   { transform: translate(-3px, -3px) rotate(-14deg) scale(1); }
-    25%  { transform: translate(-3px, -3px) rotate(-14deg) scale(1.4, .8); }
-    45%  { transform: translate(-3px, -3px) rotate(-14deg) scale(.85, 1.35); }
-    65%  { transform: translate(-3px, -3px) rotate(-14deg) scale(1.28, .95); }
-    85%  { transform: translate(-3px, -3px) rotate(-14deg) scale(1.15, 1.25); }
-    100% { transform: translate(-3px, -3px) rotate(-14deg) scale(1.2); }
+  0% {
+    transform: translate(-3px, -3px) rotate(-14deg) scale(1);
+  }
+
+  25% {
+    transform: translate(-3px, -3px) rotate(-14deg) scale(1.4, 0.8);
+  }
+
+  45% {
+    transform: translate(-3px, -3px) rotate(-14deg) scale(0.85, 1.35);
+  }
+
+  65% {
+    transform: translate(-3px, -3px) rotate(-14deg) scale(1.28, 0.95);
+  }
+
+  85% {
+    transform: translate(-3px, -3px) rotate(-14deg) scale(1.15, 1.25);
+  }
+
+  100% {
+    transform: translate(-3px, -3px) rotate(-14deg) scale(1.2);
+  }
 }
-@keyframes tt-spin { to { rotate: 360deg; } }
+
+@keyframes tt-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
 @keyframes tt-flip {
-    from { transform: rotate(0) scale(1); }
-    50%  { transform: rotate(180deg) scale(1.5); }
-    to   { transform: rotate(360deg) scale(1); }
+  from {
+    transform: rotate(0) scale(1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.5);
+  }
+
+  to {
+    transform: rotate(360deg) scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .theme_toggler .nav_ac,
-    .theme_toggler .nav_ac svg,
-    .theme_toggler .nav_ac::before { animation: none !important; }
+  .theme_toggler .nav_ac,
+  .theme_toggler .nav_ac svg,
+  .theme_toggler .nav_ac::before {
+    animation: none !important;
+  }
 }

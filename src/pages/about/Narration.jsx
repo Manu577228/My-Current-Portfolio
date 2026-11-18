@@ -1,13 +1,27 @@
-// src/pages/about/narration.js
-// The script Nova speaks. Chapters 2, 3 and 4 are built from your own
-// content_option data, so the voice never drifts out of date.
-//
-// Audio files (optional, recommended): put MP3s in  public/audio/about/
-// using the file names below. If a file is missing, the page falls back to
-// the browser's built-in en-IN voice, so it always works.
-//
-// Open the About page with  ?narration=script  to see and copy the exact
-// text for every file.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 import { dataabout, worktimeline, skills } from "../../content_option";
 
@@ -27,7 +41,7 @@ const work =
       (w) =>
         `${w.jobtitle}${w.where ? `, at ${w.where}` : ""}${
           w.date ? `, ${w.date}` : ""
-        }.`
+        }.`,
     )
     .join(" ");
 
@@ -53,8 +67,8 @@ export const chapters = [
     scroll: ".say-list",
     spot: ".say",
     follow: true,
-    words: true, // light the sentence word by word, in step with her voice
-    pad: 0,      // a sentence on the page is exactly what she reads
+    words: true,
+    pad: 0,
     text: story,
   },
   {
@@ -64,8 +78,8 @@ export const chapters = [
     scroll: ".timeline",
     spot: ".tl-row",
     follow: true,
-    lead: "Here is where he has worked. ".length, // spoken before the first role
-    pad: 9,                                       // ", at " + ", " + ". " around each role
+    lead: "Here is where he has worked. ".length,
+    pad: 9,
     text: work,
   },
   {
@@ -75,8 +89,9 @@ export const chapters = [
     scroll: ".orb-field",
     spot: ".orb-tag",
     lead: "And here is his toolkit: ".length,
-    pad: 2, // ", " between skills
-    tail: "Go on, push the pebbles around. They always find their way back.".length,
+    pad: 2,
+    tail: "Go on, push the pebbles around. They always find their way back."
+      .length,
     text: toolkit,
   },
   {
@@ -84,7 +99,7 @@ export const chapters = [
     label: "Say hi",
     file: "/audio/about/05-outro.mp3",
     scroll: ".hello",
-    spot: ".hello", // the "Get in touch" card lights up while she says goodbye
+    spot: ".hello",
     text:
       "That is the tour. If something here sparked an idea, head to the contact page and say hello. " +
       `${NAME} would love to hear from you. Thank you for listening.`,

@@ -1,11 +1,27 @@
-// src/pages/about/Narrator.jsx
-// A voice-guided tour of the About page. Nova speaks, the page answers:
-// the sentence being read lights up, the timeline row being described opens
-// its lens, the skill being named inverts, the background spheres breathe
-// with her voice, and the hero letters ripple while she says hello.
-//
-// Engine order per chapter: MP3 in /public/audio/about  ->  browser en-IN
-// voice  ->  silent timed captions. It never breaks.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { PiPlayFill, PiPauseFill, PiX } from "react-icons/pi";
@@ -31,19 +47,21 @@ const splitSentences = (t) =>
     .filter(Boolean);
 
 const pickVoice = () => {
-  const vs = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+  const vs =
+    (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
   const inVoices = vs.filter((v) => /en[-_]IN/i.test(v.lang));
-  const female = /(neerja|heera|veena|priya|raveena|lekha|kalpana|swara|aditi|female)/i;
+  const female =
+    /(neerja|heera|veena|priya|raveena|lekha|kalpana|swara|aditi|female)/i;
   return inVoices.find((v) => female.test(v.name)) || inVoices[0] || null;
 };
 
 const reduced = () =>
-  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- dev sheet: open the page with ?narration=script ---------- */
 const ScriptSheet = () => {
-  const [open, setOpen] = useState(
-    () => window.location.href.includes("narration=script")
+  const [open, setOpen] = useState(() =>
+    window.location.href.includes("narration=script"),
   );
   if (!open) return null;
   return (
@@ -81,29 +99,62 @@ const ScriptSheet = () => {
 
 export const Narrator = ({ rootRef }) => {
   const [idx, setIdx] = useState(0);
-  const [status, setStatus] = useState("idle"); // idle | playing | paused | done
+  const [status, setStatus] = useState("idle");
   const [caption, setCaption] = useState("");
   const [engine, setEngine] = useState("");
   const [seen, setSeen] = useState(false);
 
   const dockRef = useRef(null);
   const R = useRef({
-    gen: 0, idx: 0, status: "idle", mode: "", running: false, raf: 0,
-    audio: null, ctx: null, analyser: null, data: null, reader: null,
-    cues: [], cueAt: 0, uStart: 0, boundary: false, base: 0, total: 1, sLen: 1, mpc: 62,
-    p: 0, lvl: 0, vis: 0, spot: -1, wk: -1, cap: -1, items: [], cum: [],
-    sents: [], sentCum: [], chars: [], userAt: 0,
-    t0: 0, dur: 1, tPause: 0, color: "#fff", frame: 0,
+    gen: 0,
+    idx: 0,
+    status: "idle",
+    mode: "",
+    running: false,
+    raf: 0,
+    audio: null,
+    ctx: null,
+    analyser: null,
+    data: null,
+    reader: null,
+    cues: [],
+    cueAt: 0,
+    uStart: 0,
+    boundary: false,
+    base: 0,
+    total: 1,
+    sLen: 1,
+    mpc: 62,
+    p: 0,
+    lvl: 0,
+    vis: 0,
+    spot: -1,
+    wk: -1,
+    cap: -1,
+    items: [],
+    cum: [],
+    sents: [],
+    sentCum: [],
+    chars: [],
+    userAt: 0,
+    t0: 0,
+    dur: 1,
+    tPause: 0,
+    color: "#fff",
+    frame: 0,
   });
 
-  /* ---------- helpers that touch the page ---------- */
   const root = () => rootRef.current;
 
   const clearSpot = useCallback(() => {
     const el = root();
     if (!el) return;
-    el.querySelectorAll(".speaking").forEach((n) => n.classList.remove("speaking"));
-    el.querySelectorAll(".said, .now").forEach((n) => n.classList.remove("said", "now"));
+    el.querySelectorAll(".speaking").forEach((n) =>
+      n.classList.remove("speaking"),
+    );
+    el.querySelectorAll(".said, .now").forEach((n) =>
+      n.classList.remove("said", "now"),
+    );
     R.current.wk = -1;
     el.classList.remove("narrating");
     el.style.setProperty("--lvl", 0);
@@ -112,7 +163,6 @@ export const Narrator = ({ rootRef }) => {
       c.classList.remove("hot");
     });
     R.current.chars = [];
-    // eslint-disable-next-line
   }, []);
 
   const stopAll = useCallback(() => {
@@ -139,7 +189,6 @@ export const Narrator = ({ rootRef }) => {
     clearSpot();
   }, [clearSpot]);
 
-  /* ---------- the animation loop: progress, spotlight, orb, captions ---------- */
   const loop = useCallback((t) => {
     const r = R.current;
     if (!r.running) return;
@@ -151,7 +200,6 @@ export const Narrator = ({ rootRef }) => {
       if (r.mode === "audio" && r.audio) {
         if (r.audio.duration) r.p = r.audio.currentTime / r.audio.duration;
         if (r.reader) {
-          // real analysis of her recording; the lips are shown as late as the sound is heard
           const f = r.reader();
           pushFrame(t / 1000, f);
           const c = r.ctx;
@@ -159,20 +207,17 @@ export const Narrator = ({ rootRef }) => {
           sampleDelayed(t / 1000, latency);
           lvl = clamp(f.o * 1.05, 0, 1);
         } else {
-          // analyser unavailable: a gentle talking motion so she never freezes
           lvl = 0.3 + 0.25 * Math.sin(t / 130) * Math.sin(t / 410);
           voice.open = clamp(lvl, 0, 1);
           voice.wide = voice.round = voice.sib = 0;
           voice.live = true;
         }
       } else if (r.mode === "speech") {
-        // browser voice: no audio to analyse, so the lips follow the words (syllables + vowels)
         const now = performance.now() / 1000;
         const sinceBoundary = now - r.cueAt;
         if (r.boundary) {
           sampleCues(r.cues, sinceBoundary);
         } else if (r.uStart) {
-          // this voice sends no word events: schedule the whole sentence from its length
           sampleCues(r.cues, now - r.uStart);
           const elapsed = (now - r.uStart) * 1000;
           r.p = clamp((r.base + Math.min(elapsed / r.mpc, r.sLen)) / r.total);
@@ -189,7 +234,7 @@ export const Narrator = ({ rootRef }) => {
         }
       }
     } else {
-      voice.open = voice.wide = voice.round = voice.sib = 0; // paused: lips closed
+      voice.open = voice.wide = voice.round = voice.sib = 0;
     }
     r.p = clamp(r.p);
     lvl = clamp(lvl, 0, 1.2);
@@ -198,14 +243,12 @@ export const Narrator = ({ rootRef }) => {
     const el = root();
     if (el) el.style.setProperty("--lvl", r.vis.toFixed(3));
 
-    // spotlight on the part of the page being described
     if (r.items.length) {
       const total = (r.cum[r.cum.length - 1] || 1) + (ch.tail || 0);
       const at = r.p * total;
       let i = r.cum.findIndex((c) => c > at);
       if (i < 0) i = r.items.length - 1;
       if (i !== r.spot) {
-        // the sentence she just finished keeps no word marks
         if (r.items[r.spot]) {
           r.items[r.spot]
             .querySelectorAll(".said, .now")
@@ -222,13 +265,16 @@ export const Narrator = ({ rootRef }) => {
         }
       }
 
-      // word by word: the words she has said stay lit, the one she is saying turns teal
       if (ch.words) {
         const item = r.items[i];
         const from = i ? r.cum[i - 1] : ch.lead || 0;
         const span = Math.max(1, r.cum[i] - from);
-        const words = item._rw || (item._rw = [...item.querySelectorAll(".rw")]);
-        const k = Math.min(words.length - 1, Math.floor(clamp((at - from) / span) * words.length));
+        const words =
+          item._rw || (item._rw = [...item.querySelectorAll(".rw")]);
+        const k = Math.min(
+          words.length - 1,
+          Math.floor(clamp((at - from) / span) * words.length),
+        );
         if (k !== r.wk) {
           r.wk = k;
           words.forEach((w, j) => {
@@ -239,16 +285,16 @@ export const Narrator = ({ rootRef }) => {
       }
     }
 
-    // hero letters ripple while she says hello
     if (r.idx === 0 && r.chars.length && !paused) {
       r.chars.forEach((c, i) => {
-        const n = clamp(((Math.sin(t / 260 - i * 0.55) + 1) / 2) * (0.3 + r.vis * 1.3));
+        const n = clamp(
+          ((Math.sin(t / 260 - i * 0.55) + 1) / 2) * (0.3 + r.vis * 1.3),
+        );
         c.style.setProperty("--near", n.toFixed(3));
         c.classList.toggle("hot", n > 0.72);
       });
     }
 
-    // live caption
     const len = r.sentCum[r.sentCum.length - 1] || 1;
     let ci = r.sentCum.findIndex((c) => c > r.p * len);
     if (ci < 0) ci = r.sents.length - 1;
@@ -257,18 +303,18 @@ export const Narrator = ({ rootRef }) => {
       setCaption(r.sents[ci] || "");
     }
 
-    // dock: progress ring + orb halo
     const dock = dockRef.current;
     if (dock) {
-      dock.style.setProperty("--prog", ((r.idx + r.p) / chapters.length).toFixed(4));
+      dock.style.setProperty(
+        "--prog",
+        ((r.idx + r.p) / chapters.length).toFixed(4),
+      );
       dock.style.setProperty("--lvl", r.vis.toFixed(3));
     }
 
     r.raf = requestAnimationFrame(loop);
-    // eslint-disable-next-line
   }, []);
 
-  /* ---------- engines ---------- */
   const finish = useCallback((i, gen) => {
     const r = R.current;
     if (gen !== r.gen) return;
@@ -276,7 +322,6 @@ export const Narrator = ({ rootRef }) => {
       setTimeout(() => {
         if (gen === R.current.gen) start(i + 1);
       }, 450);
-      // eslint-disable-next-line
     } else {
       stopAll();
       r.status = "done";
@@ -284,7 +329,6 @@ export const Narrator = ({ rootRef }) => {
       setIdx(chapters.length - 1);
       setCaption("Tour finished. Press play to hear it again.");
     }
-    // eslint-disable-next-line
   }, []);
 
   const speak = (ch, gen, why) => {
@@ -313,7 +357,7 @@ export const Narrator = ({ rootRef }) => {
       if (voice) u.voice = voice;
       u.rate = 0.96;
       u.pitch = 1.08;
-      // what the lips do for this sentence if the voice sends no word events
+
       r.base = base;
       r.total = total;
       r.sLen = s.length;
@@ -329,12 +373,19 @@ export const Narrator = ({ rootRef }) => {
         r.p = clamp((base + e.charIndex) / total);
         r.lvl = 1;
         if (e.name && e.name !== "word") return;
-        // a word event: the lips do exactly this word, starting now
+
         const rest = s.slice(e.charIndex);
-        const len = e.charLength || (rest.match(/^[^\s,.;:!?]+/) || [""])[0].length;
+        const len =
+          e.charLength || (rest.match(/^[^\s,.;:!?]+/) || [""])[0].length;
         r.boundary = true;
         r.cueAt = performance.now() / 1000;
-        r.cues = len ? wordCues(rest.slice(0, len), 0, Math.max(0.16, (len * r.mpc) / 1000)) : [];
+        r.cues = len
+          ? wordCues(
+              rest.slice(0, len),
+              0,
+              Math.max(0.16, (len * r.mpc) / 1000),
+            )
+          : [];
       };
       u.onend = () => {
         base += s.length + 1;
@@ -370,79 +421,82 @@ export const Narrator = ({ rootRef }) => {
     }
   };
 
-  const start = useCallback((i) => {
-    const el = root();
-    if (!el) return;
-    stopAll();
-    const r = R.current;
-    const gen = r.gen;
-    const ch = chapters[i];
+  const start = useCallback(
+    (i) => {
+      const el = root();
+      if (!el) return;
+      stopAll();
+      const r = R.current;
+      const gen = r.gen;
+      const ch = chapters[i];
 
-    r.idx = i;
-    r.p = 0;
-    r.spot = -1;
-    r.cap = -1;
-    r.vis = 0;
-    r.status = "playing";
-    r.running = true;
-    setIdx(i);
-    setStatus("playing");
-    setSeen(true);
-    el.classList.add("narrating");
-    el.classList.add("tour-open"); // the page leaves room under the last card for the open dock
+      r.idx = i;
+      r.p = 0;
+      r.spot = -1;
+      r.cap = -1;
+      r.vis = 0;
+      r.status = "playing";
+      r.running = true;
+      setIdx(i);
+      setStatus("playing");
+      setSeen(true);
+      el.classList.add("narrating");
+      el.classList.add("tour-open");
 
-    // how much spoken text each highlighted item stands for. Chapters set their own
-    // pad (extra spoken characters per item), lead (spoken before the first item)
-    // and tail (spoken after the last), so the spotlight stays in step with her voice.
-    r.items = ch.spot ? [...el.querySelectorAll(ch.spot)] : [];
-    const pad = typeof ch.pad === "number" ? ch.pad : 20;
-    let acc = ch.lead || 0;
-    r.cum = r.items.map((n) => (acc += (n.textContent || "").length + pad));
-    r.sents = splitSentences(ch.text);
-    acc = 0;
-    r.sentCum = r.sents.map((s) => (acc += s.length + 1));
-    r.chars = i === 0 ? [...el.querySelectorAll(".hero-char")] : [];
+      r.items = ch.spot ? [...el.querySelectorAll(ch.spot)] : [];
+      const pad = typeof ch.pad === "number" ? ch.pad : 20;
+      let acc = ch.lead || 0;
+      r.cum = r.items.map((n) => (acc += (n.textContent || "").length + pad));
+      r.sents = splitSentences(ch.text);
+      acc = 0;
+      r.sentCum = r.sents.map((s) => (acc += s.length + 1));
+      r.chars = i === 0 ? [...el.querySelectorAll(".hero-char")] : [];
 
-    const target = ch.scroll && el.querySelector(ch.scroll);
-    if (target && !ch.follow) {
-      target.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
-    }
+      const target = ch.scroll && el.querySelector(ch.scroll);
+      if (target && !ch.follow) {
+        target.scrollIntoView({
+          behavior: reduced() ? "auto" : "smooth",
+          block: "center",
+        });
+      }
 
-    // 1) your recorded voice
-    const a = new Audio();
-    a.preload = "auto";
-    a.crossOrigin = "anonymous";
-    let fell = false;
-    const fallback = (ev) => {
-      if (fell || gen !== R.current.gen) return;
-      fell = true;
-      const why =
-        ev && ev.name
-          ? ev.name
-          : a.error
-          ? `audio error ${a.error.code}`
-          : "audio failed";
-      // eslint-disable-next-line no-console
-      console.warn("[Narrator] could not play", a.src, "->", why);
-      try { a.pause(); } catch (e) {}
-      R.current.audio = null;
-      R.current.analyser = null;
-      R.current.reader = null;
-      speak(ch, gen, why);
-    };
-    a.addEventListener("error", fallback);
-    a.addEventListener("ended", () => finish(i, gen));
-    a.src = ch.file;
-    r.audio = a;
-    r.mode = "audio";
-    setEngine("Nova");
-    attachAnalyser(a);
-    const pr = a.play();
-    if (pr && pr.catch) pr.catch(fallback);
+      const a = new Audio();
+      a.preload = "auto";
+      a.crossOrigin = "anonymous";
+      let fell = false;
+      const fallback = (ev) => {
+        if (fell || gen !== R.current.gen) return;
+        fell = true;
+        const why =
+          ev && ev.name
+            ? ev.name
+            : a.error
+              ? `audio error ${a.error.code}`
+              : "audio failed";
 
-    r.raf = requestAnimationFrame(loop);
-    // eslint-disable-next-line
-  }, [loop, stopAll, finish]);
+        console.warn("[Narrator] could not play", a.src, "->", why);
+        try {
+          a.pause();
+        } catch (e) {}
+        R.current.audio = null;
+        R.current.analyser = null;
+        R.current.reader = null;
+        speak(ch, gen, why);
+      };
+      a.addEventListener("error", fallback);
+      a.addEventListener("ended", () => finish(i, gen));
+      a.src = ch.file;
+      r.audio = a;
+      r.mode = "audio";
+      setEngine("Nova");
+      attachAnalyser(a);
+      const pr = a.play();
+      if (pr && pr.catch) pr.catch(fallback);
+
+      r.raf = requestAnimationFrame(loop);
+    },
+    [loop, stopAll, finish],
+  );
 
   const pause = () => {
     const r = R.current;
@@ -450,7 +504,8 @@ export const Narrator = ({ rootRef }) => {
     setStatus("paused");
     r.tPause = performance.now();
     if (r.audio) r.audio.pause();
-    if (window.speechSynthesis && r.mode === "speech") window.speechSynthesis.pause();
+    if (window.speechSynthesis && r.mode === "speech")
+      window.speechSynthesis.pause();
   };
 
   const resume = () => {
@@ -459,10 +514,11 @@ export const Narrator = ({ rootRef }) => {
     setStatus("playing");
     const gap = performance.now() - r.tPause;
     r.t0 += gap;
-    r.cueAt += gap / 1000; // keep the lips in step after a pause
+    r.cueAt += gap / 1000;
     if (r.uStart) r.uStart += gap / 1000;
     if (r.audio) r.audio.play().catch(() => {});
-    if (window.speechSynthesis && r.mode === "speech") window.speechSynthesis.resume();
+    if (window.speechSynthesis && r.mode === "speech")
+      window.speechSynthesis.resume();
   };
 
   const toggle = () => {
@@ -483,7 +539,6 @@ export const Narrator = ({ rootRef }) => {
     setIdx(0);
   };
 
-  /* ---------- lifecycle ---------- */
   useEffect(() => {
     if (window.speechSynthesis) window.speechSynthesis.getVoices();
     const stamp = () => (R.current.userAt = Date.now());
@@ -504,11 +559,14 @@ export const Narrator = ({ rootRef }) => {
       const c = R.current.ctx;
       if (c && c.close) c.close().catch(() => {});
     };
-    // eslint-disable-next-line
   }, []);
 
   const label =
-    status === "playing" ? "Pause the tour" : status === "paused" ? "Resume the tour" : "Play the tour";
+    status === "playing"
+      ? "Pause the tour"
+      : status === "paused"
+        ? "Resume the tour"
+        : "Play the tour";
 
   return (
     <>
@@ -528,16 +586,25 @@ export const Narrator = ({ rootRef }) => {
               {status === "idle" ? "Hear the story" : chapters[idx].label}
             </span>
             {seen && (
-              <span className="nv-count" aria-label={`Chapter ${idx + 1} of ${chapters.length}`}>
+              <span
+                className="nv-count"
+                aria-label={`Chapter ${idx + 1} of ${chapters.length}`}
+              >
                 {String(idx + 1).padStart(2, "0")}
                 <i>/</i>
                 {String(chapters.length).padStart(2, "0")}
               </span>
             )}
-            {!seen && <small>Voice tour &middot; {chapters.length} chapters</small>}
+            {!seen && (
+              <small>Voice tour &middot; {chapters.length} chapters</small>
+            )}
             {seen && engine && <small>{engine}</small>}
             <span className="nv-live" aria-hidden="true">
-              <i /><i /><i /><i /><i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
             </span>
           </div>
           <p className="nv-cap" key={caption} aria-live="off">
@@ -564,7 +631,11 @@ export const Narrator = ({ rootRef }) => {
             {status === "playing" ? <PiPauseFill /> : <PiPlayFill />}
           </button>
           {seen && (
-            <button className="nv-close" onClick={close} aria-label="Close the tour">
+            <button
+              className="nv-close"
+              onClick={close}
+              aria-label="Close the tour"
+            >
               <PiX />
             </button>
           )}

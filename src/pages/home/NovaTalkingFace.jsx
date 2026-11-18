@@ -1,29 +1,48 @@
-// src/pages/home/NovaTalkingFace.jsx
-// Nova's full face (pigtails included) with a hand-built talking mouth.
-// Picture: public/images/nova-face.png  (1254 x 1254)
-// ampRef.current is 0..1 (how open the mouth is).
-//
-// The upper lip stays put; the lower lip and chin slide down column by column,
-// so the lips stretch like real ones. The mouth also changes SHAPE while she
-// talks (wide "ee" vs narrow "oo"), which is what makes it read as speech.
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const IMG = 1254;
 
-// Mouth geometry in picture pixels (matched to the new PNG).
 const MOUTH = {
-  cx: 651,      // middle of the lips
-  rx: 114,      // half width (lip corners)
-  top: 722,     // parting line, middle
-  corner: 713,  // parting line at the corners (her smile lifts them)
-  slice: 130,   // lower lip + chin that slides down
-  maxGap: 46,   // widest opening
+  cx: 651,
+  rx: 114,
+  top: 722,
+  corner: 713,
+  slice: 130,
+  maxGap: 46,
 };
 
-const SIZE = 900; // canvas resolution
+const SIZE = 900;
 
-const NovaTalkingFace = ({ ampRef, zoom = 1, src = "/images/nova-face.png" }) => {
+const NovaTalkingFace = ({
+  ampRef,
+  zoom = 1,
+  src = "/images/nova-face.png",
+}) => {
   const cv = useRef(null);
 
   useEffect(() => {
@@ -49,8 +68,10 @@ const NovaTalkingFace = ({ ampRef, zoom = 1, src = "/images/nova-face.png" }) =>
       if (gap < 0.8) return;
 
       const { cx, top, corner, slice } = MOUTH;
-      // viseme: mouth narrows a little on big opens ("oo"), widens on small ones ("ee")
-      const rx = MOUTH.rx * (1 - 0.22 * amp * (0.5 + 0.5 * Math.sin(t * 9)) + 0.05 * (1 - amp));
+
+      const rx =
+        MOUTH.rx *
+        (1 - 0.22 * amp * (0.5 + 0.5 * Math.sin(t * 9)) + 0.05 * (1 - amp));
 
       const inside = ctx.createLinearGradient(0, top, 0, top + gap);
       inside.addColorStop(0, "#4a0c18");
@@ -72,20 +93,17 @@ const NovaTalkingFace = ({ ampRef, zoom = 1, src = "/images/nova-face.png" }) =>
         ctx.fillStyle = inside;
         ctx.fillRect(x, ys - 0.5, 2.6, d + 1);
 
-        // tongue, only when she opens wide
         if (d > 14 && Math.abs(u) < 0.5) {
           ctx.fillStyle = "#9c3b4c";
           ctx.fillRect(x, ys + d * 0.6, 2.6, d * 0.4);
         }
 
-        // upper teeth
         if (Math.abs(u) < 0.68) {
           const th = Math.min(d * 0.55, 20 * (1 - u * u));
           ctx.fillStyle = teeth;
           ctx.fillRect(x, ys, 2.6, th);
         }
 
-        // lower lip and chin, slid down
         ctx.drawImage(img, x, ys, 2, slice, x, ys + d, 2.6, slice);
       }
     };
@@ -93,8 +111,9 @@ const NovaTalkingFace = ({ ampRef, zoom = 1, src = "/images/nova-face.png" }) =>
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
       if (!ready) return;
-      const a = Math.round(Math.min(1, Math.max(0, ampRef.current || 0)) * 50) / 50;
-      // while talking, redraw every frame so the mouth shape keeps changing
+      const a =
+        Math.round(Math.min(1, Math.max(0, ampRef.current || 0)) * 50) / 50;
+
       if (a === last && a === 0) return;
       last = a;
       draw(a, now / 1000);
@@ -107,7 +126,6 @@ const NovaTalkingFace = ({ ampRef, zoom = 1, src = "/images/nova-face.png" }) =>
     img.src = src;
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-    // eslint-disable-next-line
   }, [src, zoom]);
 
   return (

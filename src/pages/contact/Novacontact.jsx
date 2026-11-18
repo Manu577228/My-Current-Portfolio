@@ -1,27 +1,54 @@
-// src/pages/contact/NovaContact.jsx  (Signal edition)
-// Same Nova, same cues, same MP3 folder (/public/audio/contact). New in this version:
-//   - the bar matches the Projects bar: spinning ring, equaliser, glowing edge while she speaks
-//   - levelRef: her real voice level is written here every frame, so the page's signal line
-//     rides her actual voice.
-//
-// Props:
-//   cue       { key, n }  set by the contact page whenever something happens
-//   hush      true while the full-screen Nova is open (this bar goes quiet)
-//   levelRef  optional ref; .current receives her voice level 0..1
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
 
-import React, { useEffect, useRef, useState } from "react";
-import { PiPlayFill, PiPauseFill, PiSpeakerHigh, PiSpeakerSlash } from "react-icons/pi";
+import { useEffect, useRef, useState } from "react";
+import {
+  PiPlayFill,
+  PiPauseFill,
+  PiSpeakerHigh,
+  PiSpeakerSlash,
+} from "react-icons/pi";
 import { poseHead } from "./novaPose";
 import { ContactNovaPortrait } from "./ContactNovaPortrait";
 import "./Novacontact.css";
-import { attachNovaLipAudio, smoothNovaMouth, makeMouthState, CLOSED_MOUTH } from "./novaLipAudio";
+import {
+  attachNovaLipAudio,
+  smoothNovaMouth,
+  makeMouthState,
+  CLOSED_MOUTH,
+} from "./novaLipAudio";
 
-// open the page with ?novadebug to see the calibration ellipse on Nova's mouth
-const MOUTH_DEBUG = typeof window !== "undefined" && /[?&]novadebug\b/.test(window.location.search);
+const MOUTH_DEBUG =
+  typeof window !== "undefined" &&
+  /[?&]novadebug\b/.test(window.location.search);
 
-/* roughly when each word is spoken: longer words and words before a comma or full stop take longer */
 const wordTimeline = (words) => {
-  const w = words.map((x) => x.replace(/[^\w']/g, "").length + 1.5 + (/[.,;:!?]$/.test(x) ? 3.5 : 0));
+  const w = words.map(
+    (x) =>
+      x.replace(/[^\w']/g, "").length + 1.5 + (/[.,;:!?]$/.test(x) ? 3.5 : 0),
+  );
   const total = w.reduce((a, b) => a + b, 0);
   let acc = 0;
   return w.map((x) => (acc += x) / total);
@@ -113,7 +140,8 @@ const POOL = [
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 const reduced = () =>
-  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Nova's face: your illustration as a round portrait, lips open with her voice ---------- */
 const NovaFace = ({ sig, levelRef }) => {
@@ -140,7 +168,8 @@ const NovaFace = ({ sig, levelRef }) => {
       const s0 = sig.current;
       const dt = last.current ? (now - last.current) / 1000 : 0.016;
       last.current = now;
-      const target = s0.on && s0.analyser ? s0.analyser.shape(now) : CLOSED_MOUTH;
+      const target =
+        s0.on && s0.analyser ? s0.analyser.shape(now) : CLOSED_MOUTH;
       const m = smoothNovaMouth(mouth.current, target, dt);
       amp.current = clamp(m.open, 0, 1);
       if (levelRef) levelRef.current = amp.current; // the page's signal line rides this
@@ -149,7 +178,8 @@ const NovaFace = ({ sig, levelRef }) => {
         // her real voice drives the little equaliser, one band per bar
         const bar = box.current.closest(".nv-ct");
         if (bar) {
-          for (let i = 0; i < m.bands.length; i++) bar.style.setProperty(`--b${i + 1}`, m.bands[i].toFixed(3));
+          for (let i = 0; i < m.bands.length; i++)
+            bar.style.setProperty(`--b${i + 1}`, m.bands[i].toFixed(3));
         }
       }
 
@@ -175,10 +205,29 @@ const NovaFace = ({ sig, levelRef }) => {
     <div
       ref={box}
       className="nv-ct-cv"
-      style={{ display: "block", width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden" }}
+      style={{
+        display: "block",
+        width: "100%",
+        height: "100%",
+        borderRadius: "50%",
+        overflow: "hidden",
+      }}
     >
-      <div ref={head} style={{ width: "100%", height: "100%", transformOrigin: "50% 85%", willChange: "transform" }}>
-        <ContactNovaPortrait ampRef={amp} mouthRef={mouth} zoom={0.96} debug={MOUTH_DEBUG} />
+      <div
+        ref={head}
+        style={{
+          width: "100%",
+          height: "100%",
+          transformOrigin: "50% 85%",
+          willChange: "transform",
+        }}
+      >
+        <ContactNovaPortrait
+          ampRef={amp}
+          mouthRef={mouth}
+          zoom={0.96}
+          debug={MOUTH_DEBUG}
+        />
       </div>
     </div>
   );
@@ -381,7 +430,11 @@ const NovaContact = ({ cue, hush: quiet = false, levelRef }) => {
   const words = line.text.split(" ");
 
   const playLabel =
-    status === "playing" ? "Pause Nova" : status === "paused" ? "Resume Nova" : "Hear this line";
+    status === "playing"
+      ? "Pause Nova"
+      : status === "paused"
+        ? "Resume Nova"
+        : "Hear this line";
 
   return (
     <div
@@ -407,7 +460,11 @@ const NovaContact = ({ cue, hush: quiet = false, levelRef }) => {
           <b>Nova</b>
           <small>Manu&rsquo;s assistant</small>
           <span className="nv-ct-live" aria-hidden="true">
-            <i /><i /><i /><i /><i />
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
           </span>
         </div>
         <p className="nv-ct-line" key={line.text} aria-live="polite">
@@ -417,7 +474,13 @@ const NovaContact = ({ cue, hush: quiet = false, levelRef }) => {
               <span
                 key={i}
                 className={`nv-ct-w${
-                  wordIdx < 0 ? "" : i < wordIdx ? " is-said" : i === wordIdx ? " is-now" : " is-up"
+                  wordIdx < 0
+                    ? ""
+                    : i < wordIdx
+                      ? " is-said"
+                      : i === wordIdx
+                        ? " is-now"
+                        : " is-up"
                 }`}
               >
                 {w}{" "}
@@ -435,18 +498,30 @@ const NovaContact = ({ cue, hush: quiet = false, levelRef }) => {
           aria-label={playLabel}
           title={playLabel}
         >
-          {status === "playing" ? <PiPauseFill aria-hidden="true" /> : <PiPlayFill aria-hidden="true" />}
+          {status === "playing" ? (
+            <PiPauseFill aria-hidden="true" />
+          ) : (
+            <PiPlayFill aria-hidden="true" />
+          )}
         </button>
         <button
           type="button"
           className={`nv-ct-b nv-ct-voice${voiceOn ? " is-on" : ""}`}
           onClick={toggleVoice}
           aria-pressed={voiceOn}
-          aria-label={voiceOn ? "Turn Nova's voice off" : "Turn Nova's voice on"}
+          aria-label={
+            voiceOn ? "Turn Nova's voice off" : "Turn Nova's voice on"
+          }
           title={voiceOn ? "Voice on" : "Voice off"}
         >
-          {voiceOn ? <PiSpeakerHigh aria-hidden="true" /> : <PiSpeakerSlash aria-hidden="true" />}
-          <span className="nv-ct-b-t" aria-hidden="true">{voiceOn ? "Voice on" : "Voice off"}</span>
+          {voiceOn ? (
+            <PiSpeakerHigh aria-hidden="true" />
+          ) : (
+            <PiSpeakerSlash aria-hidden="true" />
+          )}
+          <span className="nv-ct-b-t" aria-hidden="true">
+            {voiceOn ? "Voice on" : "Voice off"}
+          </span>
         </button>
       </div>
     </div>
