@@ -1,0 +1,113 @@
+/* ==========================================================
+   ABOUT: "Skill globe" (SkillOrb.jsx). Imported by the component.
+   Lives inside the dark .field-wrap.glass panel, so text is light.
+   ========================================================== */
+
+.orb-field {
+  position: relative;
+  height: clamp(380px, 52vw, 560px);
+  overflow: hidden;
+  border-radius: inherit;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  /* a sideways swipe spins it; up and down still scrolls the page */
+  touch-action: pan-y;
+}
+
+.orb-field:active {
+  cursor: grabbing;
+}
+
+/* the light inside the globe, swelling with Nova's voice */
+.orb-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: min(72%, 540px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--mint), 0.3), rgba(var(--teal), 0.12) 46%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* a faint equator */
+.orb-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: min(86%, 700px);
+  height: 22%;
+  border: 1px dashed rgba(var(--mint), 0.22);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orb-tag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  padding: 0.5em 1.1em;
+  border: 1px solid rgba(var(--mint), 0.3);
+  border-radius: 999px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.18), transparent 60%),
+    rgba(255, 255, 255, 0.07);
+  color: #f7eedf;
+  font: 700 clamp(0.78rem, 1.5vw, 1.05rem) / 1 var(--display, system-ui, sans-serif);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.orb-tag.front {
+  border-color: rgba(var(--mint), 0.7);
+  box-shadow: 0 0 24px -6px rgba(var(--mint), 0.7);
+}
+
+/* the skill Nova is naming, or the one under the pointer */
+.orb-tag.speaking,
+.orb-tag:hover {
+  border-color: transparent;
+  background: rgb(var(--mint));
+  color: #0b1f1a;
+  box-shadow: 0 0 34px -4px rgba(var(--mint), 0.9);
+}
+
+.orb-tag:focus-visible {
+  outline: 2px solid #f7eedf;
+  outline-offset: 3px;
+}
+
+.orb-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1rem;
+  z-index: 200;
+  margin: 0;
+  color: rgba(247, 238, 223, 0.6);
+  font-size: 0.78rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .orb-field {
+    height: clamp(360px, 95vw, 460px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-tag {
+    transition: none;
+  }
+}

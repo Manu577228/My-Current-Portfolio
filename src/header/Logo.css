@@ -1,0 +1,163 @@
+/* same font file request as the Home page, so the two never disagree */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap");
+
+/* Colour follows the header ink (--hd-ink in the header stylesheet):
+   warm brown on the cream theme, warm cream on the dark theme.
+   Teal and warm clay are the Projects / Contact accents. */
+a.hx-logo.hx-logo {
+  --roll: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  display: inline-flex;
+  align-items: center;
+  /* a roomier hit area so the letters can react before the cursor lands */
+  margin: -.5rem -.7rem !important;
+  padding: .5rem .7rem !important;
+  border: 0 !important;
+  background: none !important;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1;
+  color: var(--hd-ink, #2b2119) !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a.hx-logo.hx-logo::before,
+a.hx-logo.hx-logo::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ---------- full name, stacked ---------- */
+.hx-name {
+  display: flex;
+  flex-direction: column;
+  padding-left: .06em;               /* room for the first letter's left edge */
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 800;
+  font-stretch: 78%;
+  letter-spacing: -.02em;
+  line-height: .94;
+}
+
+.hx-line {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+/* outer letter: reacts to the cursor (--t is 0..1, set from JS) */
+.hx-l {
+  --t: 0;
+  display: inline-block;
+  transform:
+    translateY(calc(var(--t) * -.3em))
+    rotate(calc(var(--t) * var(--r) * 1.6deg))
+    scale(calc(1 + var(--t) * .42));
+  color: color-mix(in srgb, var(--hd-ink, #2b2119), var(--hc) calc(var(--t) * 100%));
+  transition: transform .28s var(--spring), color .28s ease;
+  will-change: transform;
+}
+
+/* inner glyph: its own idle life */
+.hx-g {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  animation:
+    hx-float 3.4s ease-in-out calc(var(--i) * -.27s) infinite,
+    hx-breathe 4.2s ease-in-out calc(var(--i) * -.31s) infinite,
+    hx-glint 7s ease-in-out calc(var(--i) * .12s) infinite;
+}
+
+/* the ball that hops after the name */
+.hx-dot {
+  flex: none;
+  width: .24em;
+  height: .24em;
+  margin-left: .1em;
+  border-radius: 50%;
+  background: var(--hd-a, #2bc4a8);
+  transform-origin: 50% 100%;
+  animation:
+    hx-hop 3.6s ease-in-out infinite,
+    hx-dotcolor 5.4s steps(1, end) infinite;
+}
+
+/* click: letters explode outward and spring back */
+.hx-logo.is-boom .hx-l {
+  animation: hx-boom 1s var(--spring) calc(var(--i) * 22ms) both;
+}
+
+.hx-logo.is-boom .hx-dot {
+  animation: hx-hop 1s ease-in-out 0s 1, hx-dotcolor 5.4s steps(1, end) infinite;
+}
+
+@media (hover: hover) {
+  /* while the cursor is here the idle sway calms down so the pull reads clearly */
+  .hx-logo:hover .hx-g {
+    animation-play-state: paused;
+  }
+}
+
+a.hx-logo.hx-logo:focus-visible {
+  outline: 2px solid var(--hd-ink, #2b2119);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes hx-float {
+  0%, 100% { transform: translateY(0) rotate(calc(var(--r) * -.12deg)); }
+  50%      { transform: translateY(-.07em) rotate(calc(var(--r) * .12deg)); }
+}
+
+@keyframes hx-breathe {
+  0%, 100% { font-weight: 800; }
+  50%      { font-weight: 440; }
+}
+
+/* a teal glint travels through the letters */
+@keyframes hx-glint {
+  0%, 12%, 100% { color: inherit; }
+  4%            { color: var(--hd-a, #2bc4a8); }
+}
+
+@keyframes hx-hop {
+  0%   { transform: translateY(0) scale(1.4, .6); }
+  20%  { transform: translateY(-.95em) scale(.8, 1.25); }
+  40%  { transform: translateY(0) scale(1.4, .6); }
+  48%  { transform: translateY(-.28em) scale(.95, 1.05); }
+  56%  { transform: translateY(0) scale(1.15, .85); }
+  70%, 100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes hx-dotcolor {
+  0%   { background: var(--hd-a, #2bc4a8); }
+  33%  { background: var(--hd-b, #d68c46); }
+  66%  { background: var(--hd-c, #0a6e5f); }
+}
+
+@keyframes hx-boom {
+  0%   { transform: none; color: inherit; }
+  30%  {
+    transform:
+      translate(calc(var(--x) * 1.1em), calc(var(--y) * -1.5em))
+      rotate(calc(var(--r) * 22deg))
+      scale(1.5);
+    color: var(--hc);
+  }
+  65%  { transform: translateY(.12em) scale(.9); color: var(--hc); }
+  100% { transform: none; color: inherit; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-g,
+  .hx-dot,
+  .hx-logo.is-boom .hx-l,
+  .hx-logo.is-boom .hx-dot {
+    animation: none;
+  }
+
+  .hx-l {
+    transition: none;
+  }
+}

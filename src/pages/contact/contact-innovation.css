@@ -1,0 +1,216 @@
+/* ==========================================================
+   CONTACT: innovation layer. Import AFTER style.css.
+   Adds: lens cursor, live postcard that flies away on send,
+   topic chips, prismatic rim on the form pane.
+   ========================================================== */
+
+@property --ang {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---------- liquid-glass lens that trails the cursor ---------- */
+.ct-lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  scale: .6;
+  border: 1px solid rgba(255, 255, 255, .38);
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .22), transparent 55%);
+  -webkit-backdrop-filter: brightness(1.18) saturate(190%) contrast(1.08) blur(.6px);
+  backdrop-filter: brightness(1.18) saturate(190%) contrast(1.08) blur(.6px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .55),
+    inset 0 -10px 18px rgba(0, 0, 0, .12),
+    0 22px 40px -18px rgba(0, 0, 0, .5);
+  transition: opacity .3s ease, scale .5s cubic-bezier(.2, .8, .2, 1);
+  will-change: transform;
+}
+
+.ct-lens.on { opacity: 1; scale: 1; }
+.ct-lens.big { scale: 1.55; }
+
+@media (pointer: coarse) {
+  .ct-lens { display: none; }
+}
+
+/* ---------- prismatic rim on the form pane ---------- */
+.ct-root .ct-sheet::after {
+  background: conic-gradient(
+    from var(--ang),
+    rgba(255, 255, 255, .75),
+    rgba(255, 255, 255, .05) 22%,
+    rgba(255, 255, 255, .03) 55%,
+    rgba(0, 0, 0, .25) 78%,
+    rgba(255, 255, 255, .75)
+  );
+  animation: ct-orbit 9s linear infinite;
+}
+
+/* ---------- topic chips ---------- */
+.ct-root .ct-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 1.5rem;
+}
+
+.ct-root .ct-topic {
+  padding: .5rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--ct-t26);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, .2), transparent 55%),
+    var(--ct-t06);
+  color: var(--text-color);
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+  transition: background-color .3s ease, color .3s ease,
+              transform .4s cubic-bezier(.2, .8, .2, 1);
+}
+
+.ct-root .ct-topic:hover { transform: translateY(-2px); }
+
+.ct-root .ct-topic.on {
+  background: var(--text-color);
+  color: var(--bg-color);
+  border-color: var(--text-color);
+}
+
+/* ---------- the postcard ---------- */
+.ct-root .ct-card {
+  margin-top: 1.4rem;
+  padding: 1.5rem 1.6rem 1.3rem;
+  border-radius: 24px;
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ct-root .ct-card::after {
+  /* a dashed 'postal' rim instead of the plain light rim */
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  inset: 10px;
+  padding: 0;
+  border: 1px dashed var(--ct-t26);
+  border-radius: 16px;
+}
+
+.ct-root .ct-stamp {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.2rem;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 4.2rem;
+  border: 2px dashed var(--ct-t26);
+  border-radius: 6px;
+  rotate: 4deg;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-size: 1.2rem;
+  opacity: .8;
+  transition: rotate .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.ct-root .ct-card.has-ink .ct-stamp { rotate: -5deg; }
+
+.ct-root .ct-card-to {
+  margin: 0 0 .9rem;
+  font-size: .82rem;
+  opacity: .65;
+}
+
+.ct-root .ct-card-to b { font-weight: 700; }
+
+.ct-root .ct-card-tag {
+  align-self: flex-start;
+  margin-bottom: .8rem;
+  padding: .2rem .7rem;
+  border-radius: 999px;
+  background: var(--text-color);
+  color: var(--bg-color);
+  font-size: .72rem;
+  font-weight: 700;
+  animation: ct-rise .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.ct-root .ct-card-msg {
+  flex: 1;
+  margin: 0 0 1rem;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: .35;
+  transition: opacity .4s ease;
+}
+
+.ct-root .ct-card.has-ink .ct-card-msg { opacity: 1; }
+
+.ct-root .ct-card-from {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-top: .8rem;
+  border-top: 1px solid var(--ct-t18);
+  font-size: .95rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ct-root .ct-card-from i {
+  font-style: normal;
+  font-size: .8rem;
+  font-weight: 500;
+  opacity: .6;
+}
+
+/* sent: the postcard folds up and flies away */
+.ct-root .ct-card.is-sent {
+  animation: ct-fly 1.4s cubic-bezier(.6, 0, .2, 1) forwards;
+  pointer-events: none;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes ct-orbit {
+  to { --ang: 360deg; }
+}
+
+@keyframes ct-rise {
+  from { opacity: 0; translate: 0 8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes ct-fly {
+  0%   { translate: 0 0; rotate: 0deg; scale: 1; opacity: 1; }
+  25%  { translate: 0 10px; rotate: -3deg; scale: .96; opacity: 1; }
+  100% { translate: 55vw -75vh; rotate: 24deg; scale: .25; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-root .ct-sheet::after,
+  .ct-root .ct-card.is-sent,
+  .ct-root .ct-card-tag { animation: none; }
+  .ct-lens { display: none; }
+  .ct-root .ct-card.is-sent { opacity: .4; }
+}

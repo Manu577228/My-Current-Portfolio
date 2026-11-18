@@ -1,0 +1,424 @@
+/* ================================================================== */
+/*  STACK RUSH: the game under the Projects reel.                      */
+/*  Page text uses the .pf-page tokens (light and dark both work).     */
+/*  The stage is always night-dark and takes --a / --b / --night from  */
+/*  the project in front, so every card has its own colours.           */
+/* ================================================================== */
+
+.gm {
+    --a: #2bc4a8;
+    --b: #4fe3c8;
+    --night: #08141a;
+    width: min(100%, 54rem);
+    margin: 4.5rem auto 0;
+}
+
+.gm *,
+.gm *::before,
+.gm *::after {
+    box-sizing: border-box;
+}
+
+.gm-head {
+    margin-bottom: 1.6rem;
+    text-align: center;
+}
+
+.gm-head h2 {
+    margin: 0 0 0.7rem;
+    font-family: var(--display, "Instrument Sans", system-ui, sans-serif);
+    font-style: normal;
+    font-weight: 700;
+    font-size: clamp(2rem, 5.6vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+}
+
+.gm-head p {
+    max-width: 34rem;
+    margin: 0 auto;
+    font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+/* ---------- the stage ---------- */
+.gm-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: var(--night);
+    box-shadow: 0 40px 90px -40px var(--a);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.gm-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* thin progress line across the top */
+.gm-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.gm-bar i {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--a), var(--b));
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 0 14px var(--a);
+}
+
+.gm-hud {
+    position: absolute;
+    top: 0.9rem;
+    left: 1rem;
+    right: 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    pointer-events: none;
+    color: #fff;
+}
+
+.gm-lvl {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.gm-lvl b {
+    font-family: var(--display, system-ui, sans-serif);
+    font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.gm-lvl small {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.72);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+
+.gm-lives {
+    display: inline-flex;
+    gap: 0.3rem;
+    flex-shrink: 0;
+    font-size: 1.15rem;
+    color: var(--b);
+    filter: drop-shadow(0 0 8px var(--a));
+}
+
+.gm-lives .is-lost {
+    color: rgba(255, 255, 255, 0.22);
+    filter: none;
+}
+
+/* streak counter pops in the middle of the tube */
+.gm-combo {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    translate: -50% -50%;
+    font-family: var(--display, system-ui, sans-serif);
+    font-size: clamp(2.6rem, 9vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: #fff;
+    opacity: 0.22;
+    pointer-events: none;
+    animation: gm-pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes gm-pop {
+    from {
+        scale: 1.5;
+        opacity: 0.6;
+    }
+    to {
+        scale: 1;
+        opacity: 0.22;
+    }
+}
+
+.gm-pct {
+    position: absolute;
+    left: 1rem;
+    bottom: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+}
+
+/* ---------- start / won / lost ---------- */
+.gm-ov {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    text-align: center;
+    color: #fff;
+    background:
+        radial-gradient(60% 70% at 50% 50%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.62)),
+        linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.25));
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    animation: gm-in 0.35s ease both;
+}
+
+@keyframes gm-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.gm-ov h3 {
+    margin: 0;
+    font-family: var(--display, system-ui, sans-serif);
+    font-size: clamp(1.7rem, 5.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+.gm-ov p {
+    max-width: 24rem;
+    margin: 0;
+    font-size: clamp(0.9rem, 2.4vw, 1rem);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.gm-ovbtns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.3rem;
+}
+
+.gm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.8rem;
+    padding: 0.7rem 1.3rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    color: #fff;
+    font: 700 0.92rem/1 var(--display, system-ui, sans-serif);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gm-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+.gm-btn.solid {
+    border-color: transparent;
+    background: linear-gradient(120deg, var(--a), var(--b));
+    color: #0b0a10;
+    box-shadow: 0 10px 30px -10px var(--a);
+}
+
+.gm-btn.solid:hover {
+    background: linear-gradient(120deg, var(--a), var(--b));
+    color: #0b0a10;
+    box-shadow: 0 14px 34px -10px var(--a);
+}
+
+.gm-btn svg {
+    width: 1.15em;
+    height: 1.15em;
+}
+
+/* ---------- the three bins ---------- */
+.gm-bins {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0 0 1.5rem 1.5rem;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--night) 88%, #fff);
+}
+
+.gm-bin {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 4.2rem;
+    padding: 0.8rem 0.5rem;
+    border: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    background: transparent;
+    color: #fff;
+    font: 700 0.95rem/1.1 var(--display, system-ui, sans-serif);
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease, transform 0.12s ease, opacity 0.2s ease;
+}
+
+.gm-bin:first-child {
+    border-left: 0;
+}
+
+.gm-bin svg {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--a);
+}
+
+.gm-bin kbd {
+    padding: 0.15rem 0.45rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.4rem;
+    background: rgba(255, 255, 255, 0.06);
+    font: 700 0.72rem/1 var(--display, system-ui, sans-serif);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.gm-bin:not(:disabled):hover {
+    background: color-mix(in srgb, var(--a) 14%, transparent);
+}
+
+.gm-bin:not(:disabled):active {
+    background: color-mix(in srgb, var(--a) 32%, transparent);
+    transform: scale(0.97);
+}
+
+.gm-bin:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.gm .gm-bin:focus-visible,
+.gm .gm-btn:focus-visible {
+    outline: 2px solid var(--b);
+    outline-offset: -4px;
+}
+
+.gm-hint {
+    margin: 0.9rem 0 0;
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+/* while playing, the stage owns the touch: no page scroll, no double-tap zoom */
+.gm-stage.is-play {
+    touch-action: none;
+    cursor: pointer;
+}
+
+.gm-hint-touch {
+    display: none;
+}
+
+@media (hover: none) {
+    .gm-hint-touch {
+        display: inline;
+    }
+
+    .gm-hint-keys {
+        display: none;
+    }
+}
+
+/* ---------- small screens: stage + bins always fit on one screen ---------- */
+@media (max-width: 640px) {
+    .gm {
+        margin-top: 3.5rem;
+    }
+
+    .gm-stage {
+        aspect-ratio: auto;
+        height: min(58svh, 28rem);
+        min-height: 18rem;
+        border-radius: 1.2rem 1.2rem 0 0;
+    }
+
+    .gm-bins {
+        border-radius: 0 0 1.2rem 1.2rem;
+    }
+
+    .gm-bin {
+        flex-direction: column;
+        gap: 0.35rem;
+        min-height: 4.6rem;
+        font-size: 0.8rem;
+    }
+
+    .gm-bin kbd {
+        display: none;
+    }
+
+    .gm-ov h3 {
+        font-size: 1.8rem;
+    }
+}
+
+/* the key hints mean nothing on touch-only devices */
+@media (hover: none) {
+    .gm-bin kbd {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gm-combo,
+    .gm-ov {
+        animation: none;
+    }
+
+    .gm-bar i,
+    .gm-btn,
+    .gm-bin {
+        transition: none;
+    }
+}

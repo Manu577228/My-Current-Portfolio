@@ -1,0 +1,398 @@
+/* ==========================================================
+   CONTACT: Nova, the host bar (Signal edition).
+   Same glass bar as the Projects page. Lives inside .ct-signal,
+   so it reads --ink, --muted, --line, --glass, --glass-2,
+   --inv, --inv-ink and --shelf-rgb / --clay from there.
+   ========================================================== */
+
+.nv-ct {
+  --nv-a: 43, 196, 168;
+  --nv-b: 79, 227, 200;
+  --nv-c: 214, 140, 70;
+  position: relative;
+  isolation: isolate;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  width: min(100%, 46rem);
+  margin: 0 0 1.6rem;
+  padding: 0.7rem 0.8rem 0.7rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 34px;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(var(--nv-a), 0.16), transparent 55%),
+    radial-gradient(90% 120% at 100% 100%, rgba(var(--nv-c), 0.14), transparent 60%),
+    linear-gradient(140deg, var(--glass-2), var(--glass));
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0 var(--glass-2), 0 28px 50px -34px rgba(0, 0, 0, 0.55);
+  transition: box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+/* a thin gradient edge that wakes up while she talks */
+.nv-ct::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(var(--nv-a), 0.9), rgba(var(--nv-b), 0.35) 35%, rgba(var(--nv-c), 0.9) 65%, rgba(var(--nv-a), 0.9));
+  background-size: 220% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.38;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.nv-ct.is-playing {
+  box-shadow: inset 0 1px 0 var(--glass-2), 0 30px 60px -30px rgba(var(--nv-b), 0.55);
+}
+
+.nv-ct.is-playing::before {
+  opacity: 1;
+  animation: nv-ct-edge 5s linear infinite;
+}
+
+/* ---------- orb ---------- */
+.nv-ct-orb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 3.8rem;
+  height: 3.8rem;
+}
+
+.nv-ct-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(rgb(var(--nv-a)), rgb(var(--nv-b)), rgb(var(--nv-c)), rgb(var(--nv-a)));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.42;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.nv-ct.is-playing .nv-ct-ring {
+  opacity: 1;
+  animation: nv-ct-spin 4.5s linear infinite;
+}
+
+.nv-ct.is-paused .nv-ct-ring {
+  opacity: 0.7;
+}
+
+/* a tiny spark on the rim: "tap me for another comment" */
+.nv-ct-orb::after {
+  content: "\2726";
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--inv);
+  color: var(--inv-ink);
+  font-size: 0.6rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.nv-ct-face {
+  --lvl: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid rgba(79, 227, 200, 0.4);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(79, 227, 200, 0.28), transparent 62%),
+    radial-gradient(circle at 50% 100%, rgba(30, 150, 130, 0.3), transparent 70%),
+    rgba(43, 33, 25, 0.7);
+  box-shadow:
+    0 0 calc(6px + var(--lvl) * 26px) rgba(79, 227, 200, calc(0.18 + var(--lvl) * 0.3)),
+    inset 0 0 14px rgba(79, 227, 200, 0.14);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nv-ct-face:active {
+  transform: scale(0.94);
+}
+
+.nv-ct-cv {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* ---------- text ---------- */
+.nv-ct-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nv-ct-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.55rem;
+  font-family: var(--display);
+  letter-spacing: -0.02em;
+}
+
+.nv-ct-name b {
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nv-ct-name small {
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* equaliser: only visible while she speaks */
+.nv-ct-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 0.9rem;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.nv-ct-live i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgb(var(--nv-b)), rgb(var(--nv-a)));
+  transform: scaleY(0.25);
+  transform-origin: center;
+}
+
+.nv-ct.is-playing .nv-ct-live,
+.nv-ct.is-paused .nv-ct-live {
+  opacity: 1;
+}
+
+.nv-ct.is-playing .nv-ct-live i {
+  animation: nv-ct-eq 0.9s ease-in-out infinite;
+}
+
+.nv-ct-live i:nth-child(2) { animation-delay: 0.12s; }
+.nv-ct-live i:nth-child(3) { animation-delay: 0.26s; }
+.nv-ct-live i:nth-child(4) { animation-delay: 0.08s; }
+.nv-ct-live i:nth-child(5) { animation-delay: 0.2s; }
+
+/* the speech bubble: its top-left corner points back at the orb */
+.nv-ct-line {
+  position: relative;
+  min-height: calc(4.2em + 1.1rem); /* up to three lines reserved, so the bar does not jump */
+  margin: 0.5rem 0 0;
+  padding: 0.55rem 0.9rem 0.55rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 6px 18px 18px 18px;
+  background: var(--glass);
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.4;
+  animation: nv-ct-in 0.4s ease both;
+}
+
+.nv-ct-line::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  left: 0.4rem;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgb(var(--nv-a)), rgb(var(--nv-b)));
+  opacity: 0.85;
+}
+
+/* ---------- buttons ---------- */
+.nv-ct-btns {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nv-ct-b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nv-ct-play {
+  width: 3rem;
+  height: 3rem;
+  border-color: var(--inv);
+  background: var(--inv);
+  color: var(--inv-ink);
+  font-size: 1.2rem;
+}
+
+.nv-ct-play.is-on {
+  box-shadow: 0 0 0 0 rgba(var(--nv-b), 0.55);
+  animation: nv-ct-beat 1.6s ease-out infinite;
+}
+
+.nv-ct-voice {
+  padding: 0 0.95rem 0 0.8rem;
+}
+
+.nv-ct-b-t {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.nv-ct-voice.is-on {
+  border-color: rgba(var(--nv-b), 0.7);
+  background: linear-gradient(135deg, rgba(var(--nv-a), 0.35), rgba(var(--nv-b), 0.35));
+  color: var(--ink);
+}
+
+.nv-ct-b:active {
+  transform: scale(0.94);
+}
+
+.nv-ct-face:focus-visible,
+.nv-ct-b:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nv-ct-face:hover { transform: scale(1.05); }
+  .nv-ct-face:active { transform: scale(0.94); }
+  .nv-ct-play:hover { transform: scale(1.06); }
+  .nv-ct-voice:not(.is-on):hover { background: var(--glass-2); }
+}
+
+/* ---------- captions follow her voice, word by word ---------- */
+.nv-ct-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.nv-ct-w {
+  transition: opacity 0.22s ease, color 0.22s ease;
+}
+
+.nv-ct-w.is-up { opacity: 0.42; }
+.nv-ct-w.is-said { opacity: 1; }
+.nv-ct-w.is-now { opacity: 1; color: var(--accent, #0a6e5f); }
+
+/* ---------- the equaliser rides her real voice (one frequency band per bar) ---------- */
+.nv-ct {
+  --b1: 0; --b2: 0; --b3: 0; --b4: 0; --b5: 0;
+}
+
+.nv-ct.is-playing .nv-ct-live i {
+  animation: none;
+  transition: transform 0.06s linear;
+}
+.nv-ct.is-playing .nv-ct-live i:nth-child(1) { transform: scaleY(calc(0.18 + var(--b1) * 0.82)); }
+.nv-ct.is-playing .nv-ct-live i:nth-child(2) { transform: scaleY(calc(0.18 + var(--b2) * 0.82)); }
+.nv-ct.is-playing .nv-ct-live i:nth-child(3) { transform: scaleY(calc(0.18 + var(--b3) * 0.82)); }
+.nv-ct.is-playing .nv-ct-live i:nth-child(4) { transform: scaleY(calc(0.18 + var(--b4) * 0.82)); }
+.nv-ct.is-playing .nv-ct-live i:nth-child(5) { transform: scaleY(calc(0.18 + var(--b5) * 0.82)); }
+
+@keyframes nv-ct-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes nv-ct-spin { to { transform: rotate(360deg); } }
+@keyframes nv-ct-edge { to { background-position: -220% 0; } }
+@keyframes nv-ct-eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50%      { transform: scaleY(1); }
+}
+@keyframes nv-ct-beat {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--nv-b), 0.55); }
+  70%  { box-shadow: 0 0 0 11px rgba(var(--nv-b), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--nv-b), 0); }
+}
+
+/* ---------- phones: same row, icon-only buttons stacked ---------- */
+@media (max-width: 620px) {
+  .nv-ct {
+    gap: 0.7rem;
+    margin-bottom: 1.3rem;
+    padding: 0.55rem 0.6rem 0.55rem 0.55rem;
+    border-radius: 28px;
+  }
+  .nv-ct-orb { width: 3rem; height: 3rem; }
+  .nv-ct-orb::after { width: 1rem; height: 1rem; font-size: 0.52rem; }
+  .nv-ct-name b { font-size: 1rem; }
+  .nv-ct-name small { font-size: 0.72rem; }
+  .nv-ct-live { display: none; }
+  .nv-ct-line {
+    min-height: calc(5.6em + 1rem);
+    padding: 0.5rem 0.7rem 0.5rem 0.95rem;
+    font-size: 0.84rem;
+  }
+  .nv-ct-btns { flex-direction: column; gap: 0.4rem; }
+  .nv-ct-play { width: 2.6rem; height: 2.6rem; font-size: 1.05rem; }
+  .nv-ct-voice { width: 2.6rem; height: 2.6rem; padding: 0; font-size: 1rem; }
+  .nv-ct-b-t { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-ct-line,
+  .nv-ct.is-playing::before,
+  .nv-ct.is-playing .nv-ct-ring,
+  .nv-ct.is-playing .nv-ct-live i,
+  .nv-ct-play.is-on {
+    animation: none;
+  }
+  .nv-ct-face,
+  .nv-ct-b,
+  .nv-ct::before,
+  .nv-ct-ring {
+    transition: none;
+  }
+}
+
+/* Nova portrait from public/images/nova-face.png */
+.nv-ct-photo { display:block; width:100%; height:100%; object-fit:contain; object-position:center; pointer-events:none; user-select:none; }

@@ -1,0 +1,592 @@
+/* ==========================================================
+   HOME pop-ups: "Support me" (a ticket) and "Hire me" (a paper sheet).
+   The pop-ups live in <body>, outside .hx-root, so HomePanels.jsx copies
+   --ink and --paper onto .hp. Everything else is derived from those two,
+   so light and dark themes both work.
+   ========================================================== */
+
+.hp {
+  --t08: rgba(128, 128, 128, .10);
+  --t12: rgba(128, 128, 128, .16);
+  --t28: rgba(128, 128, 128, .32);
+  --t55: rgba(128, 128, 128, .62);
+  --gap: clamp(.6rem, 2.4vw, 1.6rem);
+  --display: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: grid;
+  place-items: center;
+  padding: var(--gap);
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+.hp *,
+.hp *::before,
+.hp *::after { box-sizing: border-box; }
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .hp {
+    --t08: color-mix(in srgb, var(--ink) 7%, transparent);
+    --t12: color-mix(in srgb, var(--ink) 12%, transparent);
+    --t28: color-mix(in srgb, var(--ink) 26%, transparent);
+    --t55: color-mix(in srgb, var(--ink) 58%, transparent);
+  }
+}
+
+.hp-back {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: .9;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .hp-back {
+    opacity: 1;
+    background:
+      radial-gradient(60% 46% at 84% 6%, color-mix(in srgb, #8fb2d8 30%, transparent), transparent 72%),
+      radial-gradient(50% 42% at 6% 96%, color-mix(in srgb, #e6b79d 24%, transparent), transparent 72%),
+      color-mix(in srgb, var(--paper) 72%, transparent);
+  }
+}
+
+.hp-card {
+  position: relative;
+  width: 100%;
+  max-height: calc(100vh - 2 * var(--gap));
+  max-height: calc(100svh - 2 * var(--gap));
+  overflow: auto;
+  border: 1px solid var(--t28);
+  border-radius: clamp(24px, 3vw, 34px);
+  background: var(--paper);
+  box-shadow: inset 0 1px 0 var(--t28), 0 50px 100px -50px rgba(0, 0, 0, .7);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  overscroll-behavior: contain;
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .hp-card { background: color-mix(in srgb, var(--paper) 90%, transparent); }
+}
+
+/* The resume card holds a PDF plugin. Chrome renders the PDF viewer on its own
+   layer, and it comes out blank, blurry or the wrong size when it sits inside
+   a backdrop-filter. So this card gets no blur and a solid background. */
+.hp-card.hp-hire {
+  background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---------- shared bits ---------- */
+.hp-eyebrow {
+  margin: 0 0 .35rem;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+.hp-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 6vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.hp-sub {
+  margin: .6rem 0 0;
+  font-size: .92rem;
+  line-height: 1.55;
+  opacity: .7;
+}
+
+.hp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.7rem;
+  padding: 0 1.15rem;
+  border: 1px solid var(--t55);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink) !important;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity .3s ease, background .3s ease, transform .3s var(--ease, ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.hp-btn svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; }
+.hp-btn.is-solid { background: var(--ink); border-color: var(--ink); color: var(--paper) !important; }
+.hp-btn:active { transform: scale(.97); }
+.hp-btn:focus-visible,
+.hp-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .hp-btn:hover { background: var(--t12); }
+  .hp-btn.is-solid:hover { background: var(--ink); opacity: .82; }
+}
+
+.hp-x {
+  position: absolute;
+  top: clamp(.8rem, 2.4vw, 1.1rem);
+  right: clamp(.8rem, 2.4vw, 1.1rem);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--t28);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .3s ease, transform .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.hp-x svg { width: 1.1rem; height: 1.1rem; }
+.hp-x.is-inline { position: static; flex-shrink: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .hp-x:hover { background: var(--t12); transform: rotate(90deg); }
+}
+
+/* ==========================================================
+   Support me: the ticket
+   ========================================================== */
+.hp-support {
+  max-width: 28rem;
+  padding: clamp(1.5rem, 5vw, 2.2rem) clamp(1.1rem, 4.5vw, 1.6rem) clamp(1.3rem, 4vw, 1.8rem);
+  text-align: center;
+}
+.hp-support .hp-sub { max-width: 21em; margin-left: auto; margin-right: auto; }
+
+/* the QR sits on a white tile so it scans in dark mode too */
+.hp-qr {
+  position: relative;
+  width: min(100%, 15.5rem);
+  aspect-ratio: 1;
+  margin: 1.5rem auto 0;
+  padding: .9rem;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .6), 0 0 0 1px var(--t28);
+}
+.hp-qr img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hp-qr-miss {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: #444;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+/* four corner brackets, like a camera viewfinder */
+.hp-qr i {
+  position: absolute;
+  z-index: 2;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 0 solid var(--ink);
+  pointer-events: none;
+}
+.hp-qr i:nth-of-type(1) { top: -7px; left: -7px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 10px; }
+.hp-qr i:nth-of-type(2) { top: -7px; right: -7px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 10px; }
+.hp-qr i:nth-of-type(3) { bottom: -7px; left: -7px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 10px; }
+.hp-qr i:nth-of-type(4) { bottom: -7px; right: -7px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 10px; }
+
+/* a soft light line that slowly sweeps over the code */
+.hp-scan {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  right: 5%;
+  top: 6%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #8fb2d8 25%, #e6b79d 75%, transparent);
+  box-shadow: 0 0 14px 2px rgba(143, 178, 216, .65);
+  pointer-events: none;
+  animation: hp-scan 3.4s ease-in-out infinite alternate;
+}
+@keyframes hp-scan {
+  from { top: 6%; opacity: .2; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  to   { top: 94%; opacity: .2; }
+}
+
+/* the name under the code is the headline of the ticket, so it is big */
+.hp-qr-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  margin: 1.3rem 0 0;
+}
+.hp-qr-cap strong {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 7vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+.hp-qr-cap small {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .6;
+}
+
+/* tear-off line */
+.hp-perf {
+  height: 0;
+  margin: 1.3rem 0 1.2rem;
+  border-top: 2px dashed var(--t28);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.hp-upi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .6rem .6rem .6rem 1.15rem;
+  border: 1px solid var(--t28);
+  border-radius: 28px;
+  background: var(--t08);
+  text-align: left;
+}
+.hp-upi-t { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.hp-upi-t small {
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .55;
+}
+.hp-upi-t code {
+  /* the site's global stylesheet paints <code> pink; use the normal text colour */
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.hp-upi .hp-btn { flex-shrink: 0; min-width: 6.2rem; }
+
+/* only touch devices have a UPI app to hand over to */
+.hp-pay { display: none; width: 100%; margin-top: .8rem; }
+@media (hover: none) and (pointer: coarse) {
+  .hp-pay { display: inline-flex; }
+}
+
+/* PayPal.Me, for supporters who are not on UPI */
+.hp-or {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin: 1.3rem 0 .9rem;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: .55;
+}
+.hp-or::before,
+.hp-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--t28);
+}
+
+/* ==========================================================
+   Hire me: the paper sheet
+   ========================================================== */
+.hp-hire {
+  display: flex;
+  flex-direction: column;
+  max-width: 62rem;
+  height: min(calc(100vh - 2 * var(--gap)), 60rem);
+  height: min(calc(100svh - 2 * var(--gap)), 60rem);
+  overflow: hidden;
+}
+
+.hp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem 1.2rem;
+  padding: clamp(1rem, 2.6vw, 1.6rem) clamp(1rem, 2.8vw, 1.9rem) .9rem;
+}
+.hp-bar-t { min-width: 0; }
+.hp-bar .hp-title { font-size: clamp(1.9rem, 4.6vw, 2.6rem); }
+.hp-bar .hp-sub { margin-top: .4rem; }
+.hp-bar-a { display: flex; align-items: center; gap: .5rem; }
+
+.hp-sheet {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 clamp(.6rem, 2vw, 1.2rem) clamp(.6rem, 2vw, 1.2rem);
+  overflow: hidden;
+  border: 1px solid var(--t28);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 50px -34px rgba(0, 0, 0, .6);
+}
+/* The iframe stays fully opaque from the start. Fading a PDF plugin in and out
+   with opacity is what made it render blank or washed out. The skeleton below
+   covers it until it has loaded, and that is what fades instead. */
+.hp-sheet iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+/* while the PDF loads: a shimmering page outline that sits on top of the iframe */
+.hp-skel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.4rem, 5vw, 3rem);
+  background: #fff;
+  transition: opacity .5s ease;
+}
+.hp-sheet.is-loaded .hp-skel { opacity: 0; pointer-events: none; }
+.hp-skel i {
+  display: block;
+  height: .8rem;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ececec 20%, #f7f7f7 40%, #ececec 60%);
+  background-size: 220% 100%;
+  animation: hp-shimmer 1.4s linear infinite;
+}
+.hp-skel i:nth-child(1) { width: 46%; height: 1.4rem; margin: 0 auto .8rem; }
+.hp-skel i:nth-child(2) { width: 30%; margin: 0 auto 1.2rem; }
+.hp-skel i:nth-child(3) { width: 92%; }
+.hp-skel i:nth-child(4) { width: 86%; }
+.hp-skel i:nth-child(5) { width: 94%; }
+.hp-skel i:nth-child(6) { width: 70%; }
+.hp-skel i:nth-child(7) { width: 88%; }
+@keyframes hp-shimmer { to { background-position: -220% 0; } }
+
+/* the resume pages drawn by pdf.js (see PdfPages.jsx) */
+.hp-pages {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: #e9ecef;
+}
+.hp-pages:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.hp-page {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .2);
+}
+.hp-page canvas { display: block; width: 100%; height: 100%; }
+/* invisible hit areas that keep the resume's links clickable */
+.hp-page a { position: absolute; display: block; }
+.hp-page a:focus-visible { outline: 2px solid #0f6b8a; }
+
+/* shown only if the resume cannot be displayed at all: a calm card instead */
+.hp-fb {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem clamp(1.2rem, 6vw, 2.5rem) 2.4rem;
+  text-align: center;
+}
+.hp-fb svg { width: 3.4rem; height: 3.4rem; opacity: .6; }
+.hp-fb p { max-width: 20em; margin: 0; font-size: .95rem; line-height: 1.6; opacity: .75; }
+
+@media (max-width: 575.98px) {
+  .hp-hire { height: auto; max-height: calc(100svh - 2 * var(--gap)); }
+  /* with the resume sheet inside, the card needs a real height on phones too */
+  .hp-hire.has-sheet { height: calc(100svh - 2 * var(--gap)); max-height: none; }
+  .hp-bar { align-items: flex-start; }
+  .hp-bar-t { flex: 1 1 100%; }
+  .hp-bar-a { flex: 1 1 100%; }
+  .hp-bar-a .hp-btn { flex: 1 1 0; padding: 0 .8rem; }
+  .hp-fb { padding-top: .4rem; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .hp-support { padding-top: 1.2rem; }
+  .hp-qr { width: 11rem; margin-top: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-scan,
+  .hp-skel i { animation: none; }
+  .hp-skel,
+  .hp-x,
+  .hp-btn { transition: none; }
+}
+
+/* ==========================================================
+   Standalone /support page (SupportPage.jsx). Same ticket, but it is a
+   normal page, not a fixed pop-up, so it takes its colours straight from
+   the site theme and scrolls with the page.
+   ========================================================== */
+.hp.hp-route {
+  --ink: var(--text-color, #f4f4f4);
+  --paper: var(--bg-color, #0a0a0a);
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(76px + 1rem) var(--gap) 3rem;
+  overflow: hidden;
+  background: var(--paper);
+}
+.hp-route .hp-card.hp-route-card {
+  z-index: 1;
+  max-height: none;
+  overflow: visible;
+  margin: 0 auto;
+}
+.hp-route-back { width: 100%; margin-top: .8rem; }
+
+/* resume pages shown as pre-rendered images (RESUME_PAGES in panelsData.js) */
+.hp-page.hp-page-img img { display: block; width: 100%; height: auto; }
+
+/* ---------- Hire me: the name as the pop-up title ---------- */
+.hp-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .28em;
+  position: relative;
+  padding-bottom: .55rem;
+  font-size: clamp(2.2rem, 5.8vw, 3.2rem);
+  letter-spacing: -.025em;
+  line-height: 1.02;
+}
+/* first and last name look exactly the same: solid ink, no gradient */
+.hp-name span {
+  font-weight: 400;
+  color: var(--ink);
+}
+/* a short underline in the page accent that draws itself in */
+.hp-name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3.4rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--shelf, #2bc4a8);
+  transform-origin: left;
+  animation: hp-name-line .9s cubic-bezier(.2, .8, .2, 1) .35s both;
+}
+@keyframes hp-name-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .hp-name::after { animation: none; } }
+
+/* ---------- Hire me title, bolder version ---------- */
+.hp-bar .hp-name {
+  font-size: clamp(2.4rem, 6.4vw, 3.6rem);
+  letter-spacing: -.035em;
+  line-height: 1;
+  padding-bottom: .7rem;
+}
+.hp-bar .hp-name span { font-weight: 800; }
+.hp-bar .hp-name::after {
+  width: 5.2rem;
+  height: 4px;
+}
+
+/* "Hire me" becomes a small pill with an accent dot */
+.hp-bar .hp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .7rem;
+  padding: .32rem .8rem .32rem .65rem;
+  border: 1px solid var(--t28);
+  border-radius: 999px;
+  background: var(--t08);
+  font-size: .68rem;
+  letter-spacing: .18em;
+  opacity: .9;
+}
+.hp-bar .hp-eyebrow::before {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--shelf, #2bc4a8);
+}
+
+/* ==========================================================
+   REDESIGN LAYER: white sheet on a dark scrim, black pill buttons.
+   ========================================================== */
+.hp {
+  --sheet: #fff6e5;
+  --display: "Inter Tight", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+:is([data-theme="dark"], .dark, .dark-mode) .hp { --sheet: #1d1a17; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light):not(.light-mode) .hp { --sheet: #1d1a17; }
+}
+
+.hp .hp-back {
+  opacity: 1;
+  background: rgba(14, 14, 14, .58);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.hp .hp-card,
+.hp .hp-card.hp-hire {
+  border: 0;
+  border-radius: clamp(26px, 3vw, 36px);
+  background: var(--sheet);
+  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, .75);
+}
+.hp .hp-title,
+.hp .hp-qr-cap strong { letter-spacing: -.035em; }
+.hp .hp-btn { border-width: 1.5px; font-weight: 600; }
+.hp .hp-upi { border-radius: 999px; }

@@ -1,0 +1,501 @@
+/* Loader screen: layout, counter, status console, click ripples, skip button.
+   The Nova card styles live in Assistant.css (imported by Assistant.jsx).
+
+   Pure black stage. The Nova videos have a black background, so any glow,
+   beam or grain behind the face would show the edge of the video. Nothing
+   but black sits behind it. */
+
+.ld {
+  --ld-bg: #000;
+  --ld-ink: #eafaf6;
+  --ld-ink-rgb: 234, 250, 246;
+  --ld-a-rgb: 91, 206, 187;
+  --ld-b-rgb: 155, 229, 216;
+  --ld-c-rgb: 47, 158, 140;
+  --ld-blend: screen;
+  --ld-a: rgb(var(--ld-a-rgb));
+  --ld-b: rgb(var(--ld-b-rgb));
+}
+
+/* ---- Full-screen stage ---- */
+.loader-container {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  background: var(--ld-bg);
+  color: var(--ld-ink);
+  font-family: "Syne", system-ui, -apple-system, "Segoe UI", sans-serif;
+  animation: ld-in 1s ease backwards;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ld { --lb: 10vh; } /* height of the film bars */
+
+/* ---- Stage: the face (BrightFace.css) and the name particles ---- */
+.dn-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.dn-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* no drop-shadow filter here: it re-blurred the whole canvas every frame. The glow is drawn in NameParticles.jsx. */
+}
+.dn-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Bottom console: counter and status ---- */
+.ld-console {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 28px max(28px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.ld-mid {
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ld-ticker {
+  margin: 0;
+  display: flex;
+  gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(var(--ld-ink-rgb), 0.85);
+}
+.ld-dim { color: rgba(var(--ld-ink-rgb), 0.45); }
+.ld-active { color: var(--ld-ink); }
+
+.ld-bar {
+  position: relative;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(var(--ld-ink-rgb), 0.14);
+  overflow: hidden;
+}
+.ld-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ld-a), var(--ld-b));
+  box-shadow: 0 0 12px rgba(var(--ld-a-rgb), 0.75);
+}
+
+.ld-status {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(var(--ld-ink-rgb), 0.6);
+  animation: ld-fade 0.5s ease both;
+}
+@keyframes ld-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ld-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* ---- Skip intro button: centred at the bottom on desktop, above the counter on phones ---- */
+.ld-skip {
+  pointer-events: auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  margin: 0 auto;
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid #5bcebb;
+  border-radius: 999px;
+  background: #000;
+  color: #5bcebb;
+  box-shadow: 0 0 22px -6px rgba(91, 206, 187, 0.7);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: ld-fade 0.6s ease both;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.ld-skip svg { transition: transform 0.25s ease; }
+.ld-skip:hover,
+.ld-skip:focus-visible {
+  background: #5bcebb;
+  border-color: #5bcebb;
+  color: #000;
+  box-shadow: 0 0 30px -4px rgba(91, 206, 187, 0.9);
+}
+.ld-skip:hover svg,
+.ld-skip:focus-visible svg { transform: translateX(3px); }
+.ld-skip:focus-visible { outline: 2px solid var(--ld-b); outline-offset: 3px; }
+
+/* ---- Click ripple ---- */
+.ld-ripple {
+  position: fixed;
+  z-index: 5;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--ld-ink-rgb), 0.8);
+  box-shadow: 0 0 18px rgba(var(--ld-a-rgb), 0.65);
+  pointer-events: none;
+  animation: ld-ripple 1.2s ease-out forwards;
+}
+@keyframes ld-ripple {
+  from { transform: scale(0.4); opacity: 0.9; }
+  to { transform: scale(7); opacity: 0; }
+}
+
+/* ---- Counter / odometer ---- */
+.ld .counter {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.12em;
+  font-family: inherit;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ld-ink);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 24px rgba(var(--ld-a-rgb), 0.45);
+}
+.ld .odo {
+  display: flex;
+  height: 1em;
+  overflow: hidden;
+}
+.ld .odo-col {
+  display: block;
+  width: 0.62em;
+  height: 1em;
+  overflow: hidden;
+}
+.ld .odo-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ld .odo-strip b {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  font-weight: inherit;
+  text-align: center;
+}
+.ld .counter small {
+  font-size: 0.32em;
+  margin-top: 0.4em;
+  font-weight: 400;
+  color: rgba(var(--ld-ink-rgb), 0.5);
+}
+
+/* ---- Name state: lights off, everything goes black and white ---- */
+.ld[data-name] .ld-bar i {
+  background: var(--ld-ink);
+  box-shadow: 0 0 12px rgba(var(--ld-ink-rgb), 0.5);
+}
+.ld[data-name] .counter { text-shadow: 0 0 24px rgba(var(--ld-ink-rgb), 0.3); }
+.ld[data-name] .ld-ripple {
+  border-color: var(--ld-ink);
+  box-shadow: 0 0 18px rgba(var(--ld-ink-rgb), 0.5);
+}
+.ld[data-name] .ld-status,
+.ld.is-ready .ld-status {
+  color: var(--ld-ink);
+  text-shadow: 0 0 14px rgba(var(--ld-ink-rgb), 0.45);
+}
+
+/* once the name is formed, the status line breathes to say "tap to enter" */
+.ld.is-ready .ld-status {
+  animation: ld-fade 0.5s ease both, ld-breathe 2.4s ease-in-out 0.6s infinite;
+}
+
+
+/* phones: stack the console, skip button sits above the counter on the right */
+@media (max-width: 640px) {
+  .ld-console {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 0 16px max(20px, env(safe-area-inset-bottom));
+  }
+  .ld-mid {
+    max-width: none;
+    margin: 0;
+  }
+  .ld-skip {
+    position: static;
+    order: -1;
+    align-self: flex-end;
+    margin: 0;
+    padding: 9px 16px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-container { animation: none; }
+  .loader-container.is-leaving { transform: none; transition: opacity 0.4s ease; }
+  .ld .odo-strip { transition: none; }
+  .ld-status,
+  .ld.is-ready .ld-status,
+  .ld-skip,
+  .ld-ripple { animation: none; }
+}
+
+/* =====  Trailer look  ===== */
+
+/* soft dark edges */
+.ld-vig {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 46%, transparent 55%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+/* a thin teal light streak that crosses the frame now and then */
+.ld-flare {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 40%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(91, 206, 187, 0.9) 50%, transparent);
+  box-shadow: 0 0 22px 4px rgba(91, 206, 187, 0.35);
+  opacity: 0;
+  transform: scaleX(0.2);
+  animation: ld-flare 6s ease-in-out 2s infinite;
+}
+@keyframes ld-flare {
+  0% { opacity: 0; transform: scaleX(0.2); }
+  12% { opacity: 0.8; }
+  30%, 100% { opacity: 0; transform: scaleX(1.1); }
+}
+
+/* film grain: one small noise tile, nudged a few times a second (very cheap) */
+.ld-grain {
+  position: absolute;
+  inset: -10%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.2 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  animation: ld-grain 0.9s steps(1) infinite;
+}
+@keyframes ld-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+/* cinema bars that slide in when the film starts */
+.ld-letter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: var(--lb);
+  background: #000;
+  pointer-events: none;
+  animation: ld-bar 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s backwards;
+}
+.ld-letter.is-top { top: 0; --from: -100%; }
+.ld-letter.is-bottom { bottom: 0; --from: 100%; }
+@keyframes ld-bar {
+  from { transform: translateY(var(--from)); }
+  to { transform: none; }
+}
+
+/* trailer title cards */
+.ld-title {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: calc(var(--lb) + 3vh);
+  margin: 0;
+  padding-left: 0.6em;
+  text-align: center;
+  font-size: clamp(13px, 2vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--ld-ink);
+  text-shadow: 0 0 22px rgba(var(--ld-a-rgb), 0.7), 0 2px 10px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  animation: ld-title 3.8s ease both;
+}
+@keyframes ld-title {
+  0% { opacity: 0; transform: scale(1.12); }
+  22% { opacity: 1; transform: none; }
+  78% { opacity: 1; transform: scale(0.99); }
+  100% { opacity: 0; transform: scale(0.97); }
+}
+
+/* exit: everything fades to black and the screen stays black until the home screen is ready
+   (the black curtain in Loader.js takes over when the loader is removed) */
+.loader-container.is-leaving { pointer-events: none; }
+.loader-container.is-leaving > * {
+  opacity: 0 !important;
+  transition: opacity 0.8s ease;
+}
+
+@media (max-width: 640px) {
+  .ld { --lb: 7vh; }
+  .ld-title { letter-spacing: 0.4em; padding-left: 0.4em; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .ld { --lb: 9vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-flare, .ld-grain, .ld-letter { animation: none; }
+  .ld-title { animation: none; opacity: 1; }
+  .loader-container.is-leaving > * { transition: opacity 0.2s ease; }
+}
+
+/* =====  Scenes  ===== */
+
+/* accent colour per scene: teal, then electric blue, then warm gold (the classic trailer grade) */
+.ld { --gl: 54, 188, 170; }
+.ld[data-scene="1"] { --gl: 90, 140, 255; }
+.ld[data-scene="2"] { --gl: 255, 165, 80; }
+
+/* the cut: a bright flash and a ring that rolls out every time the scene changes */
+.ld-cut {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.85), rgba(var(--gl), 0.55) 35%, transparent 70%);
+  animation: ld-cut 0.55s ease-out both;
+}
+.ld-cut::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 30vmin;
+  height: 30vmin;
+  margin: -15vmin 0 0 -15vmin;
+  border-radius: 50%;
+  border: 2px solid rgba(var(--ld-b-rgb), 0.9);
+  box-shadow: 0 0 30px rgba(var(--gl), 0.8);
+  animation: ld-ring 0.9s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+}
+@keyframes ld-cut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes ld-ring {
+  from { transform: scale(0.2); opacity: 1; }
+  to { transform: scale(5); opacity: 0; }
+}
+.ld-flare { background: linear-gradient(90deg, transparent, rgba(var(--gl), 0.9) 50%, transparent); box-shadow: 0 0 22px 4px rgba(var(--gl), 0.35); }
+.ld-title { text-shadow: 0 0 22px rgba(var(--gl), 0.8), 0 2px 10px rgba(0, 0, 0, 0.9); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-cut { display: none; }
+}
+
+/* =====  Viewfinder HUD (lives in the film bars)  ===== */
+.ld-hud {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--lb);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 28px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(var(--ld-ink-rgb), 0.7);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: ld-fade 0.8s ease 1s backwards;
+}
+.ld-hud-l { display: inline-flex; align-items: center; gap: 10px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ld-hud-r { color: rgb(var(--gl)); }
+.ld-rec {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(var(--gl));
+  box-shadow: 0 0 10px rgba(var(--gl), 0.9);
+  animation: ld-rec 1.4s ease-in-out infinite;
+}
+@keyframes ld-rec { 50% { opacity: 0.25; } }
+
+/* viewfinder corner marks */
+.ld-frame {
+  --c: rgba(var(--gl), 0.85);
+  position: absolute;
+  z-index: 3;
+  inset: calc(var(--lb) + 16px) 24px;
+  pointer-events: none;
+  opacity: 0.6;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 22px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 2px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 22px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 2px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 22px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 2px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 22px 2px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 2px 22px no-repeat;
+  animation: ld-fade 0.8s ease 1.2s backwards;
+}
+@media (max-width: 640px) {
+  .ld-hud { font-size: 9px; letter-spacing: 0.16em; padding: 0 14px; }
+  .ld-frame { inset: calc(var(--lb) + 10px) 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-hud, .ld-frame, .ld-rec { animation: none; }
+}

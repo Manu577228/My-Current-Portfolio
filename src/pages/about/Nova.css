@@ -1,0 +1,76 @@
+/* ==========================================================
+   ABOUT: Nova, the particle guide. Imported by Nova.jsx.
+   ========================================================== */
+
+.nova {
+  position: fixed;
+  right: max(0.8rem, env(safe-area-inset-right));
+  bottom: calc(11.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 9985;
+  width: 120px;
+  aspect-ratio: 260 / 320;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(24px) scale(0.9);
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nova.on {
+  opacity: 1;
+  transform: none;
+}
+
+/* a soft light behind her that swells with the voice */
+.nova::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, var(--ab-t18), transparent 62%);
+  scale: calc(1 + var(--lvl, 0) * 0.2);
+  transition: scale 0.12s linear;
+}
+
+.nova canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nova-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  translate: -50% 0;
+  display: none;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--ab-t26);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-color);
+  background: var(--ab-t10);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* wide screens: she stands in the corner, clear of the dock */
+@media (min-width: 1200px) {
+  .nova {
+    right: 2rem;
+    bottom: 1.5rem;
+    width: 240px;
+  }
+
+  .nova-tag {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nova {
+    display: none;
+  }
+}

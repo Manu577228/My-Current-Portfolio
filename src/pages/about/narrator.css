@@ -1,0 +1,814 @@
+/* ==========================================================
+   ABOUT: voice tour. Import after style.css (Narrator.jsx does it).
+   Everything tints from --text-color, so light and dark both work.
+   ========================================================== */
+
+/* ---------- the page answers her voice ---------- */
+
+/* background spheres breathe with the loudness of the voice */
+.ab-root .ab-disc {
+  scale: calc(1 + var(--lvl, 0) * 0.1);
+  transition: scale 0.15s linear;
+}
+
+/* the sentence being read */
+.ab-root .About-header .say {
+  transition: translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ab-root .About-header .say.speaking {
+  translate: 0.7rem 0;
+}
+
+/* words: the ones already spoken stay lit, the one being said turns teal,
+   the rest of the sentence waits dimmed (Narrator.jsx toggles .said / .now) */
+.ab-root.narrating .About-header .say.speaking .rw {
+  opacity: 0.34 !important;
+  transition: opacity 0.18s linear, color 0.18s linear;
+}
+
+.ab-root .About-header .say.speaking .rw.said {
+  opacity: 1 !important;
+}
+
+.ab-root .About-header .say.speaking .rw.now {
+  opacity: 1 !important;
+  color: var(--accent, var(--text-color));
+}
+
+.ab-root .About-header .say.speaking::after {
+  transform: scaleY(1);
+  box-shadow: 0 0 calc(6px + var(--lvl, 0) * 18px) var(--text-color);
+}
+
+/* the other sentences step back while she reads */
+.ab-root.narrating .About-header .say:not(.speaking) {
+  opacity: 0.55;
+  transition: opacity 0.4s ease, translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* the role being described opens its lens */
+.ab-root .About-header .tl-row.speaking::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ab-root .About-header .tl-row.speaking .tl-title {
+  transform: translateX(0.8rem);
+}
+
+.ab-root .About-header .tl-row.speaking .tl-date,
+.ab-root .About-header .tl-row.speaking .tl-where {
+  opacity: 1;
+}
+
+.ab-root.narrating .About-header .timeline .tl-row:not(.speaking) > span {
+  opacity: 0.28;
+}
+
+/* the skill being named */
+.ab-root .About-header .pebble.speaking {
+  z-index: 3;
+  scale: 1.28;
+  background: var(--inv, var(--text-color));
+  color: var(--inv-ink, var(--bg-color, #0a0a0a));
+  transition: scale 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* ---------- the dock ---------- */
+/* Layout:  [ face + progress ring ]  [ title row + caption bubble + chapters ]  [ play / close ]
+   Narrator.jsx sets --prog (tour progress) and --lvl (voice loudness) on .nv-dock every
+   frame, and the state classes idle | playing | paused | done plus "open" once the tour has
+   started. Those only drive visuals here. Palette = Projects bar: teal, mint, clay. */
+.nv-dock {
+  --prog: 0;
+  --lvl: 0;
+  --nv-a: 43, 196, 168;  /* Home teal */
+  --nv-b: 79, 227, 200;  /* mint, same as Nova's face glow */
+  --nv-c: 214, 140, 70;  /* warm clay */
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 9990;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+  width: min(640px, calc(100% - 1.6rem));
+  padding: 0.7rem 0.85rem 0.7rem 0.75rem;
+  border: 1px solid var(--line, var(--ab-t26));
+  border-radius: 34px;
+  color: var(--text-color);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(var(--nv-a), 0.16), transparent 55%),
+    radial-gradient(90% 120% at 100% 100%, rgba(var(--nv-c), 0.14), transparent 60%),
+    linear-gradient(140deg, var(--glass-2, rgba(255, 255, 255, 0.14)), var(--glass, var(--ab-t10)));
+  background-color: var(--card, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-2, rgba(255, 255, 255, 0.28)),
+    0 28px 50px -34px rgba(0, 0, 0, 0.55);
+  transform: translateX(-50%);
+  animation: nv-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s both;
+  transition: border-radius 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+}
+
+/* a thin gradient edge that wakes up while she speaks */
+.nv-dock::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    rgba(var(--nv-a), 0.9),
+    rgba(var(--nv-b), 0.35) 35%,
+    rgba(var(--nv-c), 0.9) 65%,
+    rgba(var(--nv-a), 0.9)
+  );
+  background-size: 220% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.38;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.nv-dock.playing {
+  box-shadow:
+    inset 0 1px 0 var(--glass-2, rgba(255, 255, 255, 0.28)),
+    0 30px 60px -30px rgba(var(--nv-b), 0.55);
+}
+
+.nv-dock.playing::before {
+  opacity: 1;
+  animation: nv-edge 5s linear infinite;
+}
+
+.nv-dock.open {
+  align-items: flex-start;
+  border-radius: 30px;
+}
+
+/* Nova's face: a round window with a gradient progress ring around it */
+.nv-face {
+  --face-glow: 79, 227, 200;
+  position: relative;
+  flex: 0 0 auto;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--face-glow), 0.4);
+  background:
+    radial-gradient(circle at 50% 34%, rgba(var(--face-glow), 0.28), transparent 62%),
+    radial-gradient(circle at 50% 100%, rgba(30, 150, 130, 0.3), transparent 70%),
+    rgba(43, 33, 25, 0.7);
+  box-shadow:
+    0 0 calc(6px + var(--lvl) * 26px) rgba(var(--face-glow), calc(0.18 + var(--lvl) * 0.3)),
+    inset 0 0 14px rgba(var(--face-glow), 0.14);
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nv-dock.open .nv-face {
+  width: 112px;
+  height: 112px;
+}
+
+/* progress ring: teal, then mint, then clay as the tour moves on */
+.nv-face::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(
+    rgb(var(--nv-a)) 0turn,
+    rgb(var(--nv-b)) calc(var(--prog) * 0.5turn),
+    rgb(var(--nv-c)) calc(var(--prog) * 1turn),
+    var(--ab-t18) 0
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  pointer-events: none;
+}
+
+/* the little spark on the rim, as on the Projects bar */
+.nv-face::after {
+  content: "\2726";
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid var(--line, var(--ab-t26));
+  border-radius: 50%;
+  background: var(--inv, var(--text-color));
+  color: var(--inv-ink, var(--bg-color, #0a0a0a));
+  font-size: 0.58rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.nv-face-cv {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.nv-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: center;
+}
+
+.nv-dock.open .nv-body {
+  align-self: stretch;
+  padding-top: 0.2rem;
+}
+
+/* ---------- title row: chapter, counter chip, equaliser ---------- */
+.nv-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+  letter-spacing: -0.02em;
+}
+
+.nv-t {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.nv-title small {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.6;
+}
+
+.nv-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.1rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--ab-t26);
+  border-radius: 999px;
+  background: var(--ab-t06);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.nv-count i {
+  margin: 0 0.12rem;
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0.45;
+}
+
+/* equaliser: shown only while she speaks, never shifts the layout */
+.nv-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 0.95rem;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.nv-live i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgb(var(--nv-b)), rgb(var(--nv-a)));
+  transform: scaleY(0.25);
+}
+
+.nv-dock.playing .nv-live,
+.nv-dock.paused .nv-live {
+  opacity: 1;
+}
+
+/* the bars follow the real voice level (--lvl is written by Narrator every frame) */
+.nv-live i {
+  --m: 1;
+  transform: scaleY(calc(0.22 + var(--lvl, 0) * var(--m)));
+  transition: transform 0.08s linear;
+}
+
+.nv-live i:nth-child(1) { --m: 0.7; }
+.nv-live i:nth-child(2) { --m: 1; }
+.nv-live i:nth-child(3) { --m: 0.82; }
+.nv-live i:nth-child(4) { --m: 1.05; }
+.nv-live i:nth-child(5) { --m: 0.6; }
+
+/* ---------- caption ---------- */
+.nv-cap {
+  position: relative;
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.35;
+  opacity: 0.8;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  animation: nv-cap 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* once the tour is open, the caption sits in a speech bubble */
+.nv-dock.open .nv-cap {
+  -webkit-line-clamp: 3;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.85rem 0.5rem 1.05rem;
+  border: 1px solid var(--line, var(--ab-t18));
+  border-radius: 6px 18px 18px 18px;
+  background: var(--glass, var(--ab-t06));
+}
+
+.nv-dock.open .nv-cap::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.42rem;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgb(var(--nv-a)), rgb(var(--nv-b)));
+}
+
+/* ---------- chapters ---------- */
+.nv-chapters {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.nv-dock.open .nv-chapters {
+  display: flex;
+}
+
+.nv-chapters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.8rem 0.32rem 0.45rem;
+  border: 1px solid var(--ab-t26);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.62;
+  transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nv-chapters button em {
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--ab-t10);
+  font-size: 0.64rem;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nv-chapters button.done {
+  opacity: 0.9;
+  border-color: rgba(var(--nv-b), 0.55);
+}
+
+.nv-chapters button.done em {
+  background: linear-gradient(135deg, rgba(var(--nv-a), 0.5), rgba(var(--nv-c), 0.5));
+}
+
+.nv-chapters button.on {
+  opacity: 1;
+  color: var(--inv-ink, var(--bg-color, #0a0a0a));
+  background: var(--inv, var(--text-color));
+  border-color: var(--inv, var(--text-color));
+}
+
+.nv-chapters button.on em {
+  background: var(--inv-ink, var(--bg-color, #0a0a0a));
+  color: var(--inv, var(--text-color));
+}
+
+.nv-chapters button:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nv-chapters button:not(.on):hover {
+    opacity: 1;
+    background: var(--ab-t10);
+  }
+}
+
+/* ---------- play / pause, and close once the tour has started ---------- */
+.nv-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: center;
+}
+
+.nv-dock.open .nv-actions {
+  flex-direction: column;
+  align-self: flex-start;
+}
+
+.nv-play {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  color: var(--inv-ink, var(--bg-color, #0a0a0a));
+  background: var(--inv, var(--text-color));
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.nv-play:active {
+  transform: scale(0.93);
+}
+
+.nv-dock.idle .nv-play {
+  animation: nv-call 2.6s ease-in-out 3s infinite;
+}
+
+.nv-dock.playing .nv-play {
+  animation: nv-beat 1.6s ease-out infinite;
+}
+
+.nv-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--ab-t26);
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.nv-close:hover {
+  opacity: 1;
+  background: var(--ab-t10);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nv-play:hover {
+    transform: scale(1.07);
+  }
+}
+
+.nv-play:focus-visible,
+.nv-chapters button:focus-visible,
+.nv-close:focus-visible {
+  outline: 2px solid var(--text-color);
+  outline-offset: 3px;
+}
+
+/* ---------- script sheet (?narration=script) ---------- */
+.nv-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.nv-sheet-in {
+  width: min(720px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  padding: 1.4rem;
+  border: 1px solid var(--ab-t26);
+  border-radius: 24px;
+  color: var(--text-color);
+  background: var(--bg-color, #0a0a0a);
+}
+
+.nv-sheet-head,
+.nv-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nv-sheet-head h4 {
+  margin: 0;
+  font-weight: 800;
+}
+
+.nv-sheet-note {
+  margin: 0.4rem 0 1rem;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.nv-sheet-block {
+  margin-bottom: 1rem;
+}
+
+.nv-sheet-block textarea {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--ab-t26);
+  border-radius: 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: inherit;
+  background: var(--ab-t06);
+  resize: vertical;
+}
+
+.nv-sheet button {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--ab-t26);
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes nv-in {
+  from { opacity: 0; translate: 0 30px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes nv-call {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--nv-b), 0.5); }
+  50%      { box-shadow: 0 0 0 14px rgba(var(--nv-b), 0); }
+}
+
+@keyframes nv-cap {
+  from { opacity: 0; translate: 0 6px; }
+  to   { opacity: 0.8; translate: 0 0; }
+}
+
+@keyframes nv-edge {
+  to { background-position: -220% 0; }
+}
+
+@keyframes nv-eq {
+  0%, 100% { transform: scaleY(0.25); }
+  50%      { transform: scaleY(1); }
+}
+
+@keyframes nv-beat {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--nv-b), 0.6); }
+  70%  { box-shadow: 0 0 0 12px rgba(var(--nv-b), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--nv-b), 0); }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 767px) {
+  .nv-dock {
+    gap: 0.7rem;
+    padding: 0.5rem 0.7rem 0.5rem 0.5rem;
+  }
+
+  .nv-face {
+    width: 60px;
+    height: 60px;
+  }
+
+  .nv-dock.open .nv-face {
+    width: 88px;
+    height: 88px;
+  }
+
+  .nv-play {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nv-t {
+    font-size: 1rem;
+  }
+
+  .nv-cap {
+    font-size: 0.86rem;
+  }
+
+  .nv-live {
+    display: none;
+  }
+
+  .nv-title small {
+    display: none;
+  }
+
+  .nv-dock.open .nv-cap {
+    padding: 0.45rem 0.7rem 0.45rem 0.95rem;
+  }
+
+  .nv-chapters button {
+    padding-right: 0.65rem;
+  }
+
+  .nv-dock.open {
+    border-radius: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-dock,
+  .nv-cap,
+  .nv-dock.idle .nv-play,
+  .nv-dock.playing .nv-play,
+  .nv-dock.playing::before,
+  .nv-dock.playing .nv-live i {
+    animation: none;
+  }
+
+  .nv-dock::before,
+  .nv-chapters button,
+  .nv-play {
+    transition: none;
+  }
+
+  .ab-root .ab-disc {
+    scale: none;
+  }
+}
+/* About Nova: compact, responsive liquid-glass dock. Keep face and captions in separate flex columns. */
+.nv-dock {
+  width: min(620px, calc(100% - 24px));
+  gap: clamp(0.55rem, 1.5vw, 0.9rem);
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(255,255,255,.48);
+  background: linear-gradient(125deg, rgba(255,255,255,.20), rgba(255,255,255,.055) 48%, rgba(43,196,168,.10));
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.52), inset 0 -1px 0 rgba(255,255,255,.12), 0 15px 38px rgba(0,0,0,.17);
+}
+.nv-dock .nv-face { flex: 0 0 76px; width: 76px; height: 76px; min-width: 0; overflow: visible; }
+.nv-dock.open .nv-face { flex-basis: 92px; width: 92px; height: 92px; }
+.nv-dock .nv-face-cv { overflow: hidden; border-radius: 50%; }
+.nv-dock .nv-body { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.nv-dock .nv-actions { flex: 0 0 auto; }
+.nv-dock .nv-cap { max-width: 100%; overflow-wrap: anywhere; }
+@media(max-width: 767px) {
+ .nv-dock { width: calc(100% - 16px); gap: 0.5rem; padding: 0.55rem; }
+ .nv-dock .nv-face { flex-basis: 54px; width: 54px; height: 54px; }
+ .nv-dock.open .nv-face { flex-basis: 62px; width: 62px; height: 62px; }
+ .nv-dock .nv-actions { flex-shrink: 0; }
+ .nv-dock .nv-cap { font-size: 0.78rem; }
+}
+
+/* About Nova — actual translucent liquid-glass capsule (override legacy card skin). */
+.nv-dock,
+.nv-dock.open {
+  box-sizing: border-box;
+  width: min(650px, calc(100vw - 28px));
+  max-width: 100%;
+  min-width: 0;
+  gap: clamp(9px, 1.8vw, 16px);
+  align-items: center;
+  padding: 14px 15px 14px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.58);
+  background-color: transparent;
+  background-image: linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.065) 48%, rgba(255,255,255,.13)), radial-gradient(ellipse at 15% 0%, rgba(255,90,186,.13), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(0,232,220,.13), transparent 55%);
+  -webkit-backdrop-filter: blur(32px) saturate(185%);
+  backdrop-filter: blur(32px) saturate(185%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.2), 0 14px 36px rgba(0,0,0,.17), 0 0 24px rgba(43,196,168,.12);
+}
+.nv-dock::before { z-index: 0; opacity: .85; background: linear-gradient(110deg,#ff69d1,#a8d7ff,#2df3de,#ff69d1); }
+.nv-dock::after { content:""; position:absolute; inset:3px 12px auto; height:28%; border-radius:inherit; background:linear-gradient(180deg,rgba(255,255,255,.2),transparent); pointer-events:none; }
+.nv-dock > * { position:relative; z-index:1; }
+.nv-face, .nv-dock.open .nv-face {
+  flex: 0 0 clamp(74px, 12vw, 94px);
+  width: clamp(74px, 12vw, 94px);
+  height: clamp(74px, 12vw, 94px);
+  margin-left: -9px;
+  border: 2px solid rgba(255,255,255,.82);
+  background: rgba(255,255,255,.08);
+  box-shadow: 0 0 0 3px rgba(54,222,236,.15), -5px 0 18px rgba(255,74,185,.3), 5px 0 18px rgba(24,226,224,.28);
+}
+.nv-body, .nv-dock.open .nv-body { flex:1 1 0; min-width:0; align-self:center; padding-top:0; }
+.nv-title { min-width:0; }
+.nv-cap, .nv-dock.open .nv-cap {
+  box-sizing:border-box; min-width:0; overflow-wrap:anywhere;
+  margin:6px 0 0; padding:0; border:0; border-radius:0;
+  background:transparent; font-size:clamp(.78rem,1.6vw,.9rem);
+  -webkit-line-clamp:2;
+}
+.nv-dock.open .nv-cap::before { display:none; }
+.nv-chapters { margin-top:9px; gap:5px; }
+.nv-chapters button { padding:4px 8px; font-size:.69rem; background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.3); backdrop-filter:blur(12px); }
+.nv-actions, .nv-dock.open .nv-actions { flex:0 0 auto; flex-direction:column; align-self:center; gap:7px; }
+.nv-play, .nv-close { background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,.1)); border:1px solid rgba(255,255,255,.65); color:var(--text-color); box-shadow:inset 0 1px rgba(255,255,255,.5),0 3px 12px rgba(0,0,0,.12); backdrop-filter:blur(16px); }
+@media (max-width: 540px) {
+ .nv-dock,.nv-dock.open { width:calc(100vw - 20px); gap:9px; padding:10px 10px 10px 14px; border-radius:30px; }
+ .nv-face,.nv-dock.open .nv-face { flex-basis:60px; width:60px; height:60px; margin-left:0; }
+ .nv-t { font-size:.91rem; }
+ .nv-cap,.nv-dock.open .nv-cap { font-size:.75rem; -webkit-line-clamp:2; }
+ .nv-chapters { gap:4px; }
+ .nv-chapters button { padding:3px 6px; font-size:.63rem; }
+ .nv-chapters button em { display:none; }
+ .nv-play,.nv-close { width:36px; height:36px; }
+}
+
+/* ===== NOVA DOCK: full liquid glass, light and dark (final layer) ===== */
+.ab-root .nv-dock{
+  --g-fill-a:rgba(255,255,255,.46); --g-fill-b:rgba(255,255,255,.18);
+  --g-chip:rgba(255,255,255,.34); --g-chip-hi:rgba(255,255,255,.62);
+  --g-edge:rgba(255,255,255,.85); --g-edge-lo:rgba(255,255,255,.18);
+  --g-line:rgba(20,40,50,.14); --g-drop:rgba(20,40,60,.22); --g-glow:rgba(60,200,190,.45);
+  position:fixed; border-radius:36px; color:var(--text-color);
+  background:linear-gradient(135deg,var(--g-fill-a),var(--g-fill-b)) !important;
+  -webkit-backdrop-filter:blur(30px) saturate(190%) brightness(1.04);
+  backdrop-filter:blur(30px) saturate(190%) brightness(1.04);
+  border:1px solid var(--g-edge) !important;
+  box-shadow:0 24px 60px -18px var(--g-drop),0 2px 0 var(--g-edge) inset,0 -1px 0 var(--g-edge-lo) inset,0 0 0 1px var(--g-line) !important;
+  overflow:hidden; isolation:isolate;
+}
+.ab-root .nv-dock::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(120,220,255,.35) 30%,rgba(255,170,220,.25) 60%,rgba(255,255,255,.7));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8}
+.ab-root .nv-dock::after{content:"";position:absolute;left:0;right:0;top:0;height:55%;border-radius:inherit;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0))}
+.ab-root .nv-dock>*{position:relative;z-index:1}
+.ab-root .nv-dock .nv-face{background:radial-gradient(circle at 30% 25%,var(--g-chip-hi),var(--g-chip)) !important;
+  border:1px solid var(--g-edge) !important;box-shadow:0 8px 22px -8px var(--g-drop),inset 0 1px 0 var(--g-edge),0 0 0 3px var(--g-chip) !important;overflow:hidden}
+.ab-root .nv-dock .nv-cap{background:var(--g-chip) !important;border:1px solid var(--g-edge-lo) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 1px 0 var(--g-edge);border-radius:18px;color:var(--text-color)}
+.ab-root .nv-dock .nv-chapters button,.ab-root .nv-dock .nv-chapters .nv-ch{background:var(--g-chip) !important;border:1px solid var(--g-edge-lo) !important;
+  color:var(--text-color) !important;border-radius:999px;box-shadow:inset 0 1px 0 var(--g-edge);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ab-root .nv-dock .nv-chapters .on,.ab-root .nv-dock .nv-chapters .is-active,.ab-root .nv-dock .nv-chapters [aria-current="true"]{
+  background:linear-gradient(135deg,rgba(80,210,195,.55),rgba(80,210,195,.22)) !important;border-color:rgba(120,240,225,.7) !important;box-shadow:0 0 16px -4px var(--g-glow),inset 0 1px 0 var(--g-edge)}
+.ab-root .nv-dock .nv-play,.ab-root .nv-dock .nv-close{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,var(--g-chip-hi),var(--g-chip)) !important;border:1px solid var(--g-edge) !important;color:var(--text-color) !important;
+  box-shadow:0 6px 16px -6px var(--g-drop),inset 0 1px 0 var(--g-edge);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ab-root .nv-dock .nv-live i{box-shadow:0 0 8px var(--g-glow)}
+.ab-root .nv-sheet-in{background:linear-gradient(135deg,var(--g-fill-a),var(--g-fill-b)) !important;border:1px solid var(--g-edge) !important;
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);color:var(--text-color)}
+
+/* dark */
+:is([data-theme="dark"],.dark,.dark-mode) .ab-root .nv-dock,
+:is([data-theme="dark"],.dark,.dark-mode).ab-root .nv-dock{
+  --g-fill-a:rgba(40,52,64,.52); --g-fill-b:rgba(14,20,28,.34);
+  --g-chip:rgba(255,255,255,.08); --g-chip-hi:rgba(255,255,255,.18);
+  --g-edge:rgba(255,255,255,.28); --g-edge-lo:rgba(255,255,255,.08);
+  --g-line:rgba(0,0,0,.5); --g-drop:rgba(0,0,0,.6); --g-glow:rgba(70,230,210,.5);
+  -webkit-backdrop-filter:blur(34px) saturate(160%) brightness(.9);backdrop-filter:blur(34px) saturate(160%) brightness(.9)}
+:is([data-theme="dark"],.dark,.dark-mode) .ab-root .nv-dock::after{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0))}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not(.light):not(.light-mode) .ab-root .nv-dock{
+    --g-fill-a:rgba(40,52,64,.52); --g-fill-b:rgba(14,20,28,.34);
+    --g-chip:rgba(255,255,255,.08); --g-chip-hi:rgba(255,255,255,.18);
+    --g-edge:rgba(255,255,255,.28); --g-edge-lo:rgba(255,255,255,.08);
+    --g-line:rgba(0,0,0,.5); --g-drop:rgba(0,0,0,.6); --g-glow:rgba(70,230,210,.5);
+    -webkit-backdrop-filter:blur(34px) saturate(160%) brightness(.9);backdrop-filter:blur(34px) saturate(160%) brightness(.9)}
+  :root:not([data-theme="light"]):not(.light):not(.light-mode) .ab-root .nv-dock::after{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0))}
+}
+@media (max-width:540px){.ab-root .nv-dock{border-radius:28px}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .ab-root .nv-dock{background:var(--card,rgba(255,255,255,.92)) !important}}

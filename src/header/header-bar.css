@@ -1,0 +1,438 @@
+/* ==========================================================
+   HEADER BAR: floating glass pill.
+   Import AFTER style.css (the curtain menu still lives there).
+   Palette = Projects / Contact (Signal) pages:
+     light  cream #f2e9da, brown ink #2b2119
+     dark   brown #2f2721, cream ink #f7eedf
+     accent teal #2bc4a8 (text on light #0a6e5f, on dark #4fe3c8)
+     second accent warm clay #d68c46
+   Old .hd-bar / .hd-dock / .hd-toggle rules in style.css are no
+   longer used and can be deleted.
+   ========================================================== */
+
+/* accent tokens: teal + clay, overriding the old teal in style.css */
+.site__header,
+.site__navigation {
+  --hd-accent: #2bc4a8;
+  --hd-accent-ink: #2b2119;
+  --hd-a: #2bc4a8;
+  --hd-b: #d68c46;
+  --hd-c: #0a6e5f;
+}
+
+[data-theme="dark"] .site__header,
+[data-theme="dark"] .site__navigation { --hd-c: #4fe3c8; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site__header,
+  :root:not([data-theme="light"]) .site__navigation { --hd-c: #4fe3c8; }
+}
+
+.site__header {
+  --bx-glass: rgba(251, 245, 233, 0.62);
+  --bx-glass-solid: rgba(251, 245, 233, 0.86);
+  --bx-well: rgba(43, 33, 25, 0.07);
+  --bx-line: rgba(43, 33, 25, 0.14);
+  --bx-muted: rgba(43, 33, 25, 0.62);
+  --bx-shadow: 0 18px 40px -22px rgba(60, 40, 20, 0.45), 0 2px 6px -2px rgba(60, 40, 20, 0.12);
+  --bx-hi: rgba(255, 255, 255, 0.7);
+  --bx-glow: rgba(43, 196, 168, 0.6);
+  --bx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bx-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="dark"] .site__header {
+  --bx-glass: rgba(47, 39, 33, 0.55);
+  --bx-glass-solid: rgba(47, 39, 33, 0.86);
+  --bx-well: rgba(247, 238, 223, 0.08);
+  --bx-line: rgba(247, 238, 223, 0.16);
+  --bx-muted: rgba(247, 238, 223, 0.64);
+  --bx-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.7), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  --bx-hi: rgba(247, 238, 223, 0.14);
+  --bx-glow: rgba(43, 196, 168, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site__header {
+    --bx-glass: rgba(47, 39, 33, 0.55);
+    --bx-glass-solid: rgba(47, 39, 33, 0.86);
+    --bx-well: rgba(247, 238, 223, 0.08);
+    --bx-line: rgba(247, 238, 223, 0.16);
+    --bx-muted: rgba(247, 238, 223, 0.64);
+    --bx-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.7), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+    --bx-hi: rgba(247, 238, 223, 0.14);
+    --bx-glow: rgba(43, 196, 168, 0.4);
+  }
+}
+
+.site__header {
+  padding: 14px clamp(12px, 3vw, 32px) 0;
+}
+
+/* ---------- the pill ---------- */
+.bx-bar {
+  --p: 0;
+  position: relative;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1180px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 8px 0 20px;
+  border: 1px solid var(--bx-line);
+  border-radius: 999px;
+  color: var(--hd-ink);
+  background: linear-gradient(180deg, var(--bx-hi), transparent 60%), var(--bx-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--bx-hi), var(--bx-shadow);
+  pointer-events: auto;
+  transition:
+    transform 0.6s var(--bx-ease),
+    max-width 0.6s var(--bx-ease),
+    height 0.5s var(--bx-ease),
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* at the very top it is airy; after a little scroll it condenses */
+.bx-bar:not(.is-scrolled) {
+  background: linear-gradient(180deg, var(--bx-hi), transparent 70%), transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.bx-bar.is-scrolled {
+  max-width: 1040px;
+  height: 56px;
+  background: linear-gradient(180deg, var(--bx-hi), transparent 60%), var(--bx-glass-solid);
+}
+
+.bx-bar.is-hidden {
+  transform: translateY(calc(-100% - 28px));
+}
+
+/* menu open: the pill dissolves into the sheet, only the button stays */
+.bx-bar.is-open {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.bx-bar.is-open .bx-dock,
+.bx-bar.is-open .bx-prog {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bx-logo {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* ---------- dock with a sliding teal pill ---------- */
+.bx-dock {
+  position: relative;
+  display: none;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bx-well);
+  box-shadow: inset 0 0 0 1px var(--bx-line);
+  transition: opacity 0.3s ease;
+}
+
+@media (min-width: 992px) {
+  .bx-dock { display: block; }
+}
+
+.bx-dock-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bx-slide {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: var(--hd-accent);
+  box-shadow: 0 8px 18px -8px var(--bx-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.55s var(--bx-spring), width 0.55s var(--bx-spring), opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.bx-dock a.bx-lnk {
+  display: block;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  color: var(--bx-muted);
+  font: 700 0.9rem/1 "Hanken Grotesk", system-ui, sans-serif;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.bx-dock a.bx-lnk.is-on,
+.bx-dock a.bx-lnk.is-on:hover {
+  color: var(--hd-accent-ink);
+}
+
+.bx-dock a.bx-lnk:not(.is-on):hover {
+  color: var(--hd-ink);
+}
+
+.bx-dock a.bx-lnk:focus-visible,
+.bx-theme:focus-visible,
+.bx-menu:focus-visible {
+  outline: 2px solid var(--hd-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- right side ---------- */
+.bx-tools {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bx-theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--bx-line);
+  border-radius: 50%;
+  background: var(--bx-well);
+  color: var(--hd-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--bx-ease);
+}
+
+.bx-theme:hover {
+  border-color: var(--hd-accent);
+  background: color-mix(in srgb, var(--hd-accent) 22%, transparent);
+}
+
+.bx-theme:active { transform: scale(0.9); }
+
+/* sun/moon drawing (shared .tg rules in style.css animate it) */
+.bx-theme svg { width: 22px; height: 22px; color: var(--hd-ink); }
+.bx-theme .tg-core { fill: currentColor; }
+.bx-theme .tg-rays line { stroke: currentColor; }
+
+.bx-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 44px;
+  padding: 0 1.05rem 0 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--hd-accent);
+  color: var(--hd-accent-ink);
+  box-shadow: 0 12px 24px -12px var(--bx-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.5s var(--bx-ease), box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.bx-menu:hover {
+  box-shadow: 0 16px 30px -12px var(--bx-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.bx-menu:focus-visible { outline-color: var(--hd-ink); }
+
+.bx-menu-label {
+  display: block;
+  height: 1.1em;
+  overflow: hidden;
+  font: 800 0.9rem/1.1 "Hanken Grotesk", system-ui, sans-serif;
+}
+
+.bx-menu-roll {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.55s var(--bx-ease);
+}
+
+.bx-menu-roll i {
+  display: block;
+  height: 1.1em;
+  font-style: normal;
+}
+
+.bx-menu.is-open .bx-menu-roll { transform: translateY(-50%); }
+
+.bx-dots {
+  display: grid;
+  grid-template-columns: repeat(3, 5px);
+  gap: 3px;
+}
+
+.bx-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--hd-accent-ink);
+  transition: transform 0.5s var(--bx-ease) calc(var(--k) * 40ms);
+}
+
+.bx-menu:not(.is-open):hover .bx-dots i {
+  animation: bx-pop 0.6s var(--bx-ease) calc(var(--k) * 60ms);
+}
+
+.bx-menu.is-open .bx-dots i { transform: scale(1.25); }
+.bx-menu.is-open .bx-dots i.is-edge { transform: scale(0); }
+
+@keyframes bx-pop {
+  40% { transform: scale(1.7); }
+}
+
+/* ---------- reading progress: teal to clay ---------- */
+.bx-prog {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #2bc4a8, #4fe3c8 45%, #d68c46);
+  transform: scaleX(var(--p));
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.bx-bar.is-scrolled .bx-prog { opacity: 0.9; }
+
+/* ---------- phones ---------- */
+@media (max-width: 575px) {
+  .site__header { padding-top: 10px; }
+  .bx-bar {
+    grid-template-columns: 1fr auto;
+    height: 54px;
+    padding: 0 6px 0 16px;
+  }
+  .bx-bar.is-scrolled { height: 52px; }
+  .bx-theme { width: 40px; height: 40px; }
+  .bx-menu { height: 40px; padding: 0 0.95rem; gap: 0; }
+  .bx-menu-label { display: none; }
+  .bx-prog { left: 22px; right: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-bar,
+  .bx-slide,
+  .bx-menu,
+  .bx-menu-roll,
+  .bx-dots i,
+  .bx-theme { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+  .bx-menu:hover .bx-dots i { animation: none !important; }
+}
+
+/* ==========================================================
+   MENU DROPDOWN: same teal / clay language, light and dark.
+   Light  sheet cream #f2e9da, brown type, deep-teal hover
+   Dark   sheet brown #2f2721, cream type, bright-teal hover
+   The sweeping curtain edge is teal in both themes.
+   ========================================================== */
+
+/* the edge that sweeps up first */
+.hd-ink { fill: var(--hd-accent) !important; }
+
+/* soft teal + clay light and fine grain on the sheet, same as the Contact page */
+.hd-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background:
+    radial-gradient(46rem 34rem at 8% 6%, rgba(43, 196, 168, 0.2), transparent 62%),
+    radial-gradient(42rem 36rem at 96% 96%, rgba(214, 140, 70, 0.16), transparent 62%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/></svg>");
+}
+
+.menu__opend .hd-sheet::before {
+  opacity: 1;
+  transition: opacity 0.9s ease 0.8s;
+}
+
+.hd-body,
+.menu_footer { position: relative; z-index: 1; }
+
+/* dark: the glows are quieter on brown */
+[data-theme="dark"] .hd-sheet::before {
+  background:
+    radial-gradient(46rem 34rem at 8% 6%, rgba(43, 196, 168, 0.13), transparent 62%),
+    radial-gradient(42rem 36rem at 96% 96%, rgba(214, 140, 70, 0.1), transparent 62%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/></svg>");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hd-sheet::before {
+    background:
+      radial-gradient(46rem 34rem at 8% 6%, rgba(43, 196, 168, 0.13), transparent 62%),
+      radial-gradient(42rem 36rem at 96% 96%, rgba(214, 140, 70, 0.1), transparent 62%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/></svg>");
+  }
+}
+
+/* big link words: ghost ink that turns teal as the cursor fills it in */
+.ml-l .v {
+  color: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--text-color-2), var(--hd-c) calc(var(--t) * 100%)) calc(14% + 86% * var(--t)),
+    transparent
+  );
+}
+
+.ml.is-here .ml-l .v {
+  color: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--text-color-2), var(--hd-c) calc(var(--t) * 100%)) calc(42% + 58% * var(--t)),
+    transparent
+  );
+}
+
+@media (hover: none) {
+  .ml-l .v,
+  .ml.is-here .ml-l .v { color: var(--text-color-2); }
+}
+
+/* index numbers, current-page dot, page counter */
+.ml:hover .ml-idx,
+.ml.is-here .ml-idx { color: var(--hd-c); }
+.hd-meta-big { color: color-mix(in srgb, var(--hd-a) 26%, transparent); }
+
+/* cursor label: teal with brown ink */
+.hd-chip-in {
+  background: var(--hd-accent);
+  color: var(--hd-accent-ink);
+  box-shadow: 0 10px 22px -10px rgba(43, 196, 168, 0.7);
+}
+
+/* social pills: hover is teal with brown ink (already via --hd-accent) */
+.menu_footer a.hd-soc:hover { box-shadow: 0 12px 24px -12px rgba(43, 196, 168, 0.7); }

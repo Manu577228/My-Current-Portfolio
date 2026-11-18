@@ -1,0 +1,51 @@
+import React, { useEffect, useState } from "react";
+import { PiMoonStarsDuotone } from "react-icons/pi";
+
+// Saved theme if it is valid, otherwise follow the OS. Never writes "null".
+const initialTheme = () => {
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark" || saved === "light") return saved;
+  } catch (e) {
+    /* storage can be blocked */
+  }
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+};
+
+const Themetoggle = () => {
+  const [theme, settheme] = useState(initialTheme);
+
+  const themetoggle = () => settheme((t) => (t === "dark" ? "light" : "dark"));
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) {
+      /* ignore */
+    }
+  }, [theme]);
+
+  return (
+    <div
+      className="nav_ac"
+      role="button"
+      tabIndex={0}
+      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+      onClick={themetoggle}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          themetoggle();
+        }
+      }}
+    >
+      <PiMoonStarsDuotone />
+    </div>
+  );
+};
+
+export default Themetoggle;

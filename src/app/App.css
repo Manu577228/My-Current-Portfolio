@@ -1,0 +1,270 @@
+/* ==========================================================
+   APP SHELL
+   One accent colour, shared with the home page. Change it here
+   and in .hx-root (home/style.css) to recolour the whole site.
+   ========================================================== */
+
+:root {
+  --hx-accent: #3d5afe;
+  --shell-ease: cubic-bezier(.76, 0, .24, 1);
+}
+
+/* ---------- small global polish ---------- */
+::selection { background: var(--hx-accent); color: #fff; }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hx-accent) transparent;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--hx-accent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+:focus-visible { outline: 2px solid var(--hx-accent); outline-offset: 3px; }
+main:focus { outline: none; }
+
+/* ---------- skip link (keyboard users only) ---------- */
+.skip-link {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 10000;
+  padding: .6rem 1rem;
+  border-radius: 999px;
+  background: var(--hx-accent);
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none !important;
+  transform: translateY(-200%);
+  transition: transform .25s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* ---------- reading progress ---------- */
+.app-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8000;
+  height: 3px;
+  pointer-events: none;
+}
+.app-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--hx-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* ---------- route curtain ----------
+   Covers the screen the instant a page changes, then lifts away.
+   It is taller than the screen so its curved edge appears only while it moves. */
+.route-curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  height: calc(100vh + 14vh);
+  pointer-events: none;
+  background: #000;
+  border-radius: 0 0 50% 50% / 0 0 14vh 14vh;
+  transform: translateY(-101%);
+  animation: curtain-lift .95s var(--shell-ease) both;
+}
+@keyframes curtain-lift {
+  0%   { transform: translateY(0); }
+  100% { transform: translateY(-101%); }
+}
+
+/* ---------- layout helpers ---------- */
+@media only screen and (max-width: 991px) {
+  .s_c { padding-top: 40px; }
+}
+
+@media (min-width: 1400px) {
+  .container,
+  .container-lg,
+  .container-md,
+  .container-sm,
+  .container-xl,
+  .container-xxl {
+    max-width: 1140px;
+  }
+}
+
+/* ---------- legacy page transition classes ----------
+   Kept in case routes.js still uses react-transition-group. */
+.page-enter { transform: translateY(100%); }
+.page-enter-active { transform: translateY(0%); transition: all 400ms ease-out; }
+.page-exit { transform: translateY(0%); position: absolute; left: 0; right: 0; top: 0; }
+.page-exit-active {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  transform: translateY(-130%);
+  transition: all 400ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-curtain { display: none; }
+  .app-progress i { transition: none; }
+  .skip-link { transition: none; }
+}
+
+/* ==========================================================
+   GLOBAL CURSOR
+   A precise dot, plus a liquid-glass ring that stretches as it
+   moves, wraps itself around buttons and links, swells over big
+   surfaces, turns into a caret on inputs, and ripples on click.
+   Colour comes from your existing --cursor-color.
+   ========================================================== */
+
+body.has-cursor,
+body.has-cursor * {
+  cursor: none !important;
+}
+
+.ck-root {
+  --ck-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+.ck-dotpos,
+.ck-ringpos,
+.ck-ripples {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.ck-ripples { z-index: 9999; }
+.ck-ringpos { z-index: 10000; opacity: 0; transition: opacity .25s ease; will-change: transform; }
+
+/* the dot blends against the page, so it reads on any background */
+.ck-dotpos {
+  z-index: 10001;
+  opacity: 0;
+  mix-blend-mode: difference;
+  transition: opacity .25s ease;
+  will-change: transform;
+}
+
+.ck-root.on .ck-ringpos,
+.ck-root.on .ck-dotpos { opacity: 1; }
+
+.ck-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  translate: -50% -50%;
+  transition: scale .3s var(--ck-ease);
+}
+
+/* ---------- the ring ---------- */
+.ck-ring {
+  --sx: 1;
+  --sy: 1;
+  --rot: 0deg;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cursor-color, rgba(255, 255, 255, .85));
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .2), transparent 60%);
+  -webkit-backdrop-filter: brightness(1.12) saturate(170%) blur(.4px);
+  backdrop-filter: brightness(1.12) saturate(170%) blur(.4px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .45),
+    0 14px 30px -16px rgba(0, 0, 0, .5);
+  translate: -50% -50%;
+  rotate: var(--rot);
+  scale: var(--sx) var(--sy);
+  transition: width .35s var(--ck-ease), height .35s var(--ck-ease),
+              border-radius .35s var(--ck-ease), border-width .2s ease,
+              background-color .25s ease;
+}
+
+.ck-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--cursor-color, #fff);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+/* ---------- states ---------- */
+.ck-root.is-grow .ck-ring { width: 88px; height: 88px; }
+
+.ck-root.is-label .ck-ring { width: 92px; height: 92px; }
+.ck-root.is-label .ck-label { opacity: 1; }
+.ck-root.is-label .ck-dot,
+.ck-root.is-morph .ck-dot,
+.ck-root.is-text .ck-dot { scale: 0; }
+
+/* over a button or link the ring is sized by script to hug it */
+.ck-root.is-morph .ck-ring { border-width: 1px; }
+
+/* over an input the ring becomes a caret */
+.ck-root.is-text .ck-ring {
+  width: 3px;
+  height: 30px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--cursor-color, #fff);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* pressed */
+.ck-root.is-press .ck-ring { border-width: 3px; background-color: rgba(255, 255, 255, .14); }
+.ck-root.is-press:not(.is-morph):not(.is-grow):not(.is-label):not(.is-text) .ck-ring { width: 34px; height: 34px; }
+
+/* ---------- click ripple ---------- */
+.ck-ripple {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cursor-color, #fff);
+  pointer-events: none;
+  animation: ck-ripple .65s ease-out forwards;
+}
+
+@keyframes ck-ripple {
+  to { transform: scale(8); opacity: 0; }
+}
+
+/* the old per-page cursors are replaced by this one */
+.ab-cursor, .ab-lens, .ct-cursor, .ct-lens { display: none !important; }
+
+@media (pointer: coarse) {
+  .ck-root { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ck-ring, .ck-dot, .ck-label { transition: none; }
+}
