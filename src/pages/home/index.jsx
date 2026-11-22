@@ -32,6 +32,7 @@ import {
   PiBriefcase,
   PiClock,
   PiHandHeart,
+  PiIdentificationCard,
   PiPaperPlaneTilt,
   PiSquaresFour,
   PiUserCircle,
@@ -308,6 +309,12 @@ export const Home = () => {
                   icon={<PiBriefcase />}
                   solid
                   onOpen={(from) => setPanel({ kind: "hire", from })}
+                />
+                <Door
+                  to="/recruiter"
+                  title="Recruiter mode"
+                  note="Resume, projects and proof on one page"
+                  icon={<PiIdentificationCard />}
                 />
                 <Door
                   to="/contact"

@@ -1,0 +1,70 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
+.rp {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #2bc4a8;
+  color: #2b2119 !important;
+  font: 800 0.88rem/1 "Hanken Grotesk", system-ui, sans-serif;
+  text-decoration: none !important;
+  box-shadow: 0 14px 30px -12px rgba(43, 196, 168, 0.95),
+    0 0 0 1px rgba(43, 33, 25, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.rp svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.rp:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px -12px rgba(43, 196, 168, 1),
+    0 0 0 1px rgba(43, 33, 25, 0.12);
+}
+.rp:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .rp span {
+    display: none;
+  }
+  .rp {
+    padding: 0.85rem;
+  }
+}
+@media print {
+  .rp {
+    display: none;
+  }
+}
