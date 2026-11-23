@@ -32,7 +32,6 @@ import {
   PiBriefcase,
   PiClock,
   PiHandHeart,
-  PiIdentificationCard,
   PiPaperPlaneTilt,
   PiSquaresFour,
   PiUserCircle,
@@ -43,6 +42,7 @@ import PortraitGate from "./PortraitGate";
 import HomeNova from "./HomeNova";
 import { SupportPanel, HirePanel } from "./HomePanels";
 import ProofBoard from "./ProofBoard";
+import RecruiterBeacon from "./RecruiterBeacon";
 
 const fullName = meta.title.split("|")[0].trim();
 
@@ -228,6 +228,7 @@ export const Home = () => {
         </svg>
 
         <div className="hx-frame">
+          <RecruiterBeacon />
           {}
           <div className="hx-hero">
             <div className="hx-meta hx-rise" style={{ "--n": 0 }}>
@@ -309,12 +310,6 @@ export const Home = () => {
                   icon={<PiBriefcase />}
                   solid
                   onOpen={(from) => setPanel({ kind: "hire", from })}
-                />
-                <Door
-                  to="/recruiter"
-                  title="Recruiter mode"
-                  note="Resume, projects and proof on one page"
-                  icon={<PiIdentificationCard />}
                 />
                 <Door
                   to="/contact"

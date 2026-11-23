@@ -42,15 +42,17 @@ import {
   PiYoutubeLogo,
 } from "react-icons/pi";
 import { dataportfolio, introdata, meta } from "../../content_option";
-import { PROOF } from "../home/proofData";
 import { RESUME_SRC, RESUME_FILENAME } from "../home/panelsData";
 import {
   RECRUITER,
+  STATS,
   EXPERIENCE,
   EDUCATION,
   CERTIFICATIONS,
+  OPEN_SOURCE,
   SKILLS,
   FEATURED,
+  FRONTEND,
   STACKS,
   WHY,
   FOCUS,
@@ -114,16 +116,11 @@ const Thumb = ({ src }) => {
 
 const LinkBtn = ({ href, icon, children }) => {
   if (!href) return null;
-  const mail = href.startsWith("mailto:");
   return (
-    <a
-      className="rm-btn"
-      href={href}
-      {...(mail ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-    >
+    <a className="rm-btn" href={href} target="_blank" rel="noopener noreferrer">
       {icon}
       {children}
-      {!mail && <NewTab />}
+      <NewTab />
     </a>
   );
 };
@@ -199,6 +196,7 @@ export const RecruiterMode = () => {
           ...item,
           stack,
           link: (pin && pin.link) || item.link,
+          repo: pin && pin.repo,
           pitch: pin ? pin.pitch : clip(item.description),
           featured: Boolean(pin),
           rank: pin ? pin.rank : FEATURED.length + i,
@@ -252,10 +250,6 @@ export const RecruiterMode = () => {
         data-readable={prefs.readable ? "on" : "off"}
         data-calm={prefs.calm ? "on" : "off"}
       >
-        <a className="rm-skip" href="#rm-projects">
-          Skip to projects
-        </a>
-
         <div className="rm-wrap">
           <nav className="rm-top" aria-label="Page tools">
             <Link to="/" className="rm-back">
@@ -397,6 +391,12 @@ export const RecruiterMode = () => {
                 <PiDownloadSimple aria-hidden="true" />
                 Download résumé (PDF)
               </a>
+              {mail && (
+                <a className="rm-btn is-ink is-big" href={mail}>
+                  <PiEnvelopeSimple aria-hidden="true" />
+                  {R.email}
+                </a>
+              )}
               <a
                 className="rm-btn is-big"
                 href={RESUME_SRC}
@@ -407,9 +407,8 @@ export const RecruiterMode = () => {
                 Read résumé online
                 <NewTab />
               </a>
-              <ul className="rm-links" aria-label="Contact and profiles">
+              <ul className="rm-links" aria-label="Profiles">
                 {[
-                  [mail, <PiEnvelopeSimple />, "Email"],
                   [R.linkedin, <PiLinkedinLogo />, "LinkedIn"],
                   [R.github, <PiGithubLogo />, "GitHub"],
                   [R.leetcode, <PiCode />, "LeetCode"],
@@ -423,17 +422,49 @@ export const RecruiterMode = () => {
                       </LinkBtn>
                     </li>
                   ))}
-                {!R.email && (
-                  <li>
-                    <Link className="rm-btn" to="/contact">
-                      <PiEnvelopeSimple aria-hidden="true" />
-                      Contact form
-                    </Link>
-                  </li>
-                )}
+                <li>
+                  <Link className="rm-btn" to="/contact">
+                    <PiEnvelopeSimple aria-hidden="true" />
+                    Contact form
+                  </Link>
+                </li>
               </ul>
             </div>
           </header>
+
+          <section aria-labelledby="rm-stats-h">
+            <h2 id="rm-stats-h" className="rm-sr">
+              Numbers at a glance
+            </h2>
+            <ul className="rm-stats">
+              {STATS.map((s) => {
+                const inner = (
+                  <>
+                    <b>{s.value}</b>
+                    <span>{s.label}</span>
+                    <small>{s.sub}</small>
+                  </>
+                );
+                return (
+                  <li key={s.label}>
+                    {s.href ? (
+                      <a
+                        className="rm-stat"
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {inner}
+                        <NewTab />
+                      </a>
+                    ) : (
+                      <div className="rm-stat">{inner}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
           {WHY.length > 0 && (
             <section aria-labelledby="rm-why-h">
@@ -451,110 +482,193 @@ export const RecruiterMode = () => {
             </section>
           )}
 
-          <section aria-labelledby="rm-stats-h">
-            <h2 id="rm-stats-h" className="rm-sr">
-              Numbers at a glance
-            </h2>
-            <ul className="rm-stats">
-              {PROOF.map((s) => {
-                const inner = (
-                  <>
-                    <b>{s.value}</b>
-                    <span>{s.label}</span>
-                    <small>{s.sub}</small>
-                  </>
-                );
-                const cls = `rm-stat${s.hot ? " is-hot" : ""}`;
-                return (
-                  <li key={s.label}>
-                    {s.to ? (
-                      <Link to={s.to} className={cls}>
-                        {inner}
-                      </Link>
-                    ) : s.href ? (
-                      <a
-                        className={cls}
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {inner}
-                        <NewTab />
-                      </a>
-                    ) : (
-                      <div className={cls}>{inner}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-
           <div className="rm-grid">
-            <aside
-              className="rm-side"
-              aria-label="Recent experience, education and skills"
-            >
+            <div className="rm-main">
               <section className="rm-card" aria-labelledby="rm-exp">
-                <h2 id="rm-exp">Recent experience</h2>
-                {EXPERIENCE.map((e) => (
-                  <article key={e.org + e.role} className="rm-job">
-                    <h3>
-                      {e.link ? (
-                        <a
-                          href={e.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {e.org}
-                          <NewTab />
-                        </a>
-                      ) : (
-                        e.org
+                <h2 id="rm-exp">Experience</h2>
+                <ol className="rm-line">
+                  {EXPERIENCE.map((e) => (
+                    <li key={e.org + e.role} className="rm-job">
+                      <div className="rm-job-h">
+                        <h3>
+                          {e.link ? (
+                            <a
+                              href={e.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {e.org}
+                              <NewTab />
+                            </a>
+                          ) : (
+                            e.org
+                          )}
+                        </h3>
+                        {e.when && <span className="rm-job-w">{e.when}</span>}
+                      </div>
+                      <p className="rm-job-r">{e.role}</p>
+                      {e.metrics && e.metrics.length > 0 && (
+                        <ul className="rm-chips rm-metrics" aria-label="Highlights">
+                          {e.metrics.map((m) => (
+                            <li key={m} className="rm-chip is-hot">
+                              {m}
+                            </li>
+                          ))}
+                        </ul>
                       )}
-                    </h3>
-                    <p className="rm-job-m">
-                      <span className="rm-job-r">{e.role}</span>
-                      {e.when && <span className="rm-job-w">{e.when}</span>}
-                    </p>
-                    <ul>
-                      {e.points.map((pt) => (
-                        <li key={pt}>{pt}</li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
+                      <ul className="rm-pts">
+                        {e.points.map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ol>
               </section>
 
-              {EDUCATION.length > 0 && (
-                <section className="rm-card" aria-labelledby="rm-edu">
-                  <h2 id="rm-edu">Education</h2>
-                  {EDUCATION.map((e) => (
-                    <article key={e.name} className="rm-job">
-                      <h3>{e.name}</h3>
-                      <p className="rm-job-m">
-                        <span className="rm-job-r">{e.where}</span>
-                        {e.when && <span className="rm-job-w">{e.when}</span>}
-                      </p>
-                    </article>
-                  ))}
-                </section>
-              )}
-
-              {CERTIFICATIONS.length > 0 && (
-                <section className="rm-card" aria-labelledby="rm-cert">
-                  <h2 id="rm-cert">Certifications</h2>
-                  <ul className="rm-plain">
-                    {CERTIFICATIONS.map((c) => (
-                      <li key={c.name}>
-                        <b>{c.name}</b>
-                        {c.where && <span>{c.where}</span>}
-                      </li>
+              <section
+                id="rm-projects"
+                className="rm-card rm-work"
+                aria-labelledby="rm-proj-h"
+                tabIndex={-1}
+              >
+                <div className="rm-work-h">
+                  <h2 id="rm-proj-h">
+                    Projects <small>{projects.length} full-stack builds</small>
+                  </h2>
+                  <div
+                    className="rm-filter"
+                    role="group"
+                    aria-label="Filter projects by technology"
+                  >
+                    {techs.map((t) => (
+                      <button
+                        type="button"
+                        key={t}
+                        aria-pressed={t === tech}
+                        onClick={() => setTech(t)}
+                      >
+                        {t}
+                      </button>
                     ))}
-                  </ul>
-                </section>
-              )}
+                  </div>
+                </div>
 
+                <ul className="rm-projects">
+                  {shown.map((p) => (
+                    <li key={p.title}>
+                      <article
+                        className={`rm-proj${p.featured ? " is-pin" : ""}`}
+                      >
+                        <Thumb src={p.img} />
+                        <div className="rm-proj-b">
+                          <h3>
+                            <a
+                              href={p.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {p.title}
+                              <PiArrowUpRight
+                                className="rm-go"
+                                aria-hidden="true"
+                              />
+                              <NewTab />
+                            </a>
+                            {p.featured && <em>Featured</em>}
+                          </h3>
+                          <p className="rm-proj-d">{p.pitch}</p>
+                          <ul className="rm-chips" aria-label="Built with">
+                            {p.stack.map((t) => (
+                              <li key={t} className="rm-chip is-sm">
+                                {t}
+                              </li>
+                            ))}
+                          </ul>
+                          {p.repo && (
+                            <a
+                              className="rm-repo"
+                              href={p.repo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <PiGithubLogo aria-hidden="true" />
+                              Source code
+                              <NewTab />
+                            </a>
+                          )}
+                        </div>
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="rm-foot" role="status" aria-live="polite">
+                  Showing {shown.length} of {projects.length} projects
+                  {tech !== "All"
+                    ? focus && tech === focus.label
+                      ? ` for the ${tech} focus`
+                      : ` built with ${tech}`
+                    : ""}
+                  . Each title opens the live project or its repository.
+                </p>
+              </section>
+
+              <section
+                className="rm-card rm-work"
+                aria-labelledby="rm-front-h"
+              >
+                <div className="rm-work-h">
+                  <h2 id="rm-front-h">
+                    Frontend projects <small>{FRONTEND.length} live apps</small>
+                  </h2>
+                </div>
+                <ul className="rm-projects">
+                  {FRONTEND.map((p) => (
+                    <li key={p.title}>
+                      <article className="rm-proj">
+                        <div className="rm-proj-b">
+                          <h3>
+                            <a
+                              href={p.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {p.title}
+                              <PiArrowUpRight
+                                className="rm-go"
+                                aria-hidden="true"
+                              />
+                              <NewTab />
+                            </a>
+                          </h3>
+                          <p className="rm-proj-d">{p.pitch}</p>
+                          <ul className="rm-chips" aria-label="Built with">
+                            {p.stack.map((t) => (
+                              <li key={t} className="rm-chip is-sm">
+                                {t}
+                              </li>
+                            ))}
+                          </ul>
+                          <a
+                            className="rm-repo"
+                            href={p.repo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <PiGithubLogo aria-hidden="true" />
+                            Source code
+                            <NewTab />
+                          </a>
+                        </div>
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+
+            <aside className="rm-side" aria-label="Skills, education and open source">
               <section className="rm-card" aria-labelledby="rm-skills">
                 <h2 id="rm-skills">Skills</h2>
                 <dl className="rm-skills">
@@ -574,84 +688,53 @@ export const RecruiterMode = () => {
                   ))}
                 </dl>
               </section>
-            </aside>
 
-            <section
-              id="rm-projects"
-              className="rm-work"
-              aria-labelledby="rm-proj-h"
-              tabIndex={-1}
-            >
-              <div className="rm-work-h">
-                <h2 id="rm-proj-h">
-                  Projects <small>{projects.length} full-stack builds</small>
-                </h2>
-                <div
-                  className="rm-filter"
-                  role="group"
-                  aria-label="Filter projects by technology"
-                >
-                  {techs.map((t) => (
-                    <button
-                      type="button"
-                      key={t}
-                      aria-pressed={t === tech}
-                      onClick={() => setTech(t)}
-                    >
-                      {t}
-                    </button>
+              <section className="rm-card" aria-labelledby="rm-os">
+                <h2 id="rm-os">Open source</h2>
+                <ul className="rm-plain">
+                  {OPEN_SOURCE.map((o) => (
+                    <li key={o.title}>
+                      <a href={o.href} target="_blank" rel="noopener noreferrer">
+                        <b>{o.title}</b>
+                        <NewTab />
+                      </a>
+                      <span>{o.text}</span>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ul>
+              </section>
 
-              <ul className="rm-projects">
-                {shown.map((p) => (
-                  <li key={p.title}>
-                    <article
-                      className={`rm-proj${p.featured ? " is-pin" : ""}`}
-                    >
-                      <Thumb src={p.img} />
-                      <div className="rm-proj-b">
-                        <h3>
-                          <a
-                            href={p.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {p.title}
-                            <PiArrowUpRight
-                              className="rm-go"
-                              aria-hidden="true"
-                            />
-                            <NewTab />
-                          </a>
-                          {p.featured && <em>Featured</em>}
-                        </h3>
-                        <p className="rm-proj-d">{p.pitch}</p>
-                        <ul className="rm-chips" aria-label="Built with">
-                          {p.stack.map((t) => (
-                            <li key={t} className="rm-chip is-sm">
-                              {t}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </article>
-                  </li>
-                ))}
-              </ul>
+              {EDUCATION.length > 0 && (
+                <section className="rm-card" aria-labelledby="rm-edu">
+                  <h2 id="rm-edu">Education</h2>
+                  <ul className="rm-plain">
+                    {EDUCATION.map((e) => (
+                      <li key={e.name}>
+                        <b>{e.name}</b>
+                        <span>
+                          {e.where}
+                          {e.when ? `, ${e.when}` : ""}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
 
-              <p className="rm-foot" role="status" aria-live="polite">
-                Showing {shown.length} of {projects.length} projects
-                {tech !== "All"
-                  ? focus && tech === focus.label
-                    ? ` for the ${tech} focus`
-                    : ` built with ${tech}`
-                  : ""}
-                . Each title opens
-                the live project or its repository.
-              </p>
-            </section>
+              {CERTIFICATIONS.length > 0 && (
+                <section className="rm-card" aria-labelledby="rm-cert">
+                  <h2 id="rm-cert">Certifications</h2>
+                  <ul className="rm-plain">
+                    {CERTIFICATIONS.map((c) => (
+                      <li key={c.name}>
+                        <b>{c.name}</b>
+                        {c.where && <span>{c.where}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </aside>
           </div>
         </div>
       </div>

@@ -1,0 +1,224 @@
+@property --rb-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.rb {
+  --rb-hi: rgba(255, 255, 255, 0.12);
+  --rb-lo: rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  padding: clamp(0.7rem, 1.6cqw, 1.1rem) var(--pad, 1rem) 0;
+  color: var(--ink, #f4f4f4);
+  font-family: var(--body, system-ui, sans-serif);
+}
+.rb--light {
+  --rb-hi: rgba(255, 255, 255, 0.95);
+  --rb-lo: rgba(0, 0, 0, 0.22);
+}
+.rb * { box-sizing: border-box; }
+
+.rb-link {
+  --rb-a: 0deg;
+  position: relative;
+  display: flex;
+  width: min(100%, 920px);
+  padding: 1.5px;
+  border-radius: 999px;
+  text-decoration: none !important;
+  color: inherit !important;
+  background: conic-gradient(
+    from var(--rb-a),
+    rgba(var(--shelf-rgb, 43, 196, 168), 0.9),
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 122, 217, 0.7),
+    rgba(255, 255, 255, 0.15),
+    rgba(var(--shelf-rgb, 43, 196, 168), 0.9)
+  );
+  animation:
+    rb-drop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both,
+    rb-spin 7s linear infinite;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.rb-link::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    closest-side,
+    rgba(var(--shelf-rgb, 43, 196, 168), 0.4),
+    transparent
+  );
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+.rb-link:hover { transform: translateY(2px); }
+.rb-link:hover::before { opacity: 1; }
+.rb-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* Glassmorphism shell */
+.rb-glass {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 0.55rem 0.55rem 0.55rem 1.5rem;
+  border-radius: 999px;
+  background: rgba(150, 150, 150, 0.16);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .rb-glass {
+    background: linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--paper, #0a0a0a) 70%, rgba(255, 168, 215, 0.3)),
+      color-mix(in srgb, var(--paper, #0a0a0a) 76%, rgba(180, 200, 220, 0.25)) 50%,
+      color-mix(in srgb, var(--paper, #0a0a0a) 70%, rgba(77, 245, 232, 0.28))
+    );
+  }
+}
+.rb-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 58%
+  );
+  background-size: 250% 100%;
+  background-position: 170% 0;
+  animation: rb-shine 5s ease-in-out 1.8s infinite;
+  pointer-events: none;
+}
+
+.rb-lead { display: inline-flex; align-items: center; gap: 0.65rem; }
+.rb-wave {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--shelf, #2bc4a8);
+  transform-origin: 70% 80%;
+  animation: rb-wave 2.6s ease-in-out 1.4s infinite;
+}
+.rb-wave svg { width: 1.8rem; height: 1.8rem; }
+.rb-copy { display: flex; flex-direction: column; gap: 0.15rem; line-height: 1; }
+.rb-copy small {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.rb-copy b {
+  font-family: var(--title, inherit);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+/* Neumorphic raised button */
+.rb-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-width: 17rem;
+  padding: 0.95rem 0.9rem 0.95rem 1.7rem;
+  border-radius: 999px;
+  background: var(--paper, #0a0a0a);
+  color: var(--ink, #f4f4f4);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow:
+    6px 6px 14px var(--rb-lo),
+    -5px -5px 12px var(--rb-hi),
+    inset 1px 1px 1px var(--rb-hi);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .rb-btn {
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--paper, #0a0a0a) 90%, var(--ink, #fff)),
+      color-mix(in srgb, var(--paper, #0a0a0a) 97%, var(--ink, #fff))
+    );
+  }
+}
+.rb-btn-i { width: 1.4rem; height: 1.4rem; color: var(--shelf, #2bc4a8); }
+.rb-btn-t { flex: 1; text-align: left; }
+.rb-btn-go {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: var(--shelf, #2bc4a8);
+  color: #1d1710;
+  box-shadow: 0 0 14px rgba(var(--shelf-rgb, 43, 196, 168), 0.6);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rb-link:hover .rb-btn-go { transform: translateX(2px) rotate(-45deg); }
+/* pressed = neumorphic inset */
+.rb-link:active .rb-btn {
+  transform: scale(0.98);
+  box-shadow:
+    inset 5px 5px 10px var(--rb-lo),
+    inset -4px -4px 9px var(--rb-hi);
+}
+
+@keyframes rb-spin { to { --rb-a: 360deg; } }
+@keyframes rb-drop {
+  from { opacity: 0; transform: translateY(-140%) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rb-shine {
+  0%   { background-position: 170% 0; }
+  45%, 100% { background-position: -70% 0; }
+}
+@keyframes rb-wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10% { transform: rotate(16deg); }
+  20% { transform: rotate(-10deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@media (max-width: 767.98px) {
+  .rb-glass { gap: 0.7rem; padding: 0.45rem 0.45rem 0.45rem 1rem; }
+  .rb-copy small { display: none; }
+  .rb-copy b { font-size: 1rem; white-space: normal; }
+  .rb-wave { width: 1.8rem; height: 1.8rem; }
+  .rb-wave svg { width: 1.4rem; height: 1.4rem; }
+  .rb-btn { min-width: 0; padding: 0.8rem 0.8rem 0.8rem 1.1rem; font-size: 0.9rem; }
+  .rb-btn-i { display: none; }
+  .rb-btn-go { width: 1.9rem; height: 1.9rem; }
+}
+@media (max-width: 480px) {
+  .rb-lead { display: none; }
+  .rb-glass { padding: 0.45rem; }
+  .rb-btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-link, .rb-glass::after, .rb-wave { animation: none; }
+  .rb-link:hover, .rb-link:hover .rb-btn-go { transform: none; }
+}
