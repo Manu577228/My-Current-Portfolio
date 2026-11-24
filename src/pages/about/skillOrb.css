@@ -138,3 +138,74 @@
     transition: none;
   }
 }
+
+/* ---------- PROFILE OS integration ----------
+ * The field stays a dark instrument panel in both themes. Tags borrow the
+ * same teal/mint/clay signals as the rest of the dashboard. No JS hooks move.
+ */
+.ab-root.ab-warm .orb-field {
+  --orb-ink: #f2f7f4;
+  --orb-muted: rgba(242, 247, 244, 0.66);
+  --orb-chip: rgba(255, 255, 255, 0.07);
+  --orb-chip-hi: rgba(255, 255, 255, 0.14);
+  --orb-edge: rgba(var(--mint), 0.3);
+  --orb-edge-hi: rgba(var(--mint), 0.7);
+  height: clamp(360px, 46vw, 520px);
+  border-radius: 26px;
+}
+.ab-root.ab-warm .orb-glow {
+  background: radial-gradient(
+    circle,
+    rgba(var(--mint), 0.28),
+    rgba(var(--teal), 0.12) 46%,
+    transparent 70%
+  );
+  scale: calc(1 + var(--lvl, 0) * 0.12);
+  transition: scale 0.12s linear;
+  will-change: transform, opacity, scale;
+}
+.ab-root.ab-warm .orb-ring {
+  border-color: rgba(var(--mint), 0.24);
+}
+.ab-root.ab-warm .orb-tag {
+  border-color: var(--orb-edge);
+  background:
+    linear-gradient(160deg, var(--orb-chip-hi), transparent 60%),
+    var(--orb-chip);
+  color: var(--orb-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 20px -12px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+}
+.ab-root.ab-warm .orb-tag.front {
+  border-color: var(--orb-edge-hi);
+  box-shadow:
+    0 0 24px -6px rgba(var(--mint), 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.ab-root.ab-warm .orb-tag.speaking,
+.ab-root.ab-warm .orb-tag:hover {
+  border-color: transparent;
+  background: rgb(var(--mint));
+  color: #0b1f1a;
+  box-shadow: 0 0 34px -4px rgba(var(--mint), 0.9);
+}
+.ab-root.ab-warm .orb-tag:focus-visible {
+  outline-color: rgb(var(--mint));
+}
+.ab-root.ab-warm .orb-hint {
+  color: var(--orb-muted);
+}
+@media (max-width: 767px) {
+  .ab-root.ab-warm .orb-field {
+    height: clamp(340px, 92vw, 440px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-root.ab-warm .orb-glow {
+    scale: none;
+    transition: none;
+  }
+}

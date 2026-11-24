@@ -1,28 +1,3 @@
-/*
- *  ╔══════════════════════════════════════════════════════════════════╗
- *  ║                                                                  ║
- *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
- *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
- *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
- *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
- *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
- *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
- *  ║                                                                  ║
- *  ║                    PERSONAL PORTFOLIO                            ║
- *  ║                    Designed & Developed                          ║
- *  ║                                                                  ║
- *  ╠══════════════════════════════════════════════════════════════════╣
- *  ║                                                                  ║
- *  ║  AUTHOR    : Manu Bharadwaj                                      ║
- *  ║  GITHUB    : https://github.com/Manu577228                       ║
- *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
- *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
- *  ║                                                                  ║
- *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
- *  ║                                                                  ║
- *  ╚══════════════════════════════════════════════════════════════════╝
- */
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
@@ -43,6 +18,7 @@ import HomeNova from "./HomeNova";
 import { SupportPanel, HirePanel } from "./HomePanels";
 import ProofBoard from "./ProofBoard";
 import RecruiterBeacon from "./RecruiterBeacon";
+import { HOME_CAPABILITIES, HOME_DECK } from "./homeFantasticData";
 
 const fullName = meta.title.split("|")[0].trim();
 
@@ -50,8 +26,6 @@ const canHover = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(pointer: fine)").matches &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const pad = (n) => String(n).padStart(2, "0");
 
 const Clock = () => {
   const [now, setNow] = useState("");
@@ -69,7 +43,7 @@ const Clock = () => {
     return () => clearInterval(id);
   }, []);
   return (
-    <span className="hx-pill hx-clock">
+    <span className="hx-pill hx-clock hf-clock">
       <PiClock aria-hidden="true" />
       Your time <b>{now}</b>
     </span>
@@ -132,7 +106,7 @@ const TiltPortrait = ({ src }) => {
   };
 
   return (
-    <div className="hx-art hx-rise" style={{ "--n": 2 }}>
+    <div className="hx-art hx-rise hf-art" style={{ "--n": 2 }}>
       <div
         className="hx-tilt"
         ref={ref}
@@ -147,13 +121,21 @@ const TiltPortrait = ({ src }) => {
   );
 };
 
+const ConsoleCard = ({ code, title, text }) => (
+  <article className="hf-console-card">
+    <span className="hf-console-k">{code}</span>
+    <strong>{title}</strong>
+    <small>{text}</small>
+  </article>
+);
+
 export const Home = () => {
   const rootRef = useRef(null);
-
+  const [notesOpen, setNotesOpen] = useState(false);
   const [panel, setPanel] = useState(null);
+
   const closePanel = useCallback(() => {
     setPanel(null);
-
     try {
       const u = new URL(window.location.href);
       if (u.searchParams.has("support") || u.searchParams.has("hire")) {
@@ -194,14 +176,13 @@ export const Home = () => {
 
   return (
     <HelmetProvider>
-      <section id="home" className="home hx-root" ref={rootRef}>
+      <section id="home" className="home hx-root hf-root" ref={rootRef}>
         <Helmet>
           <meta charSet="utf-8" />
           <title> {meta.title}</title>
           <meta name="description" content={meta.description} />
         </Helmet>
 
-        {}
         <svg
           width="0"
           height="0"
@@ -227,25 +208,36 @@ export const Home = () => {
           </filter>
         </svg>
 
-        <div className="hx-frame">
+        <div className="hx-frame hf-frame">
           <RecruiterBeacon />
-          {}
-          <div className="hx-hero">
-            <div className="hx-meta hx-rise" style={{ "--n": 0 }}>
+
+          <header className="hf-topbar">
+            <div className="hf-brand hx-rise" style={{ "--n": 0 }}>
+              <span className="hf-mark" aria-hidden="true">MB</span>
+              <span className="hf-brand-text">
+                <b>{fullName}</b>
+                <small>{HOME_DECK.code}</small>
+              </span>
+            </div>
+
+            <div className="hx-meta hf-meta hx-rise" style={{ "--n": 0 }}>
               <span className="hx-pill hx-live">
                 <i />
                 {introdata.title}
               </span>
-              {}
               <HomeNova />
               <Clock />
             </div>
+          </header>
 
-            <div className="hx-main">
-              <p className="hx-kicker hx-rise" style={{ "--n": 1 }}>
-                Portfolio · {new Date().getFullYear()}
+          <div className="hx-hero hf-hero">
+            <main className="hx-main hf-main">
+              <p className="hf-eyebrow hx-rise" style={{ "--n": 1 }}>
+                <span>{HOME_DECK.index}</span>
+                <i aria-hidden="true" />
               </p>
-              <h1 className="hx-name" aria-label={fullName}>
+
+              <h1 className="hx-name hf-name hx-rise" style={{ "--n": 1 }} aria-label={fullName}>
                 {words.map((word, i) => (
                   <span className="hx-line" key={i} aria-hidden="true">
                     <span
@@ -262,9 +254,24 @@ export const Home = () => {
                   </span>
                 ))}
               </h1>
+              <span className="hf-name-rule" aria-hidden="true" />
 
-              <div className="hx-panel hx-rise" style={{ "--n": 3 }}>
-                <div className="hx-role">
+              <div className="hx-panel hf-rolecard hx-rise" style={{ "--n": 3 }}>
+                <div className="hf-rolecard-top">
+                  <span className="hf-role-label">
+                    <i aria-hidden="true" />
+                    {HOME_DECK.signal}
+                  </span>
+                  <button
+                    type="button"
+                    className="hf-notes-toggle"
+                    onClick={() => setNotesOpen((v) => !v)}
+                    aria-expanded={notesOpen}
+                  >
+                    {notesOpen ? HOME_DECK.introHide : HOME_DECK.intro}
+                  </button>
+                </div>
+                <div className="hx-role hf-role">
                   {still ? (
                     <span>{roles[0]}</span>
                   ) : (
@@ -278,11 +285,13 @@ export const Home = () => {
                     />
                   )}
                 </div>
-                <p className="hx-desc">{introdata.description}</p>
+                <p className={`hx-desc hf-desc ${notesOpen ? "is-open" : "is-clamped"}`}>
+                  {introdata.description}
+                </p>
               </div>
 
               <nav
-                className="hx-doors hx-rise"
+                className="hx-doors hf-doors hx-rise"
                 style={{ "--n": 4 }}
                 aria-label="Explore"
               >
@@ -318,13 +327,53 @@ export const Home = () => {
                   icon={<PiPaperPlaneTilt />}
                 />
               </nav>
-            </div>
+            </main>
 
-            {}
-            <PortraitGate src={introdata.your_img_url} name={fullName}>
-              <TiltPortrait src={introdata.your_img_url} />
-            </PortraitGate>
+            <aside className="hf-visual" aria-label="Portrait and portrait puzzle">
+              <PortraitGate src={introdata.your_img_url} name={fullName}>
+                <TiltPortrait src={introdata.your_img_url} />
+              </PortraitGate>
+              <div className="hf-visual-foot">
+                <span>{introdata.title}</span>
+                <span>{HOME_DECK.scan}</span>
+              </div>
+            </aside>
+
+            <div className="hf-console hx-rise" style={{ "--n": 5 }}>
+              <ConsoleCard code="Status" title="Open to build" text="Product, platform and frontend work" />
+              <ConsoleCard code="Stack" title="React → Spring" text="React, Angular, Java, Python, Django" />
+              <ConsoleCard code="Focus" title="Fast by default" text="Indexes before clusters, metrics before myths" />
+              <ConsoleCard code="Mode" title="Keyboard ready" text="Puzzle, Nova, panels and reduced motion" />
+            </div>
           </div>
+
+          <section className="hf-capabilities hx-rise" style={{ "--n": 6 }} aria-labelledby="hf-cap-title">
+            <div className="hf-section-head">
+              <span>{HOME_DECK.capabilitiesCode}</span>
+              <h2 id="hf-cap-title">{HOME_DECK.capabilitiesTitle}</h2>
+              <p>{HOME_DECK.capabilitiesSub}</p>
+            </div>
+            <div className="hf-cap-grid">
+              {HOME_CAPABILITIES.map((group) => (
+                <article className="hf-cap-card" key={group.label}>
+                  <span className="hf-cap-label">{group.label}</span>
+                  <ul className="hf-cap-items">
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="hf-proof-head hx-rise" style={{ "--n": 7 }} aria-labelledby="hf-proof-title">
+            <div className="hf-section-head">
+              <span>{HOME_DECK.receiptsCode}</span>
+              <h2 id="hf-proof-title">{HOME_DECK.receiptsTitle}</h2>
+              <p>{HOME_DECK.receiptsSub}</p>
+            </div>
+          </section>
 
           <ProofBoard />
         </div>

@@ -41,6 +41,7 @@ import {
 import { dataportfolio, meta } from "../../content_option";
 import NovaDeck from "./Novadeck";
 import StackRush from "./StackRush";
+import { PORTFOLIO_DECK } from "./portfolioDeckData";
 
 const STACKS = {
   "URL Shortener Service": ["React", "Spring Boot", "MySQL"],
@@ -434,6 +435,8 @@ export const Portfolio = () => {
   if (!p) return null;
 
   const total = String(n).padStart(2, "0");
+  const techCount = new Set(projects.flatMap((q) => q.tech)).size;
+  const linkCount = projects.filter((q) => q.link).length;
 
   return (
     <HelmetProvider>
@@ -445,6 +448,17 @@ export const Portfolio = () => {
 
       <div className="pf-page" onPointerMove={spot}>
         <Container className="About-header pf-wrap">
+          <div className="pd-topbar">
+            <div className="pd-brand">
+              <span className="pd-mark" aria-hidden="true">PD</span>
+              <span className="pd-brand-copy">
+                <b>Project Deck</b>
+                <small>{PORTFOLIO_DECK.code}</small>
+              </span>
+            </div>
+            <span className="pd-topbar-note">{PORTFOLIO_DECK.edition}</span>
+          </div>
+
           <header className="pf-head">
             <p className="pf-eyebrow">Selected work</p>
             <h1>Things I&rsquo;ve built.</h1>
@@ -470,6 +484,33 @@ export const Portfolio = () => {
           </header>
 
           <NovaDeck title={p.title} index={cur} total={n} />
+
+          <section className="pd-deck" aria-label="Project dashboard">
+            <article className="pd-widget pd-widget--lead">
+              <span className="pd-k">{PORTFOLIO_DECK.indexCode}</span>
+              <strong>
+                {pad(cur)} <i>/</i> {total}
+              </strong>
+              <small>{PORTFOLIO_DECK.deckNote}</small>
+            </article>
+            <article className="pd-widget">
+              <span className="pd-k">{PORTFOLIO_DECK.stackLabel}</span>
+              <strong>{String(techCount).padStart(2, "0")}</strong>
+              <small>{PORTFOLIO_DECK.stackNote}</small>
+            </article>
+            <article className="pd-widget">
+              <span className="pd-k">{PORTFOLIO_DECK.linksLabel}</span>
+              <strong>{String(linkCount).padStart(2, "0")}</strong>
+              <small>{PORTFOLIO_DECK.linksNote}</small>
+            </article>
+            <article className="pd-widget">
+              <span className="pd-k">{PORTFOLIO_DECK.focusLabel}</span>
+              <strong className="pd-focus-value">
+                {p.tech.slice(0, 3).join(" · ") || "Full stack"}
+              </strong>
+              <small>{PORTFOLIO_DECK.focusNote}</small>
+            </article>
+          </section>
 
           <div
             className="pf-rail"
@@ -691,7 +732,11 @@ export const Portfolio = () => {
           </section>
 
           <section className="pf-lineup" aria-label="All projects">
-            <h4>Jump to any build</h4>
+            <div className="pd-section-head">
+              <span>{PORTFOLIO_DECK.lineupCode}</span>
+              <h4>{PORTFOLIO_DECK.lineupTitle}</h4>
+              <p>{PORTFOLIO_DECK.lineupNote}</p>
+            </div>
             <ul>
               {projects.map((q, i) => (
                 <li key={q.id}>
@@ -712,6 +757,11 @@ export const Portfolio = () => {
             </ul>
           </section>
 
+          <div className="pd-section-head pd-play-head">
+            <span>{PORTFOLIO_DECK.playCode}</span>
+            <h4>{PORTFOLIO_DECK.playTitle}</h4>
+            <p>{PORTFOLIO_DECK.playNote}</p>
+          </div>
           <StackRush project={p} index={cur} total={n} onNext={() => deal(1)} />
         </Container>
       </div>

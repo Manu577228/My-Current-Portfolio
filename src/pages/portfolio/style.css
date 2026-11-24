@@ -1,81 +1,84 @@
-/*
- *  ╔══════════════════════════════════════════════════════════════════╗
- *  ║                                                                  ║
- *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
- *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
- *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
- *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
- *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
- *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
- *  ║                                                                  ║
- *  ║                    PERSONAL PORTFOLIO                            ║
- *  ║                    Designed & Developed                          ║
- *  ║                                                                  ║
- *  ╠══════════════════════════════════════════════════════════════════╣
- *  ║                                                                  ║
- *  ║  AUTHOR    : Manu Bharadwaj                                      ║
- *  ║  GITHUB    : https://github.com/Manu577228                       ║
- *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
- *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
- *  ║                                                                  ║
- *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
- *  ║                                                                  ║
- *  ╚══════════════════════════════════════════════════════════════════╝
- */
-
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;700&display=swap");
 
+/*
+ *  PROJECTS — "DECK OS" EDITION
+ *  A glass instrument panel around the original interactive project deck.
+ *  All pf-* hooks and JS-driven custom properties are preserved so the
+ *  carousel, flip, drag, NovaDeck and StackRush keep working unchanged.
+ */
+
+/* ---------- Theme contract (inherited by NovaDeck and StackRush) ---------- */
 .pf-page {
-  --bg: #f2e9da;
-  --ink: #2b2119;
-  --muted: rgba(43, 33, 25, 0.64);
-  --line: rgba(43, 33, 25, 0.16);
-  --glass: rgba(255, 255, 255, 0.5);
-  --glass-2: rgba(255, 255, 255, 0.8);
-  --inv: #2bc4a8;
-  --inv-ink: #2b2119;
-  --accent: #0a6e5f;
-  --orb: rgba(43, 196, 168, 0.22);
-  --orb-2: rgba(190, 120, 70, 0.12);
-  --card: #fbf5e9;
-  --shelf: #2bc4a8;
-  --shelf-rgb: 43, 196, 168;
+  --bg: #eef3ef;
+  --ink: #1b2523;
+  --muted: rgba(27, 37, 35, 0.66);
+  --line: rgba(27, 37, 35, 0.16);
+  --glass: rgba(255, 255, 255, 0.52);
+  --glass-2: rgba(255, 255, 255, 0.76);
+  --inv: #25c5a6;
+  --inv-ink: #10201d;
+  --accent: #0a7565;
+  --orb: rgba(37, 197, 166, 0.15);
+  --orb-2: rgba(232, 150, 94, 0.1);
+  --card: rgba(248, 251, 248, 0.82);
+  --shelf: #25c5a6;
+  --shelf-rgb: 37, 197, 166;
   --clay: 214, 140, 70;
-  --shadow: 0 26px 60px -24px rgba(60, 40, 20, 0.45);
+  --shadow: 0 34px 80px -46px rgba(11, 31, 34, 0.72);
   --ico: 3rem;
   --cw: clamp(15rem, 24vw, 20.5rem);
-  --display:
-    "Instrument Sans", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI",
-    sans-serif;
+  --display: "Instrument Sans", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --pd-glass: rgba(255, 255, 255, 0.52);
+  --pd-glass-strong: rgba(255, 255, 255, 0.78);
+  --pd-edge: rgba(255, 255, 255, 0.78);
 }
 
 :is([data-theme="dark"], .dark, .dark-mode) .pf-page {
-  --bg: #2f2721;
-  --ink: #f7eedf;
-  --muted: rgba(247, 238, 223, 0.64);
-  --line: rgba(247, 238, 223, 0.16);
-  --glass: rgba(247, 238, 223, 0.06);
-  --glass-2: rgba(247, 238, 223, 0.12);
-  --accent: #4fe3c8;
-  --orb: rgba(43, 196, 168, 0.13);
-  --orb-2: rgba(214, 140, 70, 0.1);
-  --card: #3a3028;
-  --shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.75);
+  --bg: #101816;
+  --ink: #f2f7f4;
+  --muted: rgba(242, 247, 244, 0.66);
+  --line: rgba(242, 247, 244, 0.17);
+  --glass: rgba(255, 255, 255, 0.065);
+  --glass-2: rgba(255, 255, 255, 0.12);
+  --inv: #4fe3c8;
+  --inv-ink: #08110f;
+  --accent: #62e6c8;
+  --orb: rgba(79, 227, 200, 0.12);
+  --orb-2: rgba(232, 150, 94, 0.07);
+  --card: rgba(23, 34, 31, 0.82);
+  --shadow: 0 40px 90px -48px rgba(0, 0, 0, 0.9);
+  --pd-glass: rgba(255, 255, 255, 0.065);
+  --pd-glass-strong: rgba(255, 255, 255, 0.12);
+  --pd-edge: rgba(255, 255, 255, 0.2);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not(.light):not(.light-mode) .pf-page {
-    --bg: #2f2721;
-    --ink: #f7eedf;
-    --muted: rgba(247, 238, 223, 0.64);
-    --line: rgba(247, 238, 223, 0.16);
-    --glass: rgba(247, 238, 223, 0.06);
-    --glass-2: rgba(247, 238, 223, 0.12);
-    --accent: #4fe3c8;
-    --orb: rgba(43, 196, 168, 0.13);
-    --orb-2: rgba(214, 140, 70, 0.1);
-    --card: #3a3028;
-    --shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.75);
+    --bg: #101816;
+    --ink: #f2f7f4;
+    --muted: rgba(242, 247, 244, 0.66);
+    --line: rgba(242, 247, 244, 0.17);
+    --glass: rgba(255, 255, 255, 0.065);
+    --glass-2: rgba(255, 255, 255, 0.12);
+    --inv: #4fe3c8;
+    --inv-ink: #08110f;
+    --accent: #62e6c8;
+    --orb: rgba(79, 227, 200, 0.12);
+    --orb-2: rgba(232, 150, 94, 0.07);
+    --card: rgba(23, 34, 31, 0.82);
+    --shadow: 0 40px 90px -48px rgba(0, 0, 0, 0.9);
+    --pd-glass: rgba(255, 255, 255, 0.065);
+    --pd-glass-strong: rgba(255, 255, 255, 0.12);
+    --pd-edge: rgba(255, 255, 255, 0.2);
+  }
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .pf-page {
+    --pd-glass: color-mix(in srgb, var(--card) 62%, transparent);
+    --pd-glass-strong: color-mix(in srgb, var(--card) 86%, transparent);
+    --pd-edge: color-mix(in srgb, white 62%, transparent);
   }
 }
 
@@ -89,9 +92,6 @@
   color: var(--ink);
   font-family: "Hanken Grotesk", system-ui, sans-serif;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(46rem 34rem at 10% 6%, var(--orb), transparent 62%),
-    radial-gradient(42rem 36rem at 94% 58%, var(--orb-2), transparent 62%);
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
@@ -106,11 +106,6 @@
   box-sizing: border-box;
 }
 
-.pf-page .pf-wrap {
-  padding-left: max(1.25rem, env(safe-area-inset-left));
-  padding-right: max(1.25rem, env(safe-area-inset-right));
-}
-
 .pf-page::before {
   content: "";
   position: fixed;
@@ -118,30 +113,199 @@
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
-    26rem circle at var(--sx, 70%) var(--sy, 30%),
+    28rem circle at var(--sx, 70%) var(--sy, 30%),
     var(--orb),
     transparent 70%
   );
-  opacity: 0.7;
+  opacity: 0.55;
 }
-
 .pf-page::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  opacity: 0.1;
+  opacity: 0.09;
   pointer-events: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 .pf-page :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-
 .pf-page button {
   font-family: "Hanken Grotesk", system-ui, sans-serif;
+}
+
+/* ---------- Glass shell ---------- */
+.pf-page .pf-wrap {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 1440px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(1.1rem, 2.8vw, 2.4rem) max(1.25rem, env(safe-area-inset-right))
+    clamp(2rem, 4vw, 3.5rem) max(1.25rem, env(safe-area-inset-left));
+  border: 1px solid var(--line);
+  border-radius: clamp(24px, 3vw, 44px);
+  background-color: var(--pd-glass);
+  box-shadow:
+    inset 0 1px 0 var(--pd-edge),
+    inset 0 -1px 0 rgba(var(--shelf-rgb), 0.12),
+    0 60px 120px -80px rgba(11, 31, 34, 0.9);
+  -webkit-backdrop-filter: blur(30px) saturate(1.75) brightness(1.03);
+  backdrop-filter: blur(30px) saturate(1.75) brightness(1.03);
+}
+.pf-page .pf-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: clamp(46px, 5vw, 76px) clamp(46px, 5vw, 76px);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.62), transparent 82%);
+  opacity: 0.5;
+}
+.pf-page .pf-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--pd-edge), transparent 42%, transparent 68%, var(--pd-edge));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.72;
+}
+.pf-page .pf-wrap > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Top bar ---------- */
+.pd-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  margin-bottom: clamp(1.4rem, 3vw, 2.4rem);
+}
+.pd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--pd-glass);
+  box-shadow: inset 0 1px 0 var(--pd-edge);
+  -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  backdrop-filter: blur(20px) saturate(1.7);
+}
+.pd-mark {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.pd-brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.pd-brand-copy b {
+  font-family: var(--display);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+.pd-brand-copy small {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  opacity: 0.58;
+}
+.pd-topbar-note {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- Header ---------- */
+.pf-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1.6rem;
+  text-align: left;
+}
+.pf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1rem;
+  font: 700 0.66rem/1 "Hanken Grotesk", system-ui, sans-serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pf-eyebrow::after {
+  content: "";
+  width: clamp(2.5rem, 7vw, 5.5rem);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.pf-page .pf-head h1 {
+  margin: 0 0 1rem;
+  font-family: var(--display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(3rem, 8vw, 6.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+.pf-page .pf-head h1::after {
+  content: "";
+  display: block;
+  width: clamp(3rem, 9vw, 6.5rem);
+  height: 3px;
+  margin-top: 0.7rem;
+  border-radius: 99px;
+  background: var(--shelf);
+  box-shadow: 0 0 0 4px rgba(var(--shelf-rgb), 0.13);
+}
+.pf-lede {
+  max-width: 42rem;
+  margin: 0;
+  font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+  line-height: 1.65;
+  color: var(--muted);
+}
+.pf-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.3rem;
 }
 
 .pf-pill,
@@ -149,60 +313,12 @@
 .pf-nav,
 .pf-btn {
   border: 1px solid var(--line);
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  backdrop-filter: blur(20px) saturate(140%);
-  box-shadow: inset 0 1px 0 var(--glass-2);
+  background: var(--pd-glass);
+  box-shadow: inset 0 1px 0 var(--pd-edge);
+  -webkit-backdrop-filter: blur(20px) saturate(1.55);
+  backdrop-filter: blur(20px) saturate(1.55);
   color: var(--ink);
 }
-
-.pf-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 1.8rem;
-  text-align: center;
-}
-
-.pf-eyebrow {
-  margin: 0 0 1.1rem;
-  font:
-    700 0.7rem/1 "Hanken Grotesk",
-    system-ui,
-    sans-serif;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.pf-page .pf-head h1 {
-  margin: 0 0 1rem;
-  font-family: var(--display);
-  font-style: normal;
-  font-weight: 700;
-  font-size: clamp(3rem, 9.4vw, 7.2rem);
-  line-height: 0.95;
-  letter-spacing: -0.05em;
-  color: var(--ink);
-}
-
-.pf-lede {
-  max-width: 36rem;
-  margin: 0;
-  font-size: clamp(1rem, 2.2vw, 1.12rem);
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-.pf-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  margin-top: 1.5rem;
-}
-
 .pf-pill {
   display: inline-flex;
   align-items: center;
@@ -210,34 +326,99 @@
   min-height: 2.4rem;
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  font:
-    700 0.68rem/1 "Hanken Grotesk",
-    system-ui,
-    sans-serif;
-  letter-spacing: 0.18em;
+  font: 700 0.66rem/1 "Hanken Grotesk", system-ui, sans-serif;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-
 .pf-pill svg {
   flex-shrink: 0;
-  width: 1.15em;
-  height: 1.15em;
+  width: 1.1em;
+  height: 1.1em;
   color: var(--accent);
 }
-
 button.pf-pill {
   cursor: pointer;
 }
 
+/* ---------- Nova deck ---------- */
 .pf-page .nv-pf {
   margin: 0 auto 1.3rem;
 }
 
+/* ---------- Dashboard widgets ---------- */
+.pd-deck {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  width: min(100%, 68rem);
+  margin: 0 auto 1.5rem;
+}
+.pd-widget {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--pd-glass);
+  box-shadow: inset 0 1px 0 var(--pd-edge);
+  -webkit-backdrop-filter: blur(22px) saturate(1.65);
+  backdrop-filter: blur(22px) saturate(1.65);
+}
+.pd-widget::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 70% 30%, rgba(var(--shelf-rgb), 0.2), transparent 70%);
+  pointer-events: none;
+}
+.pd-widget--lead {
+  border-color: rgba(var(--shelf-rgb), 0.6);
+  background: var(--pd-glass-strong);
+}
+.pd-k {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.58;
+}
+.pd-widget strong {
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.pd-widget strong i {
+  font-style: normal;
+  opacity: 0.4;
+}
+.pd-widget small {
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.pd-widget .pd-focus-value {
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Rail and reel ---------- */
 .pf-rail {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  width: min(100%, 46rem);
+  width: min(100%, 68rem);
   margin: 0 auto;
   font-size: 0.72rem;
   font-weight: 700;
@@ -245,7 +426,6 @@ button.pf-pill {
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
-
 .pf-rail b {
   position: relative;
   flex: 1;
@@ -254,12 +434,11 @@ button.pf-pill {
   border-radius: 4px;
   background: var(--line);
 }
-
 .pf-rail i {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--shelf), #4fe3c8);
+  background: linear-gradient(90deg, var(--shelf), var(--accent));
   transform: scaleX(var(--p, 0));
   transform-origin: left;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -269,7 +448,6 @@ button.pf-pill {
   position: relative;
   margin-top: 0.6rem;
 }
-
 .pf-big {
   position: absolute;
   left: 50%;
@@ -282,13 +460,12 @@ button.pf-pill {
   line-height: 0.8;
   letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(var(--shelf-rgb), 0.32);
+  -webkit-text-stroke: 1.5px rgba(var(--shelf-rgb), 0.28);
   transform: translateX(-50%);
   pointer-events: none;
   user-select: none;
   animation: pf-in 0.5s ease both;
 }
-
 .pf-stage {
   position: relative;
   z-index: 1;
@@ -297,6 +474,7 @@ button.pf-pill {
   perspective-origin: 50% 42%;
 }
 
+/* Interaction-critical transform chain — keep intact. */
 .pf-card {
   --o: 0;
   --ao: 0;
@@ -322,25 +500,16 @@ button.pf-pill {
     transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1),
     opacity 0.45s ease;
 }
-
-.pf-card:not(.is-top):not(.is-hidden) {
-  cursor: pointer;
-}
-
-.pf-card.is-top {
-  cursor: grab;
-}
-
+.pf-card:not(.is-top):not(.is-hidden) { cursor: pointer; }
+.pf-card.is-top { cursor: grab; }
 .pf-card.is-drag {
   cursor: grabbing;
   transition: none;
 }
-
 .pf-card.is-hidden {
   opacity: 0;
   pointer-events: none;
 }
-
 .pf-card::after {
   content: "";
   position: absolute;
@@ -348,23 +517,17 @@ button.pf-pill {
   z-index: 5;
   border-radius: 28px;
   background: var(--bg);
-  opacity: calc(var(--ao) * 0.16);
+  opacity: calc(var(--ao) * 0.14);
   pointer-events: none;
 }
-
 .pf-tilt {
   width: 100%;
   height: 100%;
-  transform: perspective(1000px) rotateX(var(--rx, 0deg))
-    rotateY(var(--ry, 0deg));
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transform-style: preserve-3d;
   transition: transform 0.2s ease-out;
 }
-
-.pf-card.is-drag .pf-tilt {
-  transition: none;
-}
-
+.pf-card.is-drag .pf-tilt { transition: none; }
 .pf-faces {
   display: grid;
   width: 100%;
@@ -372,11 +535,7 @@ button.pf-pill {
   transform-style: preserve-3d;
   transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1);
 }
-
-.pf-card.is-flipped .pf-faces {
-  transform: rotateY(180deg);
-}
-
+.pf-card.is-flipped .pf-faces { transform: rotateY(180deg); }
 .pf-face {
   position: relative;
   grid-area: 1 / 1;
@@ -385,33 +544,29 @@ button.pf-pill {
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--pd-edge);
   border-bottom: 3px solid var(--shelf);
   border-radius: 28px;
   background: var(--card);
   box-shadow:
-    inset 0 1px 0 var(--glass-2),
+    inset 0 1px 0 var(--pd-edge),
     var(--shadow);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  -webkit-backdrop-filter: blur(28px) saturate(1.75) brightness(1.03);
+  backdrop-filter: blur(28px) saturate(1.75) brightness(1.03);
 }
-
 .pf-card.is-top .pf-face {
   box-shadow:
-    inset 0 1px 0 var(--glass-2),
+    inset 0 1px 0 var(--pd-edge),
     var(--shadow),
-    0 40px 70px -40px rgba(var(--shelf-rgb), 0.7);
+    0 40px 70px -40px rgba(var(--shelf-rgb), 0.72);
 }
-
 .pf-back {
   gap: 0.7rem;
   padding: 1rem;
   background:
-    radial-gradient(
-      120% 60% at 0% 0%,
-      rgba(var(--shelf-rgb), 0.18),
-      transparent 60%
-    ),
+    radial-gradient(120% 60% at 0% 0%, rgba(var(--shelf-rgb), 0.18), transparent 60%),
     var(--card);
   transform: rotateY(180deg);
 }
@@ -424,28 +579,22 @@ button.pf-pill {
   height: 2.7rem;
   padding: 0 0.8rem;
   border-bottom: 1px solid var(--line);
-  background: var(--glass-2);
+  background: var(--pd-glass-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
 }
-
 .pf-dots {
   display: inline-flex;
   gap: 0.3rem;
 }
-
 .pf-dots i {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
   background: var(--shelf);
 }
-.pf-dots i:nth-child(2) {
-  background: rgb(var(--clay));
-}
-.pf-dots i:nth-child(3) {
-  background: var(--ink);
-  opacity: 0.4;
-}
-
+.pf-dots i:nth-child(2) { background: rgb(var(--clay)); }
+.pf-dots i:nth-child(3) { background: var(--ink); opacity: 0.45; }
 .pf-bar h3 {
   flex: 1;
   min-width: 0;
@@ -458,7 +607,6 @@ button.pf-pill {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .pf-no {
   flex-shrink: 0;
   padding: 0.28rem 0.55rem;
@@ -476,24 +624,30 @@ button.pf-pill {
   flex: 1 1 0;
   min-height: 0;
   overflow: hidden;
-  background: var(--glass);
+  background: var(--pd-glass);
 }
-
+.pf-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--pd-edge);
+  border-radius: inherit;
+  box-shadow: inset 0 0 40px rgba(var(--shelf-rgb), 0.12);
+}
 .pf-shot img {
   display: block;
   -webkit-user-drag: none;
 }
-
 .pf-shot .pf-bg {
   position: absolute;
   inset: -12%;
   width: 124%;
   height: 124%;
   object-fit: cover;
-  filter: blur(24px) saturate(1.3);
-  opacity: 0.75;
+  filter: blur(24px) saturate(1.35);
+  opacity: 0.72;
 }
-
 .pf-shot .pf-fg {
   position: relative;
   width: 100%;
@@ -508,12 +662,13 @@ button.pf-pill {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.4rem;
   margin: 0;
-  padding: 0.7rem 0.7rem 0.8rem;
+  padding: 0.7rem;
   list-style: none;
   border-top: 1px solid var(--line);
-  background: var(--glass-2);
+  background: var(--pd-glass-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
 }
-
 .pf-stats li {
   display: flex;
   flex-direction: column;
@@ -521,13 +676,7 @@ button.pf-pill {
   gap: 0.15rem;
   min-width: 0;
 }
-
-.pf-stats .pf-ico {
-  width: 1.9rem;
-  height: 1.9rem;
-  margin-bottom: 0.2rem;
-}
-
+.pf-stats .pf-ico { width: 1.9rem; height: 1.9rem; margin-bottom: 0.2rem; }
 .pf-stats small {
   font-size: 0.62rem;
   font-weight: 700;
@@ -535,7 +684,6 @@ button.pf-pill {
   text-transform: uppercase;
   color: var(--muted);
 }
-
 .pf-stats b {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -546,7 +694,6 @@ button.pf-pill {
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-
 .pf-glint {
   position: absolute;
   inset: 0;
@@ -554,17 +701,14 @@ button.pf-pill {
   border-radius: inherit;
   background: radial-gradient(
     15rem circle at calc(var(--mx, 50) * 1%) 28%,
-    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.24),
     transparent 70%
   );
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
 }
-
-.pf-card.is-top:hover .pf-glint {
-  opacity: 1;
-}
+.pf-card.is-top:hover .pf-glint { opacity: 1; }
 
 .pf-back h3 {
   margin: 0;
@@ -573,13 +717,11 @@ button.pf-pill {
   font-size: 1.3rem;
   letter-spacing: -0.03em;
 }
-
 .pf-back .pf-sub {
   margin: -0.4rem 0 0;
   font-size: 0.82rem;
   color: var(--muted);
 }
-
 .pf-trk {
   position: relative;
   flex: 1;
@@ -588,7 +730,6 @@ button.pf-pill {
   grid-template-rows: repeat(3, minmax(0, 1fr));
   gap: 0.3rem;
 }
-
 .pf-vr {
   position: absolute;
   left: calc(0.4rem + var(--ico) / 2);
@@ -598,7 +739,6 @@ button.pf-pill {
   margin-left: -1px;
   background: var(--line);
 }
-
 .pf-vr i {
   position: absolute;
   left: 50%;
@@ -616,11 +756,7 @@ button.pf-pill {
     top 0.9s cubic-bezier(0.5, 0, 0.2, 1),
     opacity 0.3s ease;
 }
-
-.pf-trk.is-run .pf-vr i {
-  opacity: 1;
-}
-
+.pf-trk.is-run .pf-vr i { opacity: 1; }
 .pf-row {
   position: relative;
   z-index: 1;
@@ -639,18 +775,15 @@ button.pf-pill {
     background 0.3s ease,
     border-color 0.3s ease;
 }
-
 .pf-row.is-on {
-  border-color: var(--line);
-  background: var(--glass);
+  border-color: rgba(var(--shelf-rgb), 0.6);
+  background: var(--pd-glass);
 }
-
 .pf-row b {
   display: block;
   font-family: var(--display);
   font-size: 1.02rem;
 }
-
 .pf-row em {
   display: block;
   font-style: normal;
@@ -659,7 +792,6 @@ button.pf-pill {
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
-
 .pf-row small {
   display: block;
   margin-top: 0.1rem;
@@ -667,7 +799,6 @@ button.pf-pill {
   line-height: 1.25;
   color: var(--muted);
 }
-
 .pf-ico {
   display: grid;
   place-items: center;
@@ -675,7 +806,7 @@ button.pf-pill {
   height: var(--ico);
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--card);
+  background: var(--pd-glass);
   color: var(--ink);
   transition:
     background 0.3s ease,
@@ -683,7 +814,6 @@ button.pf-pill {
     box-shadow 0.3s ease,
     transform 0.3s ease;
 }
-
 .pf-ico svg {
   width: 46%;
   height: 46%;
@@ -693,7 +823,6 @@ button.pf-pill {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
 .pf-row.is-on .pf-ico {
   background: var(--inv);
   color: var(--inv-ink);
@@ -701,7 +830,6 @@ button.pf-pill {
   box-shadow: 0 0 30px rgba(var(--shelf-rgb), 0.5);
   transform: scale(1.1);
 }
-
 .pf-say {
   min-height: 2.8em;
   margin: 0;
@@ -709,12 +837,7 @@ button.pf-pill {
   font-weight: 500;
   line-height: 1.4;
 }
-
-.pf-backbtns {
-  display: flex;
-  gap: 0.5rem;
-}
-
+.pf-backbtns { display: flex; gap: 0.5rem; }
 .pf-backbtns button {
   display: inline-flex;
   flex: 1;
@@ -731,19 +854,14 @@ button.pf-pill {
   font-size: 0.9rem;
   cursor: pointer;
 }
-
 .pf-backbtns button + button {
   border-color: var(--line);
-  background: transparent;
+  background: var(--pd-glass);
   color: var(--ink);
 }
+.pf-backbtns svg { flex-shrink: 0; width: 1.15em; height: 1.15em; }
 
-.pf-backbtns svg {
-  flex-shrink: 0;
-  width: 1.15em;
-  height: 1.15em;
-}
-
+/* ---------- Controls ---------- */
 .pf-ctrl {
   position: relative;
   z-index: 2;
@@ -752,8 +870,8 @@ button.pf-pill {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
+  margin-top: 0.6rem;
 }
-
 .pf-nav {
   display: grid;
   place-items: center;
@@ -762,7 +880,6 @@ button.pf-pill {
   border-radius: 50%;
   cursor: pointer;
 }
-
 .pf-nav svg {
   width: 1.2rem;
   height: 1.2rem;
@@ -772,7 +889,6 @@ button.pf-pill {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-
 .pf-btn {
   display: inline-flex;
   align-items: center;
@@ -785,19 +901,13 @@ button.pf-pill {
   font-size: 0.95rem;
   cursor: pointer;
 }
-
-.pf-btn svg {
-  flex-shrink: 0;
-  width: 1.15em;
-  height: 1.15em;
-}
-
+.pf-btn svg { flex-shrink: 0; width: 1.15em; height: 1.15em; }
 .pf-btn.solid {
   border-color: var(--inv);
   background: var(--inv);
   color: var(--inv-ink);
+  box-shadow: 0 18px 34px -20px rgba(var(--shelf-rgb), 0.9);
 }
-
 .pf-hint {
   margin: 1rem 0 0;
   text-align: center;
@@ -805,6 +915,7 @@ button.pf-pill {
   color: var(--muted);
 }
 
+/* ---------- Project plate ---------- */
 .pf-plate {
   position: relative;
   z-index: 1;
@@ -815,24 +926,22 @@ button.pf-pill {
   width: min(100%, 68rem);
   margin: 2.6rem auto 0;
   padding: 1.7rem 1.9rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--pd-edge);
   border-bottom: 3px solid var(--shelf);
   border-radius: 30px;
-  background: linear-gradient(140deg, var(--glass-2), var(--glass));
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
+  background: var(--pd-glass);
   box-shadow:
-    inset 0 1px 0 var(--glass-2),
+    inset 0 1px 0 var(--pd-edge),
     var(--shadow);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  backdrop-filter: blur(26px) saturate(1.7);
 }
-
 .pf-plate-no {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.2rem;
 }
-
 .pf-plate-no b {
   font-family: var(--display);
   font-weight: 700;
@@ -842,7 +951,6 @@ button.pf-pill {
   color: var(--accent);
   animation: pf-in 0.5s ease both;
 }
-
 .pf-plate-no small {
   font-size: 0.72rem;
   font-weight: 700;
@@ -850,12 +958,8 @@ button.pf-pill {
   text-transform: uppercase;
   color: var(--muted);
 }
-
 .pf-plate-copy,
-.pf-plate-side {
-  min-width: 0;
-}
-
+.pf-plate-side { min-width: 0; }
 .pf-plate h2 {
   margin: 0 0 0.6rem;
   font-family: var(--display);
@@ -866,16 +970,14 @@ button.pf-pill {
   overflow-wrap: anywhere;
   animation: pf-in 0.5s ease both;
 }
-
 .pf-desc {
   max-width: 34rem;
   margin: 0;
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--muted);
   animation: pf-in 0.5s ease 0.05s both;
 }
-
 .pf-chips {
   display: flex;
   flex-wrap: wrap;
@@ -884,7 +986,6 @@ button.pf-pill {
   padding: 0;
   list-style: none;
 }
-
 .pf-chips li {
   display: inline-flex;
   align-items: center;
@@ -897,7 +998,6 @@ button.pf-pill {
   letter-spacing: 0.03em;
   line-height: 1;
 }
-
 .pf-chips li::before {
   content: "";
   flex-shrink: 0;
@@ -906,21 +1006,14 @@ button.pf-pill {
   border-radius: 50%;
   background: var(--shelf);
 }
-.pf-chips li.l1::before {
-  background: rgb(var(--clay));
-}
-.pf-chips li.l2::before {
-  background: var(--ink);
-  opacity: 0.55;
-}
-
+.pf-chips li.l1::before { background: rgb(var(--clay)); }
+.pf-chips li.l2::before { background: var(--ink); opacity: 0.55; }
 .pf-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.9rem 1.2rem;
 }
-
 .pf-page a.pf-go {
   display: inline-flex;
   align-items: center;
@@ -938,14 +1031,12 @@ button.pf-pill {
     transform 0.2s ease,
     box-shadow 0.2s ease;
 }
-
 .pf-page a.pf-go svg {
   flex-shrink: 0;
   width: 1.15em;
   height: 1.15em;
   transition: transform 0.25s ease;
 }
-
 .pf-fresh {
   display: inline-flex;
   align-items: center;
@@ -953,28 +1044,45 @@ button.pf-pill {
   font-size: 0.92rem;
   color: var(--muted);
 }
+.pf-fresh svg { flex-shrink: 0; width: 1.15em; height: 1.15em; }
 
-.pf-fresh svg {
-  flex-shrink: 0;
-  width: 1.15em;
-  height: 1.15em;
-}
-
+/* ---------- Lineup ---------- */
 .pf-lineup {
   position: relative;
   z-index: 1;
   margin-top: 3rem;
 }
-
+.pd-section-head {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.7rem;
+}
+.pd-play-head {
+  width: min(100%, 68rem);
+  margin: 3rem auto 0;
+  text-align: center;
+  justify-items: center;
+}
+.pd-section-head > span {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 .pf-lineup h4 {
-  margin: 0 0 0.4rem;
+  margin: 0;
   font-family: var(--display);
   font-style: normal;
   font-weight: 700;
   font-size: 1.3rem;
   letter-spacing: -0.03em;
 }
-
+.pd-section-head p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
 .pf-lineup ul {
   display: flex;
   gap: 0.8rem;
@@ -986,16 +1094,11 @@ button.pf-pill {
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
-
-.pf-lineup ul::-webkit-scrollbar {
-  display: none;
-}
-
+.pf-lineup ul::-webkit-scrollbar { display: none; }
 .pf-lineup li {
   flex: 0 0 8rem;
   scroll-snap-align: start;
 }
-
 .pf-mini {
   display: block;
   width: 100%;
@@ -1006,15 +1109,16 @@ button.pf-pill {
   text-align: left;
   cursor: pointer;
 }
-
 .pf-mini span.t {
   display: block;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--pd-edge);
   border-radius: 14px;
-  background: var(--glass);
-  box-shadow: var(--shadow);
+  background: var(--pd-glass);
+  box-shadow: inset 0 1px 0 var(--pd-edge), var(--shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
   transition:
     transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1),
     outline-color 0.2s ease,
@@ -1022,7 +1126,6 @@ button.pf-pill {
   outline: 2px solid transparent;
   outline-offset: 3px;
 }
-
 .pf-mini img {
   display: block;
   width: 100%;
@@ -1030,7 +1133,6 @@ button.pf-pill {
   object-fit: contain;
   object-position: center;
 }
-
 .pf-mini small {
   display: block;
   margin-top: 0.45rem;
@@ -1041,98 +1143,58 @@ button.pf-pill {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .pf-mini.is-on span.t {
   outline-color: var(--shelf);
   transform: translateY(-4px);
   box-shadow: 0 16px 30px -16px rgba(var(--shelf-rgb), 0.8);
 }
+.pf-mini.is-on small { color: var(--ink); }
 
-.pf-mini.is-on small {
-  color: var(--ink);
-}
-
+/* ---------- Motion ---------- */
 @keyframes pf-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }
-
-.pf-big {
-  animation-name: pf-in-big;
-}
+.pf-big { animation-name: pf-in-big; }
 @keyframes pf-in-big {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%);
-  }
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%); }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .pf-nav:hover,
-  .pf-btn:hover {
-    background: var(--glass-2);
+  .pf-btn:hover,
+  .pd-widget:hover {
+    background: var(--pd-glass-strong);
     transform: translateY(-2px);
   }
-
-  .pf-btn.solid:hover {
-    background: var(--inv);
-  }
-
+  .pf-btn.solid:hover { background: var(--inv); }
   .pf-page a.pf-go:hover {
     color: var(--inv-ink);
     transform: translateY(-2px);
     box-shadow: 0 14px 28px -14px rgba(var(--shelf-rgb), 0.7);
   }
-
-  .pf-page a.pf-go:hover svg {
-    transform: translate(2px, -2px);
-  }
-
-  .pf-card:not(.is-top):not(.is-hidden):hover {
-    opacity: 0.92;
-  }
-
-  .pf-mini:hover span.t {
-    transform: translateY(-3px);
-  }
+  .pf-page a.pf-go:hover svg { transform: translate(2px, -2px); }
+  .pf-card:not(.is-top):not(.is-hidden):hover { opacity: 0.92; }
+  .pf-mini:hover span.t { transform: translateY(-3px); }
 }
-
 @media (hover: none), (pointer: coarse) {
-  .pf-tilt {
-    transform: none;
-  }
-
+  .pf-tilt { transform: none; }
   .pf-nav:active,
   .pf-btn:active,
   .pf-pill:active,
-  .pf-page a.pf-go:active {
-    transform: scale(0.96);
-  }
+  .pf-page a.pf-go:active { transform: scale(0.96); }
 }
 
+/* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .pf-page {
     --cw: clamp(14rem, 44vw, 19rem);
     padding-top: 6.2rem;
   }
-
-  .pf-plate {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .pf-plate-side {
-    grid-column: 1 / -1;
-  }
+  .pd-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-plate { grid-template-columns: auto minmax(0, 1fr); }
+  .pf-plate-side { grid-column: 1 / -1; }
 }
 
 @media (max-width: 700px) {
@@ -1140,12 +1202,12 @@ button.pf-pill {
     grid-template-columns: minmax(0, 1fr);
     padding: 1.3rem 1.2rem;
   }
-
   .pf-plate-no {
     flex-direction: row;
     align-items: baseline;
     gap: 0.6rem;
   }
+  .pd-topbar-note { display: none; }
 }
 
 @media (max-width: 620px) {
@@ -1154,12 +1216,11 @@ button.pf-pill {
     --cw: min(66vw, 17rem);
     padding: 5.5rem 0 calc(3.5rem + env(safe-area-inset-bottom));
   }
-
   .pf-page .pf-wrap {
     padding-left: max(1rem, env(safe-area-inset-left));
     padding-right: max(1rem, env(safe-area-inset-right));
+    border-radius: 26px;
   }
-
   .pf-card {
     transform: translate3d(
         calc(var(--o) * var(--cw) * 0.7 + var(--drag) * 1px),
@@ -1168,43 +1229,29 @@ button.pf-pill {
       )
       rotateY(calc(var(--o) * -20deg)) rotate(calc(var(--drag) * 0.03deg));
   }
-
+  .pd-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .pd-widget { padding: 0.8rem; }
+  .pd-widget small { font-size: 0.64rem; }
   .pf-actions {
     flex-direction: column;
     align-items: stretch;
   }
-
-  .pf-page a.pf-go {
-    width: 100%;
-  }
-
-  .pf-fresh {
-    justify-content: center;
-  }
-
-  .pf-btn {
-    padding: 0.6rem 1rem;
-  }
-
-  .pf-row small {
-    display: none;
-  }
+  .pf-page a.pf-go { width: 100%; }
+  .pf-fresh { justify-content: center; }
+  .pf-btn { padding: 0.6rem 1rem; }
+  .pf-row small { display: none; }
+  .pf-lineup li { flex-basis: 7rem; }
 }
 
 @media (max-width: 380px) {
-  .pf-page .pf-head h1 {
-    font-size: 2.7rem;
-  }
-
-  .pf-stats small {
-    display: none;
-  }
+  .pf-page .pf-head h1 { font-size: 2.7rem; }
+  .pf-stats small { display: none; }
+  .pd-deck { grid-template-columns: minmax(0, 1fr); }
+  .pd-widget .pd-focus-value { font-size: 0.82rem; }
 }
 
 @media (max-height: 480px) and (orientation: landscape) {
-  .pf-page {
-    padding-top: 4.5rem;
-  }
+  .pf-page { padding-top: 4.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1214,7 +1261,6 @@ button.pf-pill {
   .pf-desc {
     animation: none;
   }
-
   .pf-card,
   .pf-faces,
   .pf-tilt,
@@ -1223,7 +1269,34 @@ button.pf-pill {
   .pf-rail i,
   .pf-glint,
   .pf-mini span.t,
+  .pd-widget,
   .pf-page a.pf-go {
     transition: none;
   }
+}
+
+@media print {
+  .pf-page { padding: 0; overflow: visible; }
+  .pf-page::before,
+  .pf-page::after,
+  .pf-page .pf-wrap::before,
+  .pf-page .pf-wrap::after,
+  .pf-ctrl,
+  .pf-hint,
+  .pd-topbar,
+  .pf-tools,
+  .gm { display: none !important; }
+  .pf-page .pf-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .pf-card { position: relative; left: auto; top: auto; margin: 0 0 1rem; transform: none; }
+  .pf-card:not(.is-top) { display: none; }
+  .pf-plate,
+  .pd-widget,
+  .pf-mini span.t { break-inside: avoid; background: #fff; box-shadow: none; }
 }

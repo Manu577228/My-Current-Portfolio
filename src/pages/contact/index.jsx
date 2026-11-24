@@ -43,6 +43,7 @@ import {
 } from "react-icons/pi";
 import { Nova, unlockNovaAudio } from "./Nova";
 import NovaContact from "./Novacontact";
+import { CONTACT_DECK } from "./contactFantasticData";
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 
@@ -698,18 +699,63 @@ export const ContactUs = () => {
             <meta name="description" content={meta.description} />
           </Helmet>
 
+          <div className="cf-topbar">
+            <div className="cf-brand">
+              <span className="cf-mark" aria-hidden="true">MB</span>
+              <span className="cf-brand-copy">
+                <b>Signal Desk</b>
+                <small>{CONTACT_DECK.code}</small>
+              </span>
+            </div>
+            <span className="cf-topbar-note">{CONTACT_DECK.edition}</span>
+          </div>
+
           <header className="sg-head">
             <p className="sg-eyebrow">
               <i aria-hidden="true" />
               Open channel
             </p>
             <HeroTitle text="Let’s talk." />
-            <Wave energy={energy} level={level} />
-            <p className="sg-lede">
-              Pick a channel, write your note, and watch it travel. The line
-              above moves with your typing, and with Nova&rsquo;s voice.
-            </p>
+            <div className="cf-wave-frame">
+              <span className="cf-wave-label" aria-hidden="true">
+                {CONTACT_DECK.signalLabel}
+              </span>
+              <Wave energy={energy} level={level} />
+            </div>
+            <div className="cf-lede-row">
+              <p className="sg-lede">
+                Pick a channel, write your note, and watch it travel. The line
+                above moves with your typing, and with Nova&rsquo;s voice.
+              </p>
+              <span className="cf-availability">
+                <i aria-hidden="true" />
+                {CONTACT_DECK.availability}
+              </span>
+            </div>
           </header>
+
+          <section className="cf-deck" aria-label="Contact dashboard">
+            <article className="cf-widget cf-widget--lead">
+              <span className="cf-k">{CONTACT_DECK.deskCode}</span>
+              <strong>{CONTACT_DECK.deskNote}</strong>
+              <small>{CONTACT_DECK.ledeNote}</small>
+            </article>
+            <article className="cf-widget">
+              <span className="cf-k">{CONTACT_DECK.channelCode}</span>
+              <strong>{topic || "Open line"}</strong>
+              <small>{CONTACT_DECK.channelNote}</small>
+            </article>
+            <article className="cf-widget">
+              <span className="cf-k">{CONTACT_DECK.messageCode}</span>
+              <strong>{String(formData.message.length).padStart(2, "0")}</strong>
+              <small>{CONTACT_DECK.messageNote}</small>
+            </article>
+            <article className="cf-widget">
+              <span className="cf-k">{CONTACT_DECK.statusCode}</span>
+              <strong>{PHASE_LABEL[phase]}</strong>
+              <small>{CONTACT_DECK.statusNote}</small>
+            </article>
+          </section>
 
           {/* Nova hosts the page; she goes quiet once the full-screen Nova opens */}
           <NovaContact cue={cue} hush={!!nova} levelRef={level} />

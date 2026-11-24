@@ -42,32 +42,13 @@ import {
 } from "react-icons/pi";
 import { Narrator } from "./Narrator";
 import SkillOrb from "./SkillOrb";
+import { PROFILE_DECK } from "./aboutFantasticData";
 
+/* Retired shapes stay hidden. Background and glows now live in style.css. */
 const NO_CIRCLES = `
 .ab-root .ab-stage, .ab-root .ab-disc, .ab-root .ab-lens,
 .ab-stage, .ab-disc, .ab-lens { display: none !important; }
-.ab-root.ab-warm.ab-ed {
-  --bg: #ecf0e1;
-  background-color: #ecf0e1 !important;
-  background-image: linear-gradient(135deg, #f6eedb 0%, #ebf0e0 42%, #d3eadf 100%) !important;
-  background-attachment: fixed !important;
-}
-:is([data-theme="dark"], .dark, .dark-mode) .ab-root.ab-warm.ab-ed {
-  --bg: #1f2a26;
-  background-color: #1f2a26 !important;
-  background-image: linear-gradient(135deg, #2e2a22 0%, #232b27 45%, #17332d 100%) !important;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]):not(.light):not(.light-mode) .ab-root.ab-warm.ab-ed {
-    --bg: #1f2a26;
-    background-color: #1f2a26 !important;
-    background-image: linear-gradient(135deg, #2e2a22 0%, #232b27 45%, #17332d 100%) !important;
-  }
-}
 .ab-root::before, .ab-root.ab-warm::before { background: none !important; }
-.ab-root.ab-ed .About-header .field-wrap.glass::after,
-.ab-root.ab-ed .About-header .hello.glass::after,
-.ab-root .orb-glow, .ab-root .orb-ring { display: none !important; }
 `;
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
@@ -170,6 +151,7 @@ export const About = () => {
   const marqueesRef = useRef(null);
 
   const groups = useMemo(() => toSentenceGroups(dataabout.aboutme), []);
+  const storyLines = groups.reduce((a, g) => a + g.length, 0);
 
   useEffect(() => {
     const el = cursorRef.current;
@@ -371,6 +353,17 @@ export const About = () => {
             <meta name="description" content={meta.description} />
           </Helmet>
 
+          <div className="ab-topbar">
+            <div className="ab-brand">
+              <span className="ab-mark" aria-hidden="true">AB</span>
+              <span className="ab-brand-copy">
+                <b>Profile OS</b>
+                <small>{PROFILE_DECK.code}</small>
+              </span>
+            </div>
+            <span className="ab-topbar-note">{PROFILE_DECK.edition}</span>
+          </div>
+
           <header className="ed-hero">
             <p className="ed-eyebrow">
               <i className="ed-dot" aria-hidden="true" />
@@ -397,7 +390,7 @@ export const About = () => {
                 </span>
                 <span className="ed-stat">
                   <b>
-                    <Counter to={groups.reduce((a, g) => a + g.length, 0)} />
+                    <Counter to={storyLines} />
                   </b>
                   <small>
                     <PiChatCircleText aria-hidden="true" /> lines of story
@@ -411,6 +404,29 @@ export const About = () => {
             </div>
           </header>
 
+          <section className="ab-deck" aria-label="Profile dashboard">
+            <article className="ab-widget ab-widget--lead">
+              <span className="ab-k">{PROFILE_DECK.identityCode}</span>
+              <strong>{dataabout.title}</strong>
+              <small>{PROFILE_DECK.identityNote}</small>
+            </article>
+            <article className="ab-widget">
+              <span className="ab-k">{PROFILE_DECK.rolesCode}</span>
+              <strong>{String(worktimeline.length).padStart(2, "0")}</strong>
+              <small>{PROFILE_DECK.rolesNote}</small>
+            </article>
+            <article className="ab-widget">
+              <span className="ab-k">{PROFILE_DECK.skillsCode}</span>
+              <strong>{String(skills.length).padStart(2, "0")}</strong>
+              <small>{PROFILE_DECK.skillsNote}</small>
+            </article>
+            <article className="ab-widget">
+              <span className="ab-k">{PROFILE_DECK.storyCode}</span>
+              <strong>{String(storyLines).padStart(2, "0")}</strong>
+              <small>{PROFILE_DECK.storyNote}</small>
+            </article>
+          </section>
+
           <section className="ed-sec sec_sp">
             <div className="ed-side">
               <span className="ed-no" aria-hidden="true">
@@ -422,6 +438,7 @@ export const About = () => {
                 </span>
                 {dataabout.title}
               </h3>
+              <p className="ed-note">{PROFILE_DECK.storyIntroNote}</p>
             </div>
             <div className="say-list" ref={textRef}>
               {groups.map((sentences, gi) => (
@@ -459,6 +476,7 @@ export const About = () => {
                 </span>
                 Work Timeline <sup>{worktimeline.length}</sup>
               </h3>
+              <p className="ed-note">{PROFILE_DECK.workIntroNote}</p>
             </div>
             <div className="glass sheet stack">
               <ul className="timeline">
@@ -493,6 +511,7 @@ export const About = () => {
                 </span>
                 Skills <sup>{skills.length}</sup>
               </h3>
+              <p className="ed-note">{PROFILE_DECK.skillsIntroNote}</p>
             </div>
             <div className="ed-main">
               <div className="glass field-wrap">
