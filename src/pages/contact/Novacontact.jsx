@@ -24,11 +24,13 @@
  */
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   PiPlayFill,
   PiPauseFill,
   PiSpeakerHigh,
   PiSpeakerSlash,
+  PiCaretDown,
 } from "react-icons/pi";
 import { poseHead } from "./novaPose";
 import { ContactNovaPortrait } from "./ContactNovaPortrait";
@@ -247,6 +249,16 @@ const NovaContact = ({ cue, hush: quiet = false, levelRef }) => {
   const [status, setStatus] = useState("idle");
   // which word she is on while a line plays (-1 = not playing), so captions follow her voice
   const [wordIdx, setWordIdx] = useState(-1);
+  // collapsed: the bar shrinks to just her face, bottom right
+  const [collapsed, setCollapsed] = useState(false);
+  // The page card has a backdrop-filter, which traps position:fixed children.
+  // So the collapsed bubble is rendered into .ct-root, which is free of it.
+  const anchor = useRef(null);
+  const [host, setHost] = useState(null);
+  useEffect(() => {
+    const a = anchor.current;
+    setHost((a && a.closest(".ct-root")) || document.body);
+  }, []);
 
   const sig = useRef({ lvl: 0, on: false, analyser: null });
   const audioRef = useRef(null);
@@ -436,9 +448,11 @@ const NovaContact = ({ cue, hush: quiet = false, levelRef }) => {
         ? "Resume Nova"
         : "Hear this line";
 
-  return (
+  const bar = (
     <div
-      className={`nv-ct is-${status}${voiceOn ? " has-voice" : ""}`}
+      className={`nv-ct is-${status}${voiceOn ? " has-voice" : ""}${
+        collapsed ? " is-min" : ""
+      }`}
       role="region"
       aria-label="Nova, Manu's assistant"
     >
@@ -447,9 +461,11 @@ const NovaContact = ({ cue, hush: quiet = false, levelRef }) => {
         <button
           type="button"
           className="nv-ct-face"
-          onClick={another}
-          aria-label="Hear another comment from Nova"
-          title="Tap for another comment"
+          onClick={collapsed ? () => setCollapsed(false) : another}
+          aria-label={
+            collapsed ? "Expand Nova" : "Hear another comment from Nova"
+          }
+          title={collapsed ? "Tap to expand" : "Tap for another comment"}
         >
           <NovaFace sig={sig} levelRef={levelRef} />
         </button>
@@ -524,7 +540,24 @@ const NovaContact = ({ cue, hush: quiet = false, levelRef }) => {
           </span>
         </button>
       </div>
+
+      <button
+        type="button"
+        className="nv-ct-b nv-ct-collapse"
+        onClick={() => setCollapsed(true)}
+        aria-label="Collapse Nova"
+        title="Collapse"
+      >
+        <PiCaretDown aria-hidden="true" />
+      </button>
     </div>
+  );
+
+  return (
+    <>
+      <span ref={anchor} hidden aria-hidden="true" />
+      {collapsed && host ? createPortal(bar, host) : bar}
+    </>
   );
 };
 

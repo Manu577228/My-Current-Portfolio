@@ -553,3 +553,72 @@
   pointer-events: none;
   user-select: none;
 }
+
+/* ---------- Collapsed Nova ----------
+ * The chevron at the end of the bar shrinks Nova to just her face, bottom
+ * right. Voice keeps playing. Tap the face to expand again.
+ */
+.nv-ct {
+  width: min(100%, 50rem);
+}
+.nv-ct-collapse {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  font-size: 1.2rem;
+}
+
+@keyframes nv-ct-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.nv-ct.is-min {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 9990;
+  width: auto;
+  margin: 0;
+  gap: 0;
+  padding: 0.7rem;
+  border-radius: 50%;
+  animation: nv-ct-pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.nv-ct.is-min .nv-ct-body,
+.nv-ct.is-min .nv-ct-btns,
+.nv-ct.is-min .nv-ct-collapse,
+.nv-ct.is-min .nv-ct-orb::after {
+  display: none;
+}
+.nv-ct.is-min .nv-ct-orb {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+@media (max-width: 620px) {
+  .nv-ct-collapse {
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    font-size: 1rem;
+  }
+  .nv-ct.is-min {
+    padding: 0.55rem;
+    border-radius: 50%;
+  }
+  .nv-ct.is-min .nv-ct-orb {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-ct.is-min {
+    animation: none;
+  }
+}

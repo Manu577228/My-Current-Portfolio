@@ -335,3 +335,136 @@
     );
   }
 }
+
+/* ---------- Collapse chevron + collapsed bubble ---------- */
+.nh.expanded .ns {
+  width: min(100%, 730px);
+}
+.nh.expanded .ns-collapse {
+  position: static;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--t28, rgba(128, 128, 128, 0.4));
+  background: rgba(128, 128, 128, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink) !important;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+@media (max-width: 575.98px) {
+  .nh.expanded .ns-collapse {
+    width: 29px;
+    height: 29px;
+    font-size: 0.95rem;
+  }
+}
+
+/* the inline pill is hidden while the bubble is showing */
+.hx-root .nh.min {
+  display: none;
+}
+
+.hx-root .nh-mini {
+  --prog: 0;
+  --lvl: 0;
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: calc(14px + var(--safe-b, 0px));
+  z-index: 9990;
+  width: 4.7rem;
+  height: 4.7rem;
+  padding: 6px;
+  border: 1px solid var(--t28, rgba(128, 128, 128, 0.4));
+  border-radius: 50%;
+  background: var(--hf-glass-strong, rgba(255, 255, 255, 0.6));
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  backdrop-filter: blur(24px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 var(--hf-edge, rgba(255, 255, 255, 0.6)),
+    0 0 calc(10px + var(--lvl) * 26px)
+      rgba(var(--shelf-rgb, 43, 196, 168), calc(0.25 + var(--lvl) * 0.4)),
+    0 18px 40px -20px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  color: var(--ink);
+  animation: nh-pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s ease;
+}
+.hx-root .nh-mini:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hx-root .nh-mini:hover {
+    transform: scale(1.05);
+  }
+}
+.hx-root .nh-mini::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(
+    rgb(var(--shelf-rgb, 43, 196, 168)) calc(var(--prog) * 1turn),
+    var(--t28, rgba(128, 128, 128, 0.3)) 0
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2.5px)
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2.5px)
+  );
+  pointer-events: none;
+}
+.hx-root .nh-mini-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 130, 198, 0.2),
+    rgba(60, 224, 244, 0.2)
+  );
+}
+.hx-root .nh-mini .nh-face-cv {
+  width: 100%;
+  height: 100%;
+}
+.hx-root .nh-mini:focus-visible {
+  outline: 2px solid #18cfc6;
+  outline-offset: 3px;
+}
+@keyframes nh-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (max-width: 575.98px) {
+  .hx-root .nh-mini {
+    width: 3.9rem;
+    height: 3.9rem;
+    padding: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-root .nh-mini {
+    animation: none;
+    transition: none;
+  }
+}

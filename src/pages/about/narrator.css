@@ -1366,3 +1366,104 @@
     border-radius: 14px;
   }
 }
+
+/* ---------- Collapsed Nova ----------
+ * Collapse button shrinks the dock to just Nova's face, bottom right.
+ * Tap the face to expand. Narration keeps running while collapsed.
+ */
+.nv-dock .nv-collapse {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.05rem;
+  border: 1px solid var(--pd-edge, rgba(255, 255, 255, 0.5));
+  background: var(--pd-glass-strong, rgba(255, 255, 255, 0.2));
+  color: var(--ink, var(--text-color));
+  box-shadow:
+    inset 0 1px 0 var(--pd-edge, rgba(255, 255, 255, 0.5)),
+    0 8px 18px -10px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+}
+.nv-dock .nv-collapse:focus-visible {
+  outline: 2px solid var(--accent, rgb(var(--teal, 43, 196, 168)));
+  outline-offset: 2px;
+}
+
+@keyframes nv-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.ab-root.ab-warm .nv-dock.min {
+  left: auto;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: auto;
+  max-width: none;
+  padding: 10px;
+  gap: 0;
+  border-radius: 50%;
+  transform: none;
+  animation: nv-pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ab-root.ab-warm .nv-dock.min .nv-body,
+.ab-root.ab-warm .nv-dock.min .nv-actions,
+.ab-root.ab-warm .nv-dock.min .nv-collapse {
+  display: none;
+}
+.ab-root.ab-warm .nv-dock.min .nv-face {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  cursor: pointer;
+}
+.ab-root.ab-warm .nv-dock.min .nv-face::after {
+  display: none;
+}
+@media (max-width: 540px) {
+  .ab-root.ab-warm .nv-dock.min {
+    border-radius: 50%;
+    padding: 8px;
+  }
+  .ab-root.ab-warm .nv-dock.min .nv-face {
+    width: 60px;
+    height: 60px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-root.ab-warm .nv-dock.min {
+    animation: none;
+  }
+}
+
+/* Collapse chevron sits at the far end of the dock; dock is wider to fit it */
+.ab-root.ab-warm .nv-dock.open:not(.min) {
+  width: min(730px, calc(100vw - 28px));
+}
+.ab-root.ab-warm .nv-dock:not(.min) .nv-collapse {
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: 1.2rem;
+}
+@media (max-width: 540px) {
+  .ab-root.ab-warm .nv-dock.open:not(.min) {
+    width: calc(100vw - 20px);
+  }
+  .ab-root.ab-warm .nv-dock .nv-collapse {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+}

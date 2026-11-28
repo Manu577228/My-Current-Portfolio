@@ -1124,3 +1124,94 @@
     transition: none;
   }
 }
+
+/* ---------- Collapsed Nova ----------
+ * The chevron at the end of the card shrinks Nova to just her face, bottom
+ * right. Voice keeps playing. Tap the face to expand again.
+ */
+.pf-page .nv-pf:not(.is-min) {
+  width: min(100%, 730px);
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+.pf-page .nv-pf-collapse {
+  align-self: center;
+  width: 2.5rem;
+  font-size: 1.2rem;
+}
+@media (max-width: 620px) {
+  .pf-page .nv-pf:not(.is-min) {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .pf-page .nv-pf-collapse {
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+  }
+}
+
+@keyframes nv-pf-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.pf-page .nv-pf.is-min {
+  position: fixed;
+  top: auto;
+  left: auto;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 9990;
+  display: block;
+  width: 5.6rem;
+  height: 5.6rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow: visible;
+  animation: nv-pf-pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.pf-page .nv-pf.is-min::before,
+.pf-page .nv-pf.is-min::after,
+.pf-page .nv-pf.is-min .nv-pf-body,
+.pf-page .nv-pf.is-min .nv-pf-btns,
+.pf-page .nv-pf.is-min .nv-pf-collapse,
+.pf-page .nv-pf.is-min .nv-pf-orb::after {
+  display: none;
+}
+.pf-page .nv-pf.is-min .nv-pf-orb {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 14px 30px -12px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(43, 222, 225, 0.3);
+}
+@media (max-width: 620px) {
+  .pf-page .nv-pf.is-min {
+    width: 4.6rem;
+    height: 4.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-page .nv-pf.is-min {
+    animation: none;
+  }
+}

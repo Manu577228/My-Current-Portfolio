@@ -24,11 +24,13 @@
  */
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   PiPlayFill,
   PiPauseFill,
   PiSpeakerHigh,
   PiSpeakerSlash,
+  PiCaretDown,
 } from "react-icons/pi";
 import { NovaPortrait } from "./NovaFaceImage";
 import { LipDriver, parseText, analyzeAudio } from "./novaLipSync";
@@ -309,6 +311,16 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
   });
 
   const [status, setStatus] = useState("idle");
+  // collapsed: the card shrinks to just her face, bottom right
+  const [collapsed, setCollapsed] = useState(false);
+  // .pf-wrap has a backdrop-filter, which traps position:fixed. The collapsed
+  // bubble is rendered into .pf-page instead, which is free of it.
+  const anchor = useRef(null);
+  const [host, setHost] = useState(null);
+  useEffect(() => {
+    const a = anchor.current;
+    setHost((a && a.closest(".pf-page")) || document.body);
+  }, []);
 
   const sig = useRef(null);
   if (!sig.current) sig.current = { on: false, driver: new LipDriver() };
@@ -549,9 +561,11 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
         ? "Resume Nova"
         : "Hear this line";
 
-  return (
+  const bar = (
     <div
-      className={`nv-pf is-${status}${voiceOn ? " has-voice" : ""}`}
+      className={`nv-pf is-${status}${voiceOn ? " has-voice" : ""}${
+        collapsed ? " is-min" : ""
+      }`}
       role="region"
       aria-label="Nova, Manu's assistant"
     >
@@ -561,9 +575,11 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
           type="button"
           className="nv-pf-face"
           data-tone="dark"
-          onClick={another}
-          aria-label="Hear another comment from Nova"
-          title="Tap for another comment"
+          onClick={collapsed ? () => setCollapsed(false) : another}
+          aria-label={
+            collapsed ? "Expand Nova" : "Hear another comment from Nova"
+          }
+          title={collapsed ? "Tap to expand" : "Tap for another comment"}
         >
           <NovaFace sig={sig} winkRef={winkRef} />
         </button>
@@ -646,7 +662,24 @@ const NovaDeck = ({ title, index = 0, total = 0 }) => {
           </span>
         </button>
       </div>
+
+      <button
+        type="button"
+        className="nv-pf-b nv-pf-collapse"
+        onClick={() => setCollapsed(true)}
+        aria-label="Collapse Nova"
+        title="Collapse"
+      >
+        <PiCaretDown aria-hidden="true" />
+      </button>
     </div>
+  );
+
+  return (
+    <>
+      <span ref={anchor} hidden aria-hidden="true" />
+      {collapsed && host ? createPortal(bar, host) : bar}
+    </>
   );
 };
 

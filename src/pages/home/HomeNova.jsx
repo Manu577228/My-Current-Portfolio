@@ -24,7 +24,8 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { PiPlayFill, PiPauseFill, PiX } from "react-icons/pi";
+import { createPortal } from "react-dom";
+import { PiPlayFill, PiPauseFill, PiX, PiCaretDown } from "react-icons/pi";
 import NovaTalkingFace from "./NovaTalkingFace";
 import { NAME, AUDIO_SRC, lines } from "./NovaIntro";
 import "./Homenova.css";
@@ -126,6 +127,10 @@ const HomeNova = () => {
   const [status, setStatus] = useState("idle");
   const [caption, setCaption] = useState("");
   const [engine, setEngine] = useState("");
+  // collapsed: the card shrinks to just Nova's face, bottom right
+  const [collapsed, setCollapsed] = useState(false);
+  const [host, setHost] = useState(null);
+  const miniRef = useRef(null);
 
   const dockRef = useRef(null);
   const stageRef = useRef(null);
@@ -154,7 +159,7 @@ const HomeNova = () => {
   });
 
   const setDock = (prog, lvl) => {
-    [dockRef.current, stageRef.current].forEach((d) => {
+    [dockRef.current, stageRef.current, miniRef.current].forEach((d) => {
       if (!d) return;
       d.style.setProperty("--prog", prog.toFixed(4));
       d.style.setProperty("--lvl", lvl.toFixed(3));
@@ -421,6 +426,7 @@ const HomeNova = () => {
   }
 
   function close() {
+    setCollapsed(false);
     stopAll();
     R.current.status = "idle";
     setStatus("idle");
@@ -428,6 +434,13 @@ const HomeNova = () => {
     setCaption("");
     setDock(0, 0);
   }
+
+  useEffect(() => {
+    // Ancestors of the card use backdrop-filter and containers, which trap
+    // position:fixed. The collapsed bubble is rendered into .hx-root instead.
+    const d = dockRef.current;
+    setHost((d && d.closest(".hx-root")) || document.body);
+  }, []);
 
   useEffect(() => {
     if (window.speechSynthesis) window.speechSynthesis.getVoices();
@@ -463,7 +476,9 @@ const HomeNova = () => {
     <>
       {}
       <div
-        className={`nh${open ? " expanded" : ""} ${status}`}
+        className={`nh${open && !collapsed ? " expanded" : ""}${
+          open && collapsed ? " min" : ""
+        } ${status}`}
         ref={dockRef}
         data-engine={engine}
         role="region"
@@ -489,7 +504,7 @@ const HomeNova = () => {
           </div>
         </div>
         {}
-        {open && (
+        {open && !collapsed && (
           <div
             className={`ns ${status}`}
             ref={stageRef}
@@ -540,10 +555,35 @@ const HomeNova = () => {
                   <PiX />
                 </button>
               </div>
+              <button
+                type="button"
+                className="ns-collapse"
+                onClick={() => setCollapsed(true)}
+                aria-label="Collapse Nova"
+              >
+                <PiCaretDown />
+              </button>
             </div>
           </div>
         )}
       </div>
+      {open && collapsed && host
+        ? createPortal(
+            <button
+              type="button"
+              className={`nh-mini ${status}`}
+              ref={miniRef}
+              onClick={() => setCollapsed(false)}
+              aria-label="Expand Nova"
+              title="Tap to expand"
+            >
+              <span className="nh-mini-face" aria-hidden="true">
+                <NovaFace sig={sig} />
+              </span>
+            </button>,
+            host,
+          )
+        : null}
     </>
   );
 };

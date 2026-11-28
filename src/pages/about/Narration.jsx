@@ -88,6 +88,7 @@ export const chapters = [
     file: "/audio/about/04-skills.mp3",
     scroll: ".orb-field",
     spot: ".orb-tag",
+    exact: true,
     lead: "And here is his toolkit: ".length,
     pad: 2,
     tail: "Go on, push the pebbles around. They always find their way back."

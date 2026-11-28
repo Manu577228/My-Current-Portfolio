@@ -24,7 +24,12 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { PiPlayFill, PiPauseFill, PiX } from "react-icons/pi";
+import {
+  PiPlayFill,
+  PiPauseFill,
+  PiX,
+  PiCaretDown,
+} from "react-icons/pi";
 import { chapters } from "./Narration";
 import { Nova } from "./Nova";
 import {
@@ -103,6 +108,7 @@ export const Narrator = ({ rootRef }) => {
   const [caption, setCaption] = useState("");
   const [engine, setEngine] = useState("");
   const [seen, setSeen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
 
   const dockRef = useRef(null);
   const R = useRef({
@@ -140,6 +146,7 @@ export const Narrator = ({ rootRef }) => {
     t0: 0,
     dur: 1,
     tPause: 0,
+    tail: 0,
     color: "#fff",
     frame: 0,
   });
@@ -244,7 +251,7 @@ export const Narrator = ({ rootRef }) => {
     if (el) el.style.setProperty("--lvl", r.vis.toFixed(3));
 
     if (r.items.length) {
-      const total = (r.cum[r.cum.length - 1] || 1) + (ch.tail || 0);
+      const total = (r.cum[r.cum.length - 1] || 1) + r.tail;
       const at = r.p * total;
       let i = r.cum.findIndex((c) => c > at);
       if (i < 0) i = r.items.length - 1;
@@ -447,6 +454,31 @@ export const Narrator = ({ rootRef }) => {
       const pad = typeof ch.pad === "number" ? ch.pad : 20;
       let acc = ch.lead || 0;
       r.cum = r.items.map((n) => (acc += (n.textContent || "").length + pad));
+      r.tail = ch.tail || 0;
+
+      if (ch.exact && r.items.length) {
+        /* Place every item at its real position in the spoken sentence.
+           Commas and full stops add a short pause, so they count extra. */
+        const PAUSE = 4;
+        const txt = ch.text;
+        const wt = (off) =>
+          off + PAUSE * ((txt.slice(0, off).match(/[,.;:!?]/g) || []).length);
+        const starts = [];
+        let from = ch.lead || 0;
+        r.items.forEach((n) => {
+          const nm = (n.textContent || "").trim();
+          const at = txt.indexOf(nm, from);
+          const pos = at < 0 ? from : at;
+          starts.push(pos);
+          from = pos + nm.length;
+        });
+        r.cum = r.items.map((_, k) =>
+          k < r.items.length - 1
+            ? wt(starts[k + 1])
+            : wt(starts[k] + (r.items[k].textContent || "").length + 1),
+        );
+        r.tail = wt(txt.length) - r.cum[r.cum.length - 1];
+      }
       r.sents = splitSentences(ch.text);
       acc = 0;
       r.sentCum = r.sents.map((s) => (acc += s.length + 1));
@@ -536,6 +568,7 @@ export const Narrator = ({ rootRef }) => {
     setStatus("idle");
     setCaption("");
     setSeen(false);
+    setCollapsed(false);
     setIdx(0);
   };
 
@@ -571,12 +604,29 @@ export const Narrator = ({ rootRef }) => {
   return (
     <>
       <div
-        className={`nv-dock ${seen ? "open" : ""} ${status}`}
+        className={`nv-dock ${seen ? "open" : ""} ${collapsed ? "min" : ""} ${status}`}
         ref={dockRef}
         role="region"
         aria-label="Voice tour"
       >
-        <div className="nv-face" aria-hidden="true">
+        <div
+          className="nv-face"
+          aria-hidden={collapsed ? undefined : "true"}
+          role={collapsed ? "button" : undefined}
+          tabIndex={collapsed ? 0 : undefined}
+          aria-label={collapsed ? "Expand Nova" : undefined}
+          onClick={collapsed ? () => setCollapsed(false) : undefined}
+          onKeyDown={
+            collapsed
+              ? (e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setCollapsed(false);
+                  }
+                }
+              : undefined
+          }
+        >
           <Nova rootRef={rootRef} />
         </div>
 
@@ -640,6 +690,16 @@ export const Narrator = ({ rootRef }) => {
             </button>
           )}
         </div>
+
+        {seen && (
+          <button
+            className="nv-collapse"
+            onClick={() => setCollapsed(true)}
+            aria-label="Collapse Nova"
+          >
+            <PiCaretDown />
+          </button>
+        )}
       </div>
       <ScriptSheet />
     </>
