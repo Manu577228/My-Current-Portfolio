@@ -1,533 +1,612 @@
 <div align="center">
 
-# Manu Bharadwaj
+# Manu Bharadwaj | Interactive Engineering Portfolio
 
-**Software engineer by profession. Builder by instinct.**
+**A personal website, interactive project explorer, voice-guided experience and recruiter evidence deck.**
 
-An interactive portfolio about the projects, people, and ideas behind the code.
+[Explore the live portfolio](https://manu-bharadwaj-portfolio.vercel.app/) · [GitHub](https://github.com/Manu577228) · [YouTube](https://www.youtube.com/@code-with-Bharadwaj)
 
-*Not just a collection of links. A little world you can explore.*
-
-[The experience](#-the-experience) · [Meet Nova](#-meet-nova) · [Engineering](#-under-the-hood) · [Run locally](#-run-it-locally) · [Projects](#-featured-projects)
+![React](https://img.shields.io/badge/React-18-2563eb) ![JavaScript](https://img.shields.io/badge/JavaScript-ES-f59e0b) ![Node](https://img.shields.io/badge/Node-24-047857) ![Documentation](https://img.shields.io/badge/Architecture-Engineering-7c3aed)
 
 </div>
 
----
+> Documentation scope: this is a source-informed draft based on the current README, repository inventory and selected source files on `main`. It is not a completed line-by-line audit or runtime test. Statements about showcased systems describe portfolio content, not independent verification of those systems. Proposed improvements are explicitly identified.
 
-## ✦ The story
+## Contents
 
-Most portfolios answer one question: “What have you built?”
+- [02. Executive summary](#02-executive-summary)
+- [03. Product vision](#03-product-vision)
+- [04. Reading guide](#04-reading-guide)
+- [05. Feature matrix](#05-feature-matrix)
+- [06. Route reference](#06-route-reference)
+- [07. Application architecture](#07-application-architecture)
+- [08. System diagrams](#08-system-diagrams)
+- [09. Directory structure](#09-directory-structure)
+- [10. Technology stack](#10-technology-stack)
+- [11. Home experience](#11-home-experience)
+- [12. About experience](#12-about-experience)
+- [13. Portfolio deck](#13-portfolio-deck)
+- [14. StackRush](#14-stackrush)
+- [15. Nova and lip synchronization](#15-nova-and-lip-synchronization)
+- [16. Recruiter Mode](#16-recruiter-mode)
+- [17. Contact experience](#17-contact-experience)
+- [18. Content model](#18-content-model)
+- [19. Project showcase](#19-project-showcase)
+- [20. Animation engineering](#20-animation-engineering)
+- [21. Browser storage](#21-browser-storage)
+- [22. Media architecture](#22-media-architecture)
+- [23. PDF and resume](#23-pdf-and-resume)
+- [24. External integrations](#24-external-integrations)
+- [25. Security and privacy](#25-security-and-privacy)
+- [26. Accessibility](#26-accessibility)
+- [27. Performance](#27-performance)
+- [28. SEO and metadata](#28-seo-and-metadata)
+- [29. Responsive design](#29-responsive-design)
+- [30. Installation](#30-installation)
+- [31. Deployment](#31-deployment)
+- [32. Script reference](#32-script-reference)
+- [33. Error handling](#33-error-handling)
+- [34. Testing strategy](#34-testing-strategy)
+- [35. Troubleshooting](#35-troubleshooting)
+- [36. Modification guide](#36-modification-guide)
+- [37. Engineering tradeoffs](#37-engineering-tradeoffs)
+- [38. Known limitations](#38-known-limitations)
+- [39. Roadmap](#39-roadmap)
+- [40. Learning guide](#40-learning-guide)
+- [41. Interview guide](#41-interview-guide)
+- [42. Author](#42-author)
+- [43. Contribution guide](#43-contribution-guide)
+- [44. License and attribution](#44-license-and-attribution)
+- [45. Final summary](#45-final-summary)
 
-I wanted mine to answer a few more:
+## 02. Executive summary
 
-- **How do you think about a product?** Through clear, approachable explanations of what happens behind the interface.
-- **What does your work feel like?** Through motion, sound, interaction, and playful details.
-- **What have you learned?** Through projects spanning full-stack development, architecture, real-time systems, authentication, and more.
+The application is a browser-based React portfolio. Five named routes present different views of the same professional identity. The application is not itself a Spring Boot, Django or MongoDB service; those technologies belong to showcased projects.
 
-This website is my personal space on the internet: part engineering showcase, part interactive experience, and part invitation to start a conversation.
+**Source reference:** [`src/app/routes.jsx`](src/app/routes.jsx).
 
-> **The design principle:** Make the experience memorable, but make the engineering understandable.
+## 03. Product vision
 
-### At a glance
+Make engineering work understandable through interaction rather than a static collection of links. Offer an expressive exploration path and a recruiter-focused path. Keep the professional evidence accessible even when decorative motion or media fails.
 
-| | |
-|---|---|
-| **4 main pages** | Home, About, Portfolio, Contact |
-| **12 featured builds** | Each linked to its own source repository |
-| **1 interactive guide** | Nova, a character who accompanies parts of the experience |
-| **3 architecture layers** | Screen → Engine → Storage |
-| **1 mini-game** | StackRush, a playful way to classify technologies |
-| **A real frontend codebase** | React, JavaScript, CSS, browser APIs, and integrations |
+**Source reference:** [`src/pages/home/index.jsx`](src/pages/home/index.jsx).
 
-> **A useful distinction:** This repository contains the portfolio website. The twelve showcased applications are separate projects linked from the portfolio; their backend stacks are not dependencies of this website.
+## 04. Reading guide
 
----
+Start with the route and architecture chapters for orientation. Read the feature chapters for implementation details, then the operational chapters before making changes. Links point to repository-relative files and work when this document is placed at the root.
 
-## ◇ The experience
+**Source reference:** [`src/app/App.jsx`](src/app/App.jsx).
 
-<table>
-<tr><td width="50%" valign="top">
+## 05. Feature matrix
 
-### 01 / Home
-**An introduction with personality.**
+Home introduces the author and exposes panels and evidence. About presents professional history and skills. Portfolio provides a project deck, narration and StackRush. Recruiter Mode provides a dedicated evidence-oriented view. Contact provides message composition and delivery feedback.
 
-An animated landing experience introduces my work and interests. Custom visual components, transitions, and Nova-themed interactions turn the opening page into more than a résumé headline.
+**Source reference:** [`src/app/routes.jsx`](src/app/routes.jsx).
 
-**Explore:** Home ↗
+## 06. Route reference
 
-</td><td width="50%" valign="top">
+`/` mounts Home; `/about` mounts About; `/portfolio` mounts Portfolio; `/recruiter` mounts RecruiterMode; `/contact` mounts ContactUs. The wildcard route mounts Home. The transition group keys transitions by location key, with 400 ms enter and exit timeouts and unmount-on-exit.
 
-### 02 / About
-**The person behind the commits.**
+**Source reference:** [`src/app/routes.jsx`](src/app/routes.jsx).
 
-A closer look at my background, work experience, skills, and approach to software engineering. The page includes responsive typography, an interactive skill presentation, and narration-related components.
+## 07. Application architecture
 
-**Explore:** About ↗
+ReactDOM.createRoot mounts App into the root element. App imports Bootstrap CSS, BrowserRouter, AppRoutes, Headermain, Loader and Vercel Analytics. The routing module renders shared Socialicons beside the animated routes.
 
-</td></tr>
-<tr><td width="50%" valign="top">
-
-### 03 / Portfolio
-**Projects you can actually play with.**
-
-A draggable deck of project cards. Flip a card to understand its architecture, browse with arrow keys, jump using thumbnails, shuffle the lineup, and try StackRush.
-
-**Explore:** Portfolio ↗
-
-</td><td width="50%" valign="top">
-
-### 04 / Contact
-**An invitation to connect.**
-
-Choose a reason for reaching out (hiring, collaboration, a question, or just hello), then send a message through the EmailJS-powered contact experience. Nova adds animated feedback.
-
-**Explore:** Contact ↗
-
-</td></tr>
-</table>
-
-### Small interactions, deliberate details
-
-| Detail | Why it exists |
-|---|---|
-| Page transitions | Help movement between sections feel continuous. |
-| Scroll progress indicator | Gives subtle feedback about your place on the page. |
-| Pointer-responsive visuals | Make parts of the interface feel tactile. |
-| Sound toggle | Lets visitors decide whether they want interface audio. |
-| Reduced-motion handling | Provides alternative behavior in supported animated interactions. |
-| Project freshness | Shows a human-readable last-push date when GitHub data is available. |
-| Contextual narration | Helps explain projects without requiring a wall of technical text. |
-
----
-
-## ✧ Meet Nova
-
-<div align="center">
-
-<img src="https://i.postimg.cc/C5QfxS7r/Nova-Tech-Assistant-Mascot.png" alt="Nova, the portfolio's tech assistant mascot" width="280" />
-
-*Nova, your guide through the portfolio.*
-
-</div>
-
-**Nova is the portfolio’s interactive character, not a generic chatbot bolted onto a landing page.**
-
-Nova appears in multiple experiences, with context-specific dialogue, animation, and media behavior. On the project deck, she comments on the selected build. In the contact experience, she participates in the visual delivery sequence. Other sections include their own narration and character components.
-
-### How the project-deck voice works
+**Source reference:** [`src/index.js`](src/index.js).
 
 ```mermaid
 flowchart TD
-    A[Visitor selects a project] --> B[Choose Nova's matching dialogue]
-    B --> C{Recorded audio available?}
-    C -->|Yes| D[Play audio clip]
-    C -->|No / fallback| E[Browser speech / text timing]
-    D --> F[Analyze audio or read cached track]
-    E --> G[Build timed word and mouth cues]
-    F --> H[Update mouth pose]
-    G --> H
-    H --> I[Render Nova and synchronize captions]
+    N0["Browser"]
+    N1["React root"]
+    N2["App shell"]
+    N3["Router"]
+    N4["Five pages"]
+    N5["Shared social icons"]
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N3 --> N5
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+    style N5 fill:#2563eb,stroke:#94a3b8,color:#ffffff
 ```
 
-The source includes `NovaFaceImage`, `Novadeck`, and `novaLipSync` for the project-deck experience. The lip-sync module is deliberately independent of React, so the timing and audio logic can be understood separately from the UI.
+## 08. System diagrams
 
-### Lip sync, without the jargon
+The diagrams describe logical boundaries rather than independently deployed services. Browser components share a runtime; external services are separate trust boundaries.
 
-When Nova speaks, the mouth should not simply open and close at random. The animation estimates how open, how wide or rounded, and how much teeth or tongue detail should appear.
-
-The engine uses four main pose values:
-
-| Value | Meaning |
-|---|---|
-| `jaw` | How open the mouth is |
-| `shape` | Rounded (“oo”) versus wide (“ee”) |
-| `fric` | Teeth-focused sounds such as “s” and “f” |
-| `tongue` | Tongue-raised sounds such as “t”, “d”, and “l” |
-
-**Recorded-audio path:** Audio is decoded and analyzed in short frames. A 1,024-point FFT estimates frequency energy; loudness, vowel-like characteristics, and sibilance are converted into a time-indexed animation track. Playback samples the track at the audio position, with interpolation and smoothing.
-
-**Text-timing path:** Words are split into letter-based sound approximations (visemes), assigned durations, and converted into keyframes. Browser speech boundary events can re-anchor the timeline to the actual spoken words.
-
-> **Why both paths?** Recorded speech can drive more audio-specific motion; text timing provides a useful fallback when pre-analyzed audio is unavailable.
-
-*The mouth motion is an approximation based on signal features and text, not phoneme-perfect speech recognition.*
-
----
-
-## ▣ The project deck
-
-The portfolio page is designed around exploration rather than endless scrolling.
-
-### How to use it
-
-1. **Browse:** Use the previous/next buttons, left/right arrow keys, or drag the front card horizontally.
-2. **Flip:** Tap or click the front card to see the technology breakdown.
-3. **Watch:** Run the simple architecture walkthrough on the reverse side.
-4. **Discover:** Shuffle the deck or jump to a project from the thumbnail lineup.
-5. **Explore further:** Follow the project link to its dedicated GitHub repository.
-
-### The three-layer model
-
-Every showcased project is translated into three understandable categories:
-
-```mermaid
-flowchart LR
-    A[The screen<br/>What the user interacts with] --> B[The engine<br/>Where application logic runs]
-    B --> C[The storage<br/>Where data is kept]
-    C -. Results return .-> A
-```
-
-| Layer | Plain-English explanation | Examples from featured projects |
-|---|---|---|
-| **Screen** | The interface a person sees and uses | React, Angular, Next.js |
-| **Engine** | Services and logic that process actions | Spring Boot, Django, Node.js, Express |
-| **Storage** | Systems that remember application data | MySQL, SQLite, MongoDB |
-
-The classification is driven by project metadata and the `STACKS`, `SCREEN`, and `STORE` mappings in the portfolio page. It is a teaching model, not a claim that every production system has only three components.
-
-### StackRush: learning by playing
-
-StackRush is a small interactive game connected to the current project. It asks visitors to sort technologies into the screen, engine, and storage categories. The implementation includes keyboard mappings (`1`, `2`, `3`), a score goal, lives, project-specific visual palettes, and sound feedback.
-
-The point is simple: understanding a stack should feel less like memorizing a list and more like recognizing what each part actually does.
-
----
-
-## ↗ Featured projects
-
-These are the twelve projects currently defined in `src/content_option.jsx`. The portfolio presents each with a description, screenshot, and repository link.
-
-| # | Project | Main technologies | Source |
-|---|---|---|---|
-| 01 | **URL Shortener Service**: link shortening and redirects | React, Spring Boot, MySQL | Repository |
-| 02 | **Inshorts Clone**: news-focused application | React, Node.js, Express, MongoDB | Repository |
-| 03 | **Google Docs Clone**: collaborative document experience | React, Node.js, Express, MongoDB, Socket.IO | Repository |
-| 04 | **Expense Splitter**: shared expense calculations | React, Django, SQLite | Repository |
-| 05 | **Mr Authy**: authentication and account recovery | React, Spring Boot, MySQL | Repository |
-| 06 | **Bharadwaj AI Chatbot**: conversational application | React, Django, SQLite | Repository |
-| 07 | **Cricket Info**: cricket information interface | Angular, Spring Boot, MySQL | Repository |
-| 08 | **Student Details App**: student CRUD workflow | React, Spring Boot, MySQL | Repository |
-| 09 | **Recipe Management**: recipe content application | React, Node.js, Express, MongoDB | Repository |
-| 10 | **Next.js CRUD Notes**: note management | Next.js, MongoDB | Repository |
-| 11 | **MEAN Task Management**: task workflows | Angular, Node.js, Express, MongoDB | Repository |
-| 12 | **E-Shop**: ecommerce experience | React, Sanity.io / Content Lake | Repository |
-
-*Technologies above describe the showcased applications as mapped in the portfolio source. See each linked repository for its implementation, dependencies, and setup instructions.*
-
----
-
-## ⚙ Under the hood
-
-### Technology choices
-
-| Area | Used in this repository | Purpose |
-|---|---|---|
-| UI framework | React 18 | Component-driven interface and state |
-| Language | JavaScript / JSX | Application behavior and rendering |
-| Styling | CSS, Bootstrap 5, React Bootstrap | Layout, visual design, responsive UI |
-| Routing | React Router | Home, About, Portfolio, Contact navigation |
-| Transitions | React Transition Group | Animated route changes |
-| Icons | React Icons | Consistent iconography |
-| Document metadata | React Helmet Async | Per-page titles and descriptions |
-| Contact delivery | EmailJS | Browser-to-email contact integration |
-| Animation / media | Lottie React, browser audio/video APIs | Character and interface experiences |
-| PDF support | PDF.js (`pdfjs-dist`) | PDF-related UI capability in the dependency set |
-| Analytics | Vercel Analytics | Site analytics integration |
-| Tooling | Create React App / `react-scripts` | Local development and production builds |
-| Formatting | Prettier | Code formatting |
-
-The dependency list also includes `typewriter-effect`, `web-vitals`, and other supporting packages. A dependency’s presence does not mean it is loaded on every page.
-
-### High-level architecture
+**Source reference:** [`src/app/App.jsx`](src/app/App.jsx).
 
 ```mermaid
 flowchart TD
-    U[Visitor / browser] --> R[React application]
-    R --> RT[React Router + page transitions]
-    RT --> H[Home]
-    RT --> A[About]
-    RT --> P[Portfolio]
-    RT --> C[Contact]
-    DATA[src/content_option.jsx] --> H
-    DATA --> A
-    DATA --> P
-    DATA --> C
-    P --> N[Nova deck + lip-sync]
-    P --> G[StackRush]
-    P --> GH[GitHub API: last push metadata]
-    C --> E[EmailJS service]
-    R --> VA[Vercel Analytics]
+    N0["Visitor"]
+    N1["Browser UI"]
+    N2["GitHub API"]
+    N3["EmailJS"]
+    N4["Analytics"]
+    N5["PDF CDN"]
+    N0 --> N1
+    N1 --> N2
+    N1 --> N3
+    N1 --> N4
+    N1 --> N5
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+    style N5 fill:#2563eb,stroke:#94a3b8,color:#ffffff
 ```
 
-> **The central idea:** Page components own their presentation and interaction, while `src/content_option.jsx` holds reusable content such as profile text, skills, work history, project metadata, social links, and contact configuration.
+## 09. Directory structure
 
-### Important files and responsibilities
+The source tree is organized around app, Loader, header, hooks, components and pages. Page directories contain local behavior, styling and data. Historical `.original` files should not be treated as active code without checking imports.
 
-```text
-My-Current-Portfolio/
-├── package.json                 # Dependencies, scripts, Node version
-├── public/
-│   ├── project-images/          # Screenshots referenced by the project catalog
-│   └── audio/                   # Media assets used by narration experiences
-└── src/
-    ├── index.js                 # React root
-    ├── content_option.jsx       # Central portfolio content/configuration
-    ├── app/
-    │   ├── App.jsx              # App shell, loader, progress, analytics
-    │   └── routes.jsx           # Four main routes and transitions
-    ├── pages/
-    │   ├── home/                # Landing experience
-    │   ├── about/
-    │   │   ├── index.jsx        # About page
-    │   │   ├── Narrator.jsx     # Narration controls
-    │   │   └── SkillOrb.jsx     # Skill visualization
-    │   ├── portfolio/
-    │   │   ├── index.jsx        # Project reel and architecture cards
-    │   │   ├── Novadeck.jsx     # Nova's project commentary
-    │   │   ├── NovaFaceImage.jsx# Nova portrait presentation
-    │   │   ├── novaLipSync.js   # Audio analysis / viseme timeline / driver
-    │   │   └── StackRush.jsx    # Technology-sorting game
-    │   └── contact/
-    │       ├── index.jsx        # Contact page and form
-    │       └── Nova.jsx         # Contact-specific Nova experience
-    └── components/              # Shared UI elements
+**Source reference:** [`src`](src).
+
+## 10. Technology stack
+
+The manifest declares React 18, React Router DOM 7.18.5, Bootstrap 5.2.3, React Bootstrap 2.7, React Transition Group 4.4.2, EmailJS 3.2, PDF.js distribution 6.5.438, Vercel Analytics 2.0.1, Lottie React 2.4.1, CRA react-scripts 5.0.1 and Prettier 3.10.1. These are declared versions or ranges, not resolved lockfile versions.
+
+**Source reference:** [`package.json`](package.json).
+
+## 11. Home experience
+
+Home imports PortraitGate, HomeNova, SupportPanel, HirePanel, ProofBoard and RecruiterBeacon. Local state tracks notes and the active panel. HOME_CAPABILITIES and HOME_DECK provide presentation data. The proof board data links to programming profiles and the portfolio.
+
+**Source reference:** [`src/pages/home/index.jsx`](src/pages/home/index.jsx).
+
+```mermaid
+flowchart TD
+    N0["Home"]
+    N1["PortraitGate"]
+    N2["HomeNova"]
+    N3["ProofBoard"]
+    N4["RecruiterBeacon"]
+    N5["Support / Hire panels"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+    style N5 fill:#2563eb,stroke:#94a3b8,color:#ffffff
 ```
 
-*This is a curated map of the main files, not an exhaustive repository tree. Exact asset availability and additional styles/components depend on the checked-out revision.*
+## 12. About experience
 
-### What happens when you open the website?
+About reads dataabout, worktimeline and skills from central content. Narrator and SkillOrb are imported. Sentence groups are memoized and animation work uses requestAnimationFrame. Refs track text, progress, cursor and marquee elements.
 
-1. `src/index.js` mounts the React application.
-2. `src/app/App.jsx` sets up the application shell, router, shared UI, and analytics.
-3. `src/app/routes.jsx` maps `/`, `/about`, `/portfolio`, and `/contact` to their pages.
-4. Each page renders its components and reads shared content from `src/content_option.jsx` where needed.
-5. Interactions update React state or browser-side animation values. Some features additionally use browser audio APIs, GitHub’s public API, or EmailJS.
+**Source reference:** [`src/pages/about/index.jsx`](src/pages/about/index.jsx).
 
-### How GitHub “Updated … ago” works
+```mermaid
+flowchart TD
+    N0["About"]
+    N1["Shared content"]
+    N2["Narrator"]
+    N3["SkillOrb"]
+    N4["Animation refs"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+```
 
-The portfolio extracts the owner/repository pair from a project’s GitHub URL and requests public repository metadata from `api.github.com`. The latest push timestamp is displayed as relative time, when available. Results are cached in browser `localStorage` for six hours to avoid unnecessary repeated requests.
+## 13. Portfolio deck
 
-*This indicator can be unavailable when a request fails or the API is rate-limited; it is a convenience feature, not a deployment-health monitor.*
+The portfolio memoizes projects and tracks current index, flip state, walkthrough step, drag state and mute preference. STACKS, SCREEN and STORE support technology classification. STEP_MS is 1500 and THROW is 90; exact gesture semantics require reading the complete handlers.
 
----
+**Source reference:** [`src/pages/portfolio/index.jsx`](src/pages/portfolio/index.jsx).
 
-## ⌘ Run it locally
+```mermaid
+flowchart TD
+    N0["Project data"]
+    N1["Memoized deck"]
+    N2["Current card"]
+    N3["Flip / walkthrough"]
+    N4["Nova"]
+    N5["StackRush"]
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N2 --> N4
+    N2 --> N5
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+    style N5 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+```
 
-### Prerequisites
+## 14. StackRush
 
-- **Node.js 24.x**, matching the repository’s `engines.node` declaration.
-- **npm** (included with Node.js), or Yarn if preferred.
-- **Git** and a modern browser.
+The game declares GOAL = 16 and LIVES = 3. A canvas ref and animation loop drive the experience; React state exposes the HUD. Per-project best scores use `gm-best:` followed by the project title. Sound respects `pf-muted`.
 
-### 1. Clone
+**Source reference:** [`src/pages/portfolio/StackRush.jsx`](src/pages/portfolio/StackRush.jsx).
+
+```mermaid
+flowchart TD
+    N0["Project"]
+    N1["Game loop"]
+    N2["Canvas"]
+    N3["HUD"]
+    N4["Local best score"]
+    N0 --> N1
+    N1 --> N2
+    N1 --> N3
+    N1 --> N4
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+```
+
+## 15. Nova and lip synchronization
+
+The portfolio lip-sync module exports analyzeSamples, analyzeAudio, parseText, wordVisemes, buildTimeline and LipDriver. Constants specify a 1024-point FFT, 10 ms hop and 35 ms lead. Frequency bands are 90, 300, 800, 2000, 4500 and 9000 Hz. The existing README describes jaw, shape, fric and tongue pose values and recorded-audio and text-timing paths.
+
+**Source reference:** [`src/pages/portfolio/novaLipSync.jsx`](src/pages/portfolio/novaLipSync.jsx).
+
+```mermaid
+flowchart TD
+    N0["Audio samples"]
+    N1["FFT features"]
+    N2["Pose track"]
+    N3["LipDriver"]
+    N4["Nova face"]
+    N5["Text timeline"]
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    N5 --> N3
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+    style N5 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+```
+
+## 16. Recruiter Mode
+
+RecruiterMode imports useSearchParams, shared project data and resume constants. It tracks technology, query, kind, preferences, panel, command palette, active section, copy feedback and notes. It memoizes projects and top technologies. Recruiter data includes professional experience, statistics, skills, open-source work and education.
+
+**Source reference:** [`src/pages/recruiter/RecruiterMode.jsx`](src/pages/recruiter/RecruiterMode.jsx).
+
+```mermaid
+flowchart TD
+    N0["Recruiter data"]
+    N1["RecruiterMode"]
+    N2["Search and filters"]
+    N3["Evidence view"]
+    N4["Preferences"]
+    N5["Resume"]
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N1 --> N4
+    N1 --> N5
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+    style N5 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+```
+
+## 17. Contact experience
+
+ContactUs imports EmailJS, central contact configuration, Nova and NovaContact. It tracks form data, sent state, button feedback, selected topic, last sent content and Nova state. Refs hold timers and animation-related elements; energy and level refs support visual feedback.
+
+**Source reference:** [`src/pages/contact/index.jsx`](src/pages/contact/index.jsx).
+
+```mermaid
+flowchart TD
+    N0["Visitor"]
+    N1["Form state"]
+    N2["EmailJS integration"]
+    N3["Delivery feedback"]
+    N4["Nova state"]
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+```
+
+## 18. Content model
+
+Central content is consumed by Home, About, Portfolio, Contact and Recruiter Mode. Separate page-local modules hold specialized presentation data. A change to project identity can affect the deck, narration, technology mappings and recruiter evidence.
+
+**Source reference:** [`src/content_option.jsx`](src/content_option.jsx).
+
+```mermaid
+flowchart TD
+    N0["Central content"]
+    N1["Home"]
+    N2["About"]
+    N3["Portfolio"]
+    N4["Recruiter"]
+    N5["Contact"]
+    N0 --> N1
+    N0 --> N2
+    N0 --> N3
+    N0 --> N4
+    N0 --> N5
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+    style N5 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+```
+
+## 19. Project showcase
+
+The existing README identifies twelve showcased applications. Their technology stacks are descriptions of external projects and should not be confused with the portfolio dependencies. Recruiter data describes a newer PostgreSQL deployment for Expense Splitter while the older README lists SQLite; confirm the intended version before reconciling.
+
+**Source reference:** [`src/pages/recruiter/recruiterData.jsx`](src/pages/recruiter/recruiterData.jsx).
+
+| Project | Stack listed in existing README |
+|---|---|
+| URL Shortener | React, Spring Boot, MySQL |
+| Inshorts Clone | React, Node, Express, MongoDB |
+| Google Docs Clone | React, Node, Express, MongoDB, Socket.IO |
+| Expense Splitter | React, Django, SQLite (older description) |
+| Mr Authy | React, Spring Boot, MySQL |
+| Bharadwaj AI Chatbot | React, Django, SQLite |
+| Cricket Info | Angular, Spring Boot, MySQL |
+| Student Details | React, Spring Boot, MySQL |
+| Recipe Management | React, Node, Express, MongoDB |
+| Next.js CRUD Notes | Next.js, MongoDB |
+| MEAN Task Management | Angular, Node, Express, MongoDB |
+| E-Shop | React, Sanity.io |
+
+## 20. Animation engineering
+
+App, About, Contact and StackRush use requestAnimationFrame. Route transitions use React Transition Group. Refs can hold transient animation values without requiring a React render for every frame. Cleanup and reduced-motion behavior should be verified per component.
+
+**Source reference:** [`src/app/App.jsx`](src/app/App.jsx).
+
+## 21. Browser storage
+
+Portfolio reads and writes `pf-muted`; StackRush stores per-project best scores. The existing README describes a six-hour GitHub metadata cache and session-based loader behavior. Storage is browser-local and must not be treated as authoritative server state.
+
+**Source reference:** [`src/pages/portfolio/index.jsx`](src/pages/portfolio/index.jsx).
+
+```mermaid
+flowchart TD
+    N0["Browser"]
+    N1["Mute preference"]
+    N2["Game best score"]
+    N3["Local storage"]
+    N0 --> N1
+    N0 --> N2
+    N1 --> N3
+    N2 --> N3
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+```
+
+## 22. Media architecture
+
+The repository contains recorded audio, video and image assets. Nova has page-specific implementations in Home, About, Portfolio and Contact. Asset paths, playback permissions and cleanup need to be checked when changing media.
+
+**Source reference:** [`src/pages/portfolio/Novadeck.jsx`](src/pages/portfolio/Novadeck.jsx).
+
+## 23. PDF and resume
+
+Home panel data declares `/resume/Manu-Bharadwaj-Resume.pdf` and its download filename. PdfPages declares a PDF.js CDN version of 3.11.174, distinct from the manifest dependency range of 6.5.438. Recruiter Mode imports the resume constants.
+
+**Source reference:** [`src/pages/home/PdfPages.jsx`](src/pages/home/PdfPages.jsx).
+
+```mermaid
+flowchart TD
+    N0["Resume path"]
+    N1["Home panels"]
+    N2["PDF renderer"]
+    N3["CDN"]
+    N4["Recruiter view"]
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N0 --> N4
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+```
+
+## 24. External integrations
+
+The portfolio source requests public GitHub repository metadata at api.github.com/repos. Contact imports EmailJS. App imports Vercel Analytics. PDF rendering references a CDN. These integrations have distinct failure and privacy considerations.
+
+**Source reference:** [`src/pages/portfolio/index.jsx`](src/pages/portfolio/index.jsx).
+
+## 25. Security and privacy
+
+The repository inventory includes a tracked `.env` file. Its contents were not inspected or reproduced. Review whether it contains secrets, rotate any exposed credentials, and remove sensitive material from tracking and history where appropriate. Browser-delivered configuration is not a secret store.
+
+**Source reference:** [`package.json`](package.json).
+
+## 26. Accessibility
+
+Recruiter Mode defines normal, large and extra-large size choices; calm preferences are passed to animation helpers. The existing README describes keyboard navigation and selected reduced-motion behavior. These are not evidence of WCAG compliance.
+
+**Source reference:** [`src/pages/recruiter/RecruiterMode.jsx`](src/pages/recruiter/RecruiterMode.jsx).
+
+## 27. Performance
+
+The architecture includes animation loops, media assets, PDF rendering and external metadata requests. Measure actual loading and interaction costs before claiming performance gains. The recruiter data contains performance claims about separate projects, not measurements of this portfolio.
+
+**Source reference:** [`src/pages/recruiter/recruiterData.jsx`](src/pages/recruiter/recruiterData.jsx).
+
+## 28. SEO and metadata
+
+Page modules import Helmet and HelmetProvider and consume shared meta data. Verify rendered titles and descriptions on each route. Client-side metadata does not guarantee that every crawler or social preview service executes JavaScript.
+
+**Source reference:** [`src/pages/home/index.jsx`](src/pages/home/index.jsx).
+
+## 29. Responsive design
+
+Page-specific CSS and Bootstrap are part of the implementation. Responsive behavior should be verified across narrow screens, touch input, desktop and zoomed layouts rather than inferred from CSS filenames.
+
+**Source reference:** [`src/pages/home/style.css`](src/pages/home/style.css).
+
+## 30. Installation
+
+The manifest requires Node 24.x. Clone with authorized GitHub access, install dependencies, and start the CRA development server. Prefer npm ci when the committed lockfile is valid and synchronized.
+
+**Source reference:** [`package.json`](package.json).
+
+```mermaid
+flowchart TD
+    N0["Git checkout"]
+    N1["Dependency install"]
+    N2["CRA build"]
+    N3["Static build directory"]
+    N4["Hosting"]
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
+    style N0 fill:#2563eb,stroke:#94a3b8,color:#ffffff
+    style N1 fill:#7c3aed,stroke:#94a3b8,color:#ffffff
+    style N2 fill:#047857,stroke:#94a3b8,color:#ffffff
+    style N3 fill:#b45309,stroke:#94a3b8,color:#ffffff
+    style N4 fill:#be185d,stroke:#94a3b8,color:#ffffff
+```
 
 ```bash
 git clone https://github.com/Manu577228/My-Current-Portfolio.git
 cd My-Current-Portfolio
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Start the development server
-
-```bash
+npm ci
 npm start
 ```
 
-Create React App normally serves the development site at `http://localhost:3000`.
+## 31. Deployment
 
-### 4. Build for production
+The portfolio is linked to a Vercel URL. The manifest also includes a GitHub Pages-oriented deploy script. These are different deployment paths; do not run deployment commands merely to test a local build.
 
-```bash
-npm run build
-```
+**Source reference:** [`package.json`](package.json).
 
-The optimized static build is written to `build/`.
+## 32. Script reference
 
-### Other available scripts
+The manifest defines start, build, test, eject, predeploy and deploy. The deploy script invokes gh-pages, which is not declared in the inspected manifest. Confirm tooling before relying on it.
 
-| Command | Action |
+**Source reference:** [`package.json`](package.json).
+
+| Command | Purpose |
 |---|---|
-| `npm start` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm test` | Start the React test runner |
-| `npm run eject` | Expose CRA configuration (irreversible; use carefully) |
-| `npm run predeploy` | Build and copy `index.html` to `404.html` |
-| `npm run deploy` | Invoke `gh-pages` publishing command |
+| npm start | Development server |
+| npm run build | Production build |
+| npm test | Test runner |
+| npm run eject | Irreversible CRA configuration exposure |
+| npm run predeploy | Build and copy index.html to 404.html |
+| npm run deploy | GitHub Pages publishing |
 
-> **Deployment note:** The project is linked to a Vercel-hosted site. The `deploy` script targets a GitHub Pages-style workflow and should not be confused with Vercel deployment. If you use that script, confirm the `gh-pages` CLI and target branch are configured first.
+## 33. Error handling
 
----
+Network, audio, PDF and storage failures should be handled as recoverable feature failures where possible. The contact source exposes sent and button feedback state. Exact error branches require further source review.
 
-## ◇ Make it your own
+**Source reference:** [`src/pages/contact/index.jsx`](src/pages/contact/index.jsx).
 
-The main customization entry point is `src/content_option.jsx`.
+## 34. Testing strategy
 
-| Want to change… | Edit… |
-|---|---|
-| Your name and browser metadata | `logotext`, `meta` |
-| Home introduction | `introdata` |
-| About text | `dataabout` |
-| Experience timeline | `worktimeline` |
-| Skills | `skills` |
-| Project catalog | `dataportfolio` |
-| Email form configuration | `contactConfig` |
-| Social profile links | `socialprofils` |
+The manifest provides the CRA test command. No test suite execution was performed for this documentation. Recommended coverage includes route navigation, deck interactions, game scoring, contact failure, PDF fallback and recruiter filtering.
 
-### Add a project
+**Source reference:** [`package.json`](package.json).
 
-Add an entry to `dataportfolio`:
+## 35. Troubleshooting
 
-```js
-{
-  title: "My New Project",
-  img: "/project-images/my-new-project.png",
-  description: "What it solves, how it works, and why it matters.",
-  link: "https://github.com/your-name/my-new-project",
-}
-```
+Start with the first reproducible failure. Distinguish build errors, route refresh failures, missing assets, browser permission issues and remote API failures. Inspect the console and network panel without copying credentials into issue reports.
 
-Then place the corresponding image in `public/project-images/`. For accurate architecture labels, add a matching technology mapping to `STACKS` in `src/pages/portfolio/index.jsx`, or provide a `stack` array on the project record. If Nova should narrate it, add matching dialogue/media configuration to `Novadeck.jsx`.
+**Source reference:** [`package.json`](package.json).
 
-### Configure the contact form
+## 36. Modification guide
 
-The contact page uses EmailJS identifiers from `contactConfig`:
+Use central content for shared profile and project changes. Keep page-local data, media and styling aligned. Verify every affected route before shipping. Avoid changing archived snapshots instead of imported files.
 
-```js
-const contactConfig = {
-  YOUR_EMAIL: "you@example.com",
-  YOUR_SERVICE_ID: "your_service_id",
-  YOUR_TEMPLATE_ID: "your_template_id",
-  YOUR_PUBLIC_KEY: "your_public_key",
-};
-```
+**Source reference:** [`src/content_option.jsx`](src/content_option.jsx).
 
-These values are illustrative placeholders, not the repository’s actual identifiers. Set up a service and template in EmailJS, ensure the template fields match the form, and configure allowed origins, quotas, and anti-spam protections in the EmailJS dashboard.
+## 37. Engineering tradeoffs
 
-> **Security reminder:** A client-side EmailJS public key is intended to be public. Never place private API keys, account passwords, or other secrets in browser-delivered source code.
+A rich interactive portfolio can communicate personality and technical depth, but it increases asset weight, state complexity and accessibility obligations. Page-local modules improve feature locality while duplicated content can drift.
 
-### Audio and media
+**Source reference:** [`src/app/routes.jsx`](src/app/routes.jsx).
 
-The project-deck narration references media under `public/audio/projects/`. Other narration experiences may use their own media directories and fallbacks. When changing a dialogue line, keep its text, file mapping, and any generated audio in sync.
+## 38. Known limitations
 
----
+No full runtime, accessibility, dependency security or deployment audit was conducted. The previous README predated the recruiter route. The support path constant exists but the inspected router does not define a dedicated support route.
 
-## ♿ Thoughtful engineering
+**Source reference:** [`src/pages/home/panelsData.js`](src/pages/home/panelsData.js).
 
-### Accessibility
+## 39. Roadmap
 
-The source includes several accessibility-minded patterns: labeled controls, semantic sections, keyboard navigation on the portfolio deck, `aria-live` narration/status text, and reduced-motion checks in selected experiences.
+Proposed work: add regression tests, audit media weight, reconcile duplicate content, validate accessibility, review tracked configuration and document deployment rewrites. These are recommendations, not implemented features.
 
-*These are implemented considerations, not a claim of a completed WCAG audit. Before shipping major changes, test keyboard-only navigation, screen-reader output, focus management, color contrast, and motion preferences.*
+**Source reference:** [`src/app/routes.jsx`](src/app/routes.jsx).
 
-### Performance
+## 40. Learning guide
 
-A highly animated site has to earn its visual complexity. Relevant choices in the code include:
+Study the entry point, routing, shared content, one page, and then a complex feature such as StackRush or lip sync. Trace state ownership and side effects before modifying behavior.
 
-- `requestAnimationFrame`-driven visual updates for responsive motion.
-- Audio analysis that can be performed ahead of playback rather than repeatedly recomputed during rendering.
-- Browser-side caching for GitHub metadata.
-- Reduced-motion behavior for some animated interactions.
-- A session-based loader state to avoid replaying the initial experience unnecessarily.
+**Source reference:** [`src/index.js`](src/index.js).
 
-**Potential next steps:** audit asset sizes, lazy-load heavier page/media components, measure Core Web Vitals, and test on low-powered mobile devices.
+## 41. Interview guide
 
-### Browser support and fallbacks
+Explain why the portfolio is client-side, how route transitions work, how game state differs from HUD state, how audio analysis drives mouth poses and how remote integrations fail independently. Distinguish design intent from measured results.
 
-Some features depend on browser capabilities such as Web Audio, speech synthesis, local storage, or autoplay permissions. The code includes fallbacks in several places, but the experience may differ by device and browser. If audio does not start, try a direct user interaction first; browsers often block autoplay until a gesture.
+**Source reference:** [`src/pages/portfolio/novaLipSync.jsx`](src/pages/portfolio/novaLipSync.jsx).
+
+## 42. Author
+
+Manu Bharadwaj is identified in the source headers as the designer and developer. The source links to GitHub, YouTube and the live portfolio. Professional claims in recruiter data are self-reported portfolio content.
+
+**Source reference:** [`src/pages/recruiter/recruiterData.jsx`](src/pages/recruiter/recruiterData.jsx).
+
+## 43. Contribution guide
+
+Suggested workflow: create a branch, make focused changes, run tests and a production build, review affected routes, and submit changes for review. Do not include credentials or unrelated generated artifacts.
+
+**Source reference:** [`package.json`](package.json).
+
+## 44. License and attribution
+
+Source headers state © 2026 Manu Bharadwaj, all rights reserved. This documentation does not grant a software license. Verify any separate license and third-party media permissions before redistribution.
+
+**Source reference:** [`src/index.js`](src/index.js).
+
+## 45. Final summary
+
+The portfolio combines five routed experiences with shared content, interactive media, a project exploration game and recruiter-oriented evidence. Its engineering value is best communicated through accurate boundaries, explicit tradeoffs and reproducible verification.
+
+**Source reference:** [`src/app/routes.jsx`](src/app/routes.jsx).
 
 ---
 
-## 🔧 Troubleshooting
-
-<details>
-<summary><strong>The project doesn’t start</strong></summary>
-
-Confirm your Node version and install dependencies again:
-
-```bash
-node --version
-npm install
-npm start
-```
-
-Check the first terminal error rather than the last cascade of build errors.
-
-</details>
-
-<details>
-<summary><strong>A project image is missing</strong></summary>
-
-Check that the file exists in `public/project-images/` and that the `img` path in `dataportfolio` matches its filename exactly, including capitalization.
-
-</details>
-
-<details>
-<summary><strong>Nova is silent</strong></summary>
-
-Check the sound toggle, browser autoplay restrictions, speaker settings, and any referenced audio files. Recorded-audio and browser-speech behavior can vary across browsers.
-
-</details>
-
-<details>
-<summary><strong>The contact form doesn’t send</strong></summary>
-
-Verify EmailJS service/template/public-key configuration, template variable names, allowed origins, and quota limits. Inspect the browser console and network request for the actual failure.
-
-</details>
-
-<details>
-<summary><strong>GitHub update dates don’t appear</strong></summary>
-
-The project must link to a recognizable GitHub repository, and the public GitHub API request must succeed. Rate limits, network restrictions, or unavailable metadata can prevent the indicator from appearing.
-
-</details>
-
-<details>
-<summary><strong>A direct page refresh returns 404 in production</strong></summary>
-
-This is a client-routed single-page application. Configure the hosting platform to serve `index.html` for application routes such as `/portfolio` and `/about`. Vercel and GitHub Pages use different rewrite/fallback mechanisms.
-
-</details>
-
----
-
-## ✨ Where it could go next
-
-*These are ideas for future improvement, not features claimed to exist today.*
-
-- [ ] Add automated component and interaction tests for the project deck.
-- [ ] Introduce end-to-end tests for navigation and contact flow.
-- [ ] Measure and optimize Core Web Vitals on mobile.
-- [ ] Add a documented media-generation workflow for Nova’s voice clips.
-- [ ] Perform a full keyboard and screen-reader accessibility audit.
-- [ ] Add CI checks for linting, tests, and production builds.
-- [ ] Publish design notes explaining the animation and interaction decisions.
-
----
-
-## ♡ About the creator
-
-I’m **Manu Bharadwaj**, a software engineer interested in full-stack development, system design, algorithms, and building products that people actually enjoy using.
-
-I also create programming and DSA content on YouTube. This portfolio brings those interests together: engineering that works, explanations that make sense, and interfaces with a little personality.
-
-<div align="center">
-
-**Thanks for visiting.**
-
-If something here sparks an idea, let’s build something worth talking about.
-
-[Back to top ↑](#manu-bharadwaj)
-
-</div>
-
----
-
-## License and attribution
-
-© 2026 Manu Bharadwaj. This README does not grant a software license. Refer to the repository’s license file, if present, for permissions to use, modify, or redistribute the code. Third-party libraries, media, and other assets retain their respective licenses and terms.
+**Verification note:** Source excerpts inspected: package.json, entry point, router, App, five page implementations, StackRush, novaLipSync, PdfPages, recruiterData, panelsData and proofData. Remaining source, CSS, lockfile, binary assets, external project repositories and runtime behavior require further review. No application source files were changed as part of this documentation update.
