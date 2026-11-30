@@ -1370,3 +1370,236 @@
     opacity: 1;
   }
 }
+
+
+/* ==========================================================================
+ *  FINAL POLISH LAYER
+ *  Loaded last on purpose. It only refines; no class used by Narrator.jsx,
+ *  SkillOrb.jsx or narrator.css is renamed or removed.
+ *   1. One blur (the shell), flat surfaces inside it
+ *   2. One radius scale and one spacing rhythm
+ *   3. Readable minimum type sizes
+ *   4. Aligned dashboard, calmer hero, quieter shadows
+ * ========================================================================== */
+
+.ab-root.ab-warm {
+  --r-sm: 16px;
+  --r-md: 22px;
+  --r-lg: 30px;
+  --gap: 0.8rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-soft: 0 24px 48px -36px rgba(11, 31, 34, 0.42);
+}
+
+.ab-root.ab-warm ::selection {
+  background: rgba(var(--teal), 0.32);
+  color: inherit;
+}
+
+/* ---------- 1. One blur only: the shell. Everything inside is flat ---------- */
+.ab-root.ab-warm .ab-brand,
+.ab-root.ab-ed .ed-eyebrow,
+.ab-root.ab-ed .ed-stat,
+.ab-root.ab-ed .ed-tour,
+.ab-root.ab-warm .ab-widget,
+.ab-root.ab-ed .ed-sec,
+.ab-root.ab-ed .About-header .band.glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Section cards: softer lift, shared radius */
+.ab-root.ab-ed .ed-sec {
+  border-radius: var(--r-lg);
+  box-shadow:
+    inset 0 1px 0 var(--pd-edge),
+    var(--shadow-soft);
+}
+
+/* ---------- 2. Hero: calm, single column ---------- */
+.ab-root.ab-ed .ed-hero-row {
+  display: block;
+  margin-top: clamp(1.4rem, 3.5vw, 2.2rem);
+}
+.ab-root.ab-ed .ed-tour {
+  display: inline-flex;
+  align-items: center;
+  max-width: 36rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: var(--r-md);
+  font-size: 0.88rem;
+}
+/* If the stat row is kept in the JSX, it stays tidy */
+.ab-root.ab-ed .ed-stats {
+  max-width: 34rem;
+  margin-bottom: var(--gap);
+}
+
+/* ---------- 3. Dashboard: full width, lead card gets room ---------- */
+.ab-root.ab-warm .ab-deck {
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  width: 100%;
+  margin: 0 0 clamp(1.4rem, 3vw, 2.2rem);
+}
+.ab-root.ab-warm .ab-widget {
+  gap: 0.5rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--r-md);
+}
+.ab-root.ab-warm .ab-widget strong {
+  font-size: clamp(1.2rem, 2.1vw, 1.65rem);
+}
+.ab-root.ab-warm .ab-widget--lead strong {
+  text-wrap: balance;
+}
+.ab-root.ab-warm .ab-widget small {
+  font-size: 0.76rem;
+}
+
+/* ---------- 4. Type floors (nothing under ~10px) ---------- */
+.ab-root.ab-warm .ab-k {
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  opacity: 0.72;
+}
+.ab-root.ab-warm .ab-topbar-note {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+}
+.ab-root.ab-warm .ab-brand-copy small {
+  font-size: 0.62rem;
+  opacity: 0.7;
+}
+.ab-root.ab-ed .ed-stat small {
+  font-size: 0.72rem;
+}
+.ab-root.ab-ed .ed-note {
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+/* ---------- 5. Section headings: one clear hierarchy ---------- */
+.ab-root.ab-ed .ed-no {
+  -webkit-text-stroke-width: 1.25px;
+}
+.ab-root.ab-ed .ed-h {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+}
+.ab-root.ab-ed .ed-h,
+.ab-root.ab-ed .ab-widget strong {
+  text-wrap: balance;
+}
+
+/* ---------- 6. Story: comfortable reading measure ---------- */
+.ab-root.ab-ed .About-header .say {
+  max-width: 28em;
+  text-wrap: pretty;
+}
+.ab-root.ab-ed .About-header .say.lead,
+.ab-root.ab-ed .About-header .say.sign {
+  text-wrap: balance;
+}
+
+/* ---------- 7. Timeline: title no longer shouts over the company ---------- */
+.ab-root.ab-ed .About-header .tl-title {
+  font-size: clamp(1.25rem, 2.3vw, 1.9rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.ab-root.ab-ed .About-header .tl-where {
+  font-size: 0.96rem;
+  opacity: 0.8;
+}
+.ab-root.ab-ed .About-header .tl-row::before {
+  border-radius: var(--r-md);
+}
+.ab-root.ab-ed .About-header .tl-row:focus-visible {
+  border-radius: var(--r-md);
+}
+
+/* ---------- 8. Skills panel and marquee ---------- */
+.ab-root.ab-ed .About-header .field-wrap.glass {
+  border-radius: var(--r-lg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    var(--shadow-soft);
+}
+.ab-root.ab-ed .About-header .orb-field,
+.ab-root.ab-warm .orb-field {
+  border-radius: inherit;
+}
+.ab-root.ab-ed .About-header .band.glass {
+  padding: 0.55rem 0;
+  border-radius: var(--r-lg);
+}
+.ab-ed .marquee-group li {
+  font-size: clamp(1.9rem, 4.2vw, 3.5rem);
+}
+.ab-ed .marquee-group li.line {
+  -webkit-text-stroke-width: 1.5px;
+}
+
+/* ---------- 9. Closing card ---------- */
+.ab-root.ab-ed .About-header .hello.glass {
+  border-radius: var(--r-lg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 28px 56px -38px rgba(11, 31, 34, 0.6);
+}
+.ab-root.ab-ed .About-header .hello p {
+  text-wrap: balance;
+}
+.ab-root.ab-ed .About-header .hello-go:focus-visible {
+  outline: 2px solid #0b1f1a;
+  outline-offset: 3px;
+}
+
+/* ---------- 10. Responsive: same radius scale, tighter tokens ---------- */
+@media (max-width: 1100px) {
+  .ab-root.ab-warm .ab-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab-root.ab-warm .ab-widget--lead {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 700px) {
+  .ab-root.ab-warm {
+    --r-md: 18px;
+    --r-lg: 24px;
+    --gap: 0.6rem;
+  }
+  .ab-root.ab-ed .ed-tour {
+    max-width: none;
+    font-size: 0.84rem;
+  }
+  .ab-root.ab-ed .About-header .field-wrap.glass,
+  .ab-root.ab-ed .About-header .band.glass,
+  .ab-root.ab-ed .About-header .hello.glass {
+    border-radius: var(--r-lg);
+  }
+  .ab-ed .marquee-group li {
+    font-size: clamp(1.7rem, 8vw, 2.6rem);
+  }
+}
+@media (max-width: 420px) {
+  .ab-root.ab-warm .ab-deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 11. Motion: keep the same easing everywhere ---------- */
+.ab-root.ab-ed .About-header .tl-row::before,
+.ab-root.ab-ed .About-header .tl-row > span {
+  transition-timing-function: var(--ease);
+}
+
+/* ---------- 12. Contrast: forced-colors and high contrast ---------- */
+@media (forced-colors: active) {
+  .ab-root.ab-warm .ab-widget,
+  .ab-root.ab-ed .ed-sec,
+  .ab-root.ab-ed .ed-tour {
+    border-color: CanvasText;
+  }
+}

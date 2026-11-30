@@ -23,7 +23,7 @@
  *  ╚══════════════════════════════════════════════════════════════════╝
  */
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container } from "react-bootstrap";
@@ -32,11 +32,9 @@ import { Link } from "react-router-dom";
 import {
   PiArrowUpRight,
   PiBriefcase,
-  PiChatCircleText,
   PiQuotes,
   PiSparkle,
   PiSpeakerHigh,
-  PiStack,
   PiSuitcaseSimple,
   PiUserCircle,
 } from "react-icons/pi";
@@ -110,37 +108,6 @@ const HeroTitle = ({ text }) => {
       ))}
     </h1>
   );
-};
-
-const Counter = ({ to }) => {
-  const ref = useRef(null);
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (reducedMotion()) {
-      setN(to);
-      return;
-    }
-    let raf = 0;
-    const io = new IntersectionObserver(([en]) => {
-      if (!en.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const tick = (t) => {
-        const p = clamp((t - t0) / 1200);
-        setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [to]);
-  return <span ref={ref}>{n}</span>;
 };
 
 export const About = () => {
@@ -371,32 +338,6 @@ export const About = () => {
             </p>
             <HeroTitle text="About me" />
             <div className="ed-hero-row">
-              <div className="ed-stats">
-                <span className="ed-stat">
-                  <b>
-                    <Counter to={worktimeline.length} />
-                  </b>
-                  <small>
-                    <PiBriefcase aria-hidden="true" /> roles
-                  </small>
-                </span>
-                <span className="ed-stat">
-                  <b>
-                    <Counter to={skills.length} />
-                  </b>
-                  <small>
-                    <PiStack aria-hidden="true" /> skills
-                  </small>
-                </span>
-                <span className="ed-stat">
-                  <b>
-                    <Counter to={storyLines} />
-                  </b>
-                  <small>
-                    <PiChatCircleText aria-hidden="true" /> lines of story
-                  </small>
-                </span>
-              </div>
               <p className="ed-tour">
                 <PiSpeakerHigh aria-hidden="true" />
                 Press play below and Nova reads this page to you, line by line.

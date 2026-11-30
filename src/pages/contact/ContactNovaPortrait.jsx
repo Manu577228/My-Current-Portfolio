@@ -82,19 +82,21 @@ export function ContactNovaPortrait({
     };
 
     const paintMouth = (s) => {
-      const o = clamp(s.open);
-      const wd = clamp(s.wide);
-      const rd = clamp(s.round);
-      const sb = clamp(s.sib);
+      // Calm, small movement: the opening is curved and capped, and the vowel
+      // shapes (wide / round / sibilant) are only hinted at, never exaggerated.
+      const o = Math.pow(clamp(s.open), 1.1) * 0.78;
+      const wd = clamp(s.wide) * 0.5;
+      const rd = clamp(s.round) * 0.5;
+      const sb = clamp(s.sib) * 0.5;
 
       const bx = Math.round(cx - W / 2);
       const by = Math.round(cy - H / 2);
       const lx = cx - bx; // mouth centre inside the patch
       const ly = cy - by;
 
-      const wf = 1 + 0.1 * wd - 0.16 * rd; // spread for "ee", purse for "oo"
+      const wf = 1 + 0.04 * wd - 0.07 * rd; // barely spread / pursed
       const rx = rx0 * wf;
-      const opening = size * 0.05 * o * (1 + 0.25 * rd - 0.3 * wd);
+      const opening = size * 0.034 * o;
 
       mx.setTransform(1, 0, 0, 1, 0, 0);
       mx.globalCompositeOperation = "source-over";
@@ -103,86 +105,45 @@ export function ContactNovaPortrait({
       // start from the untouched pixels, so the patch matches the face exactly
       mx.drawImage(canvas, bx, by, W, H, 0, 0, W, H);
 
-      // the mouth cavity, spanning the gap between the parted lips
-      const ch = opening * 0.5 + 0.4;
-      const cyc = ly + opening * 0.065;
-      if (opening > 0.8) {
-        const crx = rx * 0.86;
+      // the mouth cavity: a soft, shallow gap between the parted lips
+      const ch = opening * 0.5 + 0.3;
+      const cyc = ly + opening * 0.06;
+      if (opening > 0.5) {
+        const crx = rx * 0.8;
         mx.save();
         mx.beginPath();
         mx.ellipse(lx, cyc, crx, ch, 0, 0, Math.PI * 2);
         mx.clip();
+        mx.globalAlpha = clamp(opening / 1.6); // fades in, so it never pops
 
         const g = mx.createLinearGradient(0, cyc - ch, 0, cyc + ch);
-        g.addColorStop(0, "#1d070d");
-        g.addColorStop(1, "#4a1420");
+        g.addColorStop(0, "#2a0c13");
+        g.addColorStop(1, "#5a1f2b");
         mx.fillStyle = g;
         mx.fillRect(lx - crx, cyc - ch, crx * 2, ch * 2);
 
         // soft shadow under the upper lip
         const sh = mx.createLinearGradient(0, cyc - ch, 0, cyc);
-        sh.addColorStop(0, "rgba(0,0,0,0.38)");
+        sh.addColorStop(0, "rgba(0,0,0,0.3)");
         sh.addColorStop(1, "rgba(0,0,0,0)");
         mx.fillStyle = sh;
         mx.fillRect(lx - crx, cyc - ch, crx * 2, ch);
 
-        // teeth: show as she opens, and strongly on s / sh / f
-        const showT = clamp(o * 1.7 + sb * 0.8 - 0.15);
+        // a thin hint of upper teeth, only when she opens a little wider
+        const showT = clamp((o - 0.3) * 1.6 + sb * 0.5);
         if (showT > 0.02) {
-          const th = Math.min(ch * 1.1, size * 0.02) * showT;
+          const th = Math.min(ch * 0.9, size * 0.014) * showT;
           const tg = mx.createLinearGradient(0, cyc - ch, 0, cyc - ch + th);
           tg.addColorStop(0, "#fffaf3");
-          tg.addColorStop(1, "#e9ddd0");
+          tg.addColorStop(1, "#ece1d4");
           mx.fillStyle = tg;
-          mx.fillRect(lx - crx * 0.78, cyc - ch - 1, crx * 1.56, th + 1);
-          const lowA = clamp(sb * 0.8 + (o - 0.7));
-          if (lowA > 0.05) {
-            mx.globalAlpha = lowA;
-            mx.fillStyle = "#e4d8cb";
-            mx.fillRect(
-              lx - crx * 0.6,
-              cyc + ch - th * 0.6,
-              crx * 1.2,
-              th * 0.6 + 1,
-            );
-            mx.globalAlpha = 1;
-          }
-        }
-
-        // tongue, only on wide-open vowels
-        const tong = clamp((o - 0.28) * 2 - sb);
-        if (tong > 0.02) {
-          mx.globalAlpha = tong;
-          mx.fillStyle = "#b9475c";
-          mx.beginPath();
-          mx.ellipse(
-            lx,
-            cyc + ch * 0.78,
-            crx * 0.55,
-            ch * 0.55,
-            0,
-            0,
-            Math.PI * 2,
-          );
-          mx.fill();
-          mx.fillStyle = "rgba(255,170,185,0.35)";
-          mx.beginPath();
-          mx.ellipse(
-            lx,
-            cyc + ch * 0.62,
-            crx * 0.22,
-            ch * 0.16,
-            0,
-            0,
-            Math.PI * 2,
-          );
-          mx.fill();
-          mx.globalAlpha = 1;
+          mx.fillRect(lx - crx * 0.7, cyc - ch - 1, crx * 1.4, th + 1);
         }
         mx.restore();
       }
+      mx.globalAlpha = 1;
 
-      // the original lips, halves displaced: the upper rises, the lower (the jaw) drops further
+      // the original lips, halves displaced gently: upper rises a little, lower drops a little more
       const dx = lx - rx;
       mx.drawImage(
         canvas,
@@ -191,7 +152,7 @@ export function ContactNovaPortrait({
         rx0 * 2,
         ry0,
         dx,
-        ly - ry0 - opening * 0.42,
+        ly - ry0 - opening * 0.38,
         rx * 2,
         ry0,
       );
@@ -202,7 +163,7 @@ export function ContactNovaPortrait({
         rx0 * 2,
         ry0,
         dx,
-        ly + opening * 0.55,
+        ly + opening * 0.6,
         rx * 2,
         ry0,
       );

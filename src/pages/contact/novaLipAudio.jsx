@@ -59,9 +59,9 @@ function makeSynthetic(audio) {
   const shape = () => {
     if (audio.paused || audio.ended || audio.muted) return CLOSED_MOUTH;
     const t = audio.currentTime;
-    const syl = Math.pow(Math.abs(Math.sin(t * Math.PI * 4.1)), 0.8);
+    const syl = Math.pow(Math.abs(Math.sin(t * Math.PI * 3.2)), 0.8);
     const phrase = 0.55 + 0.45 * Math.sin(t * Math.PI * 2 * 1.3 + 1);
-    out.open = clamp(syl * phrase * 0.85);
+    out.open = clamp(syl * phrase * 0.7);
     out.wide = clamp(0.5 + 0.5 * Math.sin(t * 5.3)) * 0.5 * out.open;
     out.round = clamp(0.5 + 0.5 * Math.sin(t * 3.1 + 2)) * 0.5 * out.open;
     out.sib = 0;
@@ -151,8 +151,8 @@ export function attachNovaLipAudio(audio) {
       lastT = nowMs;
       peak = Math.max(0.05, rms, peak * Math.exp(-dt / 4));
 
-      const gate = clamp((rms - 0.004) / 0.012);
-      const n = Math.pow(clamp(rms / (peak * 0.9)), 0.7) * gate;
+      const gate = clamp((rms - 0.007) / 0.018); // quiet gaps between words close the mouth
+      const n = Math.pow(clamp(rms / (peak * 0.9)), 0.95) * gate; // more contrast between syllables and gaps
 
       const pL = power(R.low);
       const p1 = power(R.f1);
@@ -224,7 +224,7 @@ export function attachNovaLipAudio(audio) {
 }
 
 export function smoothNovaLip(current, target, dt) {
-  const tau = target > current ? 0.042 : 0.105;
+  const tau = target > current ? 0.055 : 0.14; // gentle open, softer close
   return (
     current + (target - current) * (1 - Math.exp(-Math.min(dt, 0.1) / tau))
   );
@@ -233,8 +233,8 @@ export function smoothNovaLip(current, target, dt) {
 export function smoothNovaMouth(cur, tgt, dt) {
   const d = Math.min(dt, 0.1);
   cur.open = smoothNovaLip(cur.open, tgt.open, d);
-  const k = 1 - Math.exp(-d / 0.075);
-  const ks = 1 - Math.exp(-d / 0.05);
+  const k = 1 - Math.exp(-d / 0.13);
+  const ks = 1 - Math.exp(-d / 0.1);
   cur.wide += (tgt.wide - cur.wide) * k;
   cur.round += (tgt.round - cur.round) * k;
   cur.sib += (tgt.sib - cur.sib) * ks;

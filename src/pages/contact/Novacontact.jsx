@@ -188,7 +188,7 @@ const NovaFace = ({ sig, levelRef }) => {
       lookS += (look - lookS) * 0.06;
       poseHead(head.current, {
         time: now / 1000,
-        k: s0.on ? 1 : 0.35, // she dances more while she talks
+        k: s0.on ? 0.25 : 0.1, // a quiet sway, no dancing while she talks
         look: lookS,
         calm,
       });

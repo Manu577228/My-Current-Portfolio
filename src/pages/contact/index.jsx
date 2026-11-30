@@ -247,76 +247,28 @@ const Wave = ({ energy, level }) => {
   return <canvas ref={cv} className="sg-wave" aria-hidden="true" />;
 };
 
-const Dial = ({ topic, onPick }) => {
-  const idx = TOPICS.findIndex((t) => t.label === topic);
-  const [rot, setRot] = useState(0);
-  const [hov, setHov] = useState(-1);
-  const prev = useRef(0);
-
-  useEffect(() => {
-    if (idx < 0) return;
-    const target = idx * 90;
-    const d = ((((target - prev.current) % 360) + 540) % 360) - 180;
-    prev.current += d;
-    setRot(prev.current);
-  }, [idx]);
-
-  const shown = hov >= 0 ? TOPICS[hov] : idx >= 0 ? TOPICS[idx] : null;
-  const Face = shown ? shown.Icon : PiPaperPlaneTilt;
-
-  return (
-    <div
-      className={`sg-dial${idx >= 0 ? " is-locked" : ""}`}
-      role="group"
-      aria-label="What is this about?"
-    >
-      <i className="sg-dial-ring" aria-hidden="true" />
-      <i className="sg-sweep" aria-hidden="true" />
-      <div
-        className="sg-needle"
-        style={{ "--rot": `${rot}deg` }}
-        aria-hidden="true"
-      >
-        <i />
-      </div>
-      <div className="sg-dial-face" aria-hidden="true">
-        {idx >= 0 && <i className="sg-ping" key={`p${idx}`} />}
-        <Face className="sg-face-ico" key={shown ? shown.label : "none"} />
-        <b>{shown ? shown.label : "Pick a channel"}</b>
-        <small>
-          {shown
-            ? hov >= 0 && hov !== idx
-              ? "tap to tune in"
-              : "tuned in"
-            : "what is this about?"}
-        </small>
-      </div>
-      {TOPICS.map((t, i) => {
-        const a = (i * 90 * Math.PI) / 180;
-        const x = 50 + 41 * Math.sin(a);
-        const y = 50 - 41 * Math.cos(a);
-        return (
-          <button
-            type="button"
-            key={t.label}
-            className={`ct-topic sg-node${topic === t.label ? " on" : ""}`}
-            style={{ "--x": x.toFixed(2), "--y": y.toFixed(2) }}
-            aria-pressed={topic === t.label}
-            title={t.label}
-            onClick={() => onPick(t)}
-            onPointerEnter={() => setHov(i)}
-            onPointerLeave={() => setHov(-1)}
-            onFocus={() => setHov(i)}
-            onBlur={() => setHov(-1)}
-          >
-            <t.Icon aria-hidden="true" />
-            <span className="sg-sr">{t.label}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
-};
+const TopicPicker = ({ topic, onPick }) => (
+  <div className="cf-topics" role="group" aria-label="What is this about?">
+    {TOPICS.map((t) => {
+      const on = topic === t.label;
+      return (
+        <button
+          type="button"
+          key={t.label}
+          className={`ct-topic cf-topic${on ? " on" : ""}`}
+          aria-pressed={on}
+          onClick={() => onPick(t)}
+        >
+          <span className="cf-topic-ico" aria-hidden="true">
+            <t.Icon />
+          </span>
+          <span className="cf-topic-label">{t.label}</span>
+          <span className="cf-topic-tick" aria-hidden="true" />
+        </button>
+      );
+    })}
+  </div>
+);
 
 export const ContactUs = () => {
   const [formData, setFormdata] = useState({
@@ -345,6 +297,7 @@ export const ContactUs = () => {
   const bandRef = useRef(null);
   const energy = useRef(0); // typing / sending excitement, read by the signal line
   const level = useRef(0); // Nova's real voice level, written by the Nova bar
+  const rootRef = useRef(null);
 
   const ping = (key) => setCue((c) => ({ key, n: c.n + 1 }));
 
@@ -451,6 +404,25 @@ export const ContactUs = () => {
       untouched(prev.message) ? { ...prev, message: t.starter } : prev,
     );
   };
+
+  /* Nova's voice level -> --lvl on the page root, so the availability dot can pulse with her */
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return undefined;
+    let raf = 0;
+    let last = -1;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const v = Math.round(clamp(level.current || 0) * 20) / 20;
+      if (v === last) return;
+      last = v;
+      root.style.setProperty("--lvl", v.toFixed(2));
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   useEffect(() => {
     if (!formData.show) return undefined;
@@ -672,6 +644,7 @@ export const ContactUs = () => {
     <HelmetProvider>
       <div
         className="ct-root ct-signal"
+        ref={rootRef}
         data-phase={phase}
         onPointerMove={spot}
       >
@@ -745,14 +718,21 @@ export const ContactUs = () => {
               <strong>{topic || "Open line"}</strong>
               <small>{CONTACT_DECK.channelNote}</small>
             </article>
-            <article className="cf-widget">
+            <article className="cf-widget" style={{ "--fill": meter }}>
               <span className="cf-k">{CONTACT_DECK.messageCode}</span>
-              <strong>{String(formData.message.length).padStart(2, "0")}</strong>
+              <strong>
+                {formData.message.length}
+                <em className="cf-of"> chars</em>
+              </strong>
+              <i className="cf-meter" aria-hidden="true" />
               <small>{CONTACT_DECK.messageNote}</small>
             </article>
-            <article className="cf-widget">
+            <article className="cf-widget cf-widget--status" data-phase={phase}>
               <span className="cf-k">{CONTACT_DECK.statusCode}</span>
-              <strong>{PHASE_LABEL[phase]}</strong>
+              <strong aria-live="polite">
+                <i className="cf-state" aria-hidden="true" />
+                {PHASE_LABEL[phase]}
+              </strong>
               <small>{CONTACT_DECK.statusNote}</small>
             </article>
           </section>
@@ -773,7 +753,7 @@ export const ContactUs = () => {
                 </span>
                 Choose a channel
               </h3>
-              <Dial topic={topic} onPick={pickTopic} />
+              <TopicPicker topic={topic} onPick={pickTopic} />
 
               <div className="sg-direct">
                 <p className="sg-kicker">Or go direct</p>
@@ -1039,7 +1019,14 @@ export const ContactUs = () => {
         )}
 
         {/* Nova: shows up full screen once a message has been sent */}
-        {nova && <Nova onClose={() => setNova(null)} />}
+        {nova && (
+          <Nova
+            onClose={() => setNova(null)}
+            name={nova.name}
+            topic={lastSent && lastSent.topic}
+            message={lastSent && lastSent.message}
+          />
+        )}
       </div>
 
       <div className={formData.loading ? "loading-bar" : "d-none"}></div>

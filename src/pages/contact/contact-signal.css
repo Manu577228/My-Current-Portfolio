@@ -2053,3 +2053,612 @@ body > .nova .nova-steps li.is-done i {
     display: none !important;
   }
 }
+
+
+/* ==========================================================================
+ *  FINAL POLISH LAYER (Contact / Signal OS)
+ *  Loaded last on purpose. It only refines; no class used by index.jsx,
+ *  Novacontact.jsx or Nova.jsx is renamed or removed.
+ *   1. One blur (the shell), flat surfaces inside it
+ *   2. One radius scale and one spacing rhythm
+ *   3. Readable minimum type sizes
+ *   4. Aligned dashboard and Nova bar, quieter shadows
+ * ========================================================================== */
+
+.ct-root.ct-signal {
+  --r-sm: 16px;
+  --r-md: 22px;
+  --r-lg: 30px;
+  --gap: 0.8rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cf-shadow: 0 24px 48px -36px rgba(11, 31, 34, 0.42);
+}
+
+.ct-root.ct-signal ::selection {
+  background: rgba(var(--cf-teal), 0.32);
+  color: inherit;
+}
+
+/* ---------- 1. One blur only: the shell. Everything inside is flat ----------
+ * The floating pieces (slim dock, toast, minimised Nova) keep their blur,
+ * because they sit over the page content rather than inside the shell. */
+.ct-root.ct-signal .cf-brand,
+.ct-root.ct-signal .sg-eyebrow,
+.ct-root.ct-signal .cf-wave-frame,
+.ct-root.ct-signal .cf-availability,
+.ct-root.ct-signal .cf-widget,
+.ct-root.ct-signal .sg-card,
+.ct-root.ct-signal .sg-band,
+.ct-root.ct-signal .sg-node,
+.ct-root.ct-signal .nv-ct:not(.is-min) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The big shell keeps its own, deeper shadow; inner cards get the soft one */
+.ct-root.ct-signal .ct-page {
+  box-shadow:
+    inset 0 1px 0 var(--cf-edge),
+    inset 0 -1px 0 rgba(var(--cf-teal), 0.16),
+    0 60px 120px -80px rgba(11, 31, 34, 0.9);
+}
+
+/* ---------- 2. Radius scale ---------- */
+.ct-root.ct-signal .sg-card,
+.ct-root.ct-signal .sg-band {
+  border-radius: var(--r-lg);
+}
+.ct-root.ct-signal .cf-wave-frame,
+.ct-root.ct-signal .cf-widget {
+  border-radius: var(--r-md);
+}
+.ct-root.ct-signal .nv-ct:not(.is-min) {
+  border-radius: var(--r-lg);
+}
+
+/* ---------- 3. Dashboard and Nova bar share one full-width edge ---------- */
+.ct-root.ct-signal .cf-deck {
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  width: 100%;
+  margin: 0 0 clamp(1.4rem, 3vw, 2.2rem);
+}
+.ct-root.ct-signal .cf-widget {
+  gap: 0.5rem;
+  padding: 1.1rem 1.2rem;
+}
+.ct-root.ct-signal .cf-widget strong {
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  text-wrap: balance;
+}
+.ct-root.ct-signal .nv-ct:not(.is-min) {
+  width: 100%;
+  margin-bottom: clamp(1.2rem, 2.6vw, 1.8rem);
+}
+.ct-root.ct-signal .cf-wave-frame {
+  padding: 0.7rem 1.1rem 0.45rem;
+}
+
+/* ---------- 4. Type floors (nothing under ~10px) ---------- */
+.ct-root.ct-signal .cf-k {
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  opacity: 0.72;
+}
+.ct-root.ct-signal .cf-topbar-note {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+}
+.ct-root.ct-signal .cf-brand-copy small {
+  font-size: 0.62rem;
+  opacity: 0.7;
+}
+.ct-root.ct-signal .cf-wave-label {
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  opacity: 0.8;
+}
+.ct-root.ct-signal .cf-widget small {
+  font-size: 0.76rem;
+}
+.ct-root.ct-signal .cf-availability {
+  font-size: 0.72rem;
+}
+.ct-root.ct-signal .sg-dial-face small {
+  font-size: 0.7rem;
+}
+.ct-root.ct-signal .sg-who {
+  font-size: 0.7rem;
+}
+.ct-root.ct-signal .sg-chip {
+  font-size: 0.72rem;
+}
+.ct-root.ct-signal .ct-count b {
+  font-size: 0.7rem;
+}
+.ct-root.ct-signal .nv-ct-orb::after {
+  font-size: 0.64rem;
+}
+
+/* ---------- 5. Reading comfort ---------- */
+.ct-root.ct-signal .sg-lede {
+  text-wrap: pretty;
+}
+.ct-root.ct-signal .sg-h {
+  text-wrap: balance;
+}
+.ct-root.ct-signal .nv-ct-line {
+  text-wrap: pretty;
+}
+
+/* ---------- 6. Focus: one visible, consistent ring ---------- */
+.ct-root.ct-signal .ct-send:focus-visible,
+.ct-root.ct-signal .ct-mail:focus-visible,
+.ct-root.ct-signal .ct-copy:focus-visible,
+.ct-root.ct-signal .sg-node:focus-visible,
+.ct-root.ct-signal .sg-dock:focus-visible {
+  outline: 2px solid rgb(var(--cf-teal));
+  outline-offset: 3px;
+}
+
+/* ---------- 7. Responsive: same radius scale, tighter tokens ---------- */
+@media (max-width: 1100px) {
+  .ct-root.ct-signal .cf-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ct-root.ct-signal .cf-widget--lead {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 700px) {
+  .ct-root.ct-signal {
+    --r-md: 18px;
+    --r-lg: 24px;
+    --gap: 0.6rem;
+  }
+  .ct-root.ct-signal .sg-card,
+  .ct-root.ct-signal .sg-band,
+  .ct-root.ct-signal .nv-ct:not(.is-min) {
+    border-radius: var(--r-lg);
+  }
+}
+@media (max-width: 420px) {
+  .ct-root.ct-signal .cf-deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 8. Motion: shared easing on the hover lifts ---------- */
+.ct-root.ct-signal .nv-ct-face,
+.ct-root.ct-signal .nv-ct-b,
+.ct-root.ct-signal .ct-send {
+  transition-timing-function: var(--ease);
+}
+
+/* ---------- 9. High contrast ---------- */
+@media (forced-colors: active) {
+  .ct-root.ct-signal .cf-widget,
+  .ct-root.ct-signal .sg-card,
+  .ct-root.ct-signal .nv-ct {
+    border-color: CanvasText;
+  }
+}
+
+
+/* ==========================================================================
+ *  FIXES + DASHBOARD REFINEMENTS
+ *  - Availability dot now pulses with Nova (--lvl is set on .ct-root)
+ *  - Message widget: count / 280 with a live fill bar
+ *  - Status widget: colour-coded state dot (idle / draft / sending / sent)
+ *  - Quieter hover, steadier layout (no width jumps while typing)
+ * ========================================================================== */
+
+.ct-root.ct-signal .cf-widget strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-root.ct-signal .cf-of {
+  font-size: 0.62em;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.cf-meter {
+  display: block;
+  height: 4px;
+  margin-top: 0.1rem;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.cf-meter::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgb(var(--cf-teal)), rgb(var(--cf-mint)));
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left center;
+  transition: transform 0.25s var(--ease, ease);
+}
+
+.cf-widget--status strong {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cf-state {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cf-widget--status[data-phase="draft"] .cf-state {
+  background: rgb(var(--cf-clay));
+  box-shadow: 0 0 0 4px rgba(var(--cf-clay), 0.22);
+}
+
+.cf-widget--status[data-phase="sending"] .cf-state {
+  background: rgb(var(--cf-mint));
+  box-shadow: 0 0 0 4px rgba(var(--cf-mint), 0.3);
+  animation: cf-blink 0.8s ease-in-out infinite;
+}
+
+.cf-widget--status[data-phase="sent"] .cf-state {
+  background: rgb(var(--cf-teal));
+  box-shadow: 0 0 0 4px rgba(var(--cf-teal), 0.28);
+}
+
+@keyframes cf-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Keep the availability pill from collapsing the lede row on narrow screens */
+.cf-availability {
+  white-space: nowrap;
+}
+
+/* Long topic names never push the dashboard wider */
+.ct-root.ct-signal .cf-widget strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-meter::after,
+  .cf-state {
+    transition: none;
+    animation: none;
+  }
+}
+
+
+/* ==========================================================================
+ *  DIAL CLICK: remove the stray circles
+ *  1. .sg-ping used to expand to 2.1x, a big ring sweeping over the topic
+ *     nodes and out of the dial. It now stays inside the dial's inner ring.
+ *  2. The 120px glass "lens" that trails the cursor grew to 186px over the
+ *     topic buttons and sat on top of the dial. It now hides while a topic
+ *     button is hovered or focused.
+ * ========================================================================== */
+.ct-root.ct-signal .sg-ping {
+  inset: 0;
+  animation: cf-ping 0.7s ease-out both;
+}
+
+@keyframes cf-ping {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+.ct-root.ct-signal .ct-lens.big {
+  scale: 1;
+}
+
+.ct-root.ct-signal:has(.sg-node:hover) .ct-lens,
+.ct-root.ct-signal:has(.sg-node:focus-visible) .ct-lens {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-root.ct-signal .sg-ping {
+    animation: none;
+  }
+}
+
+
+/* ==========================================================================
+ *  TOPIC PICKER (replaces the round dial) + NO FLOATING CIRCLES
+ *  The dial, its needle, ping ring and sweep are gone. The custom cursor dot
+ *  (a white blob that scaled 3.4x over buttons) and the glass lens are
+ *  switched off, so the native cursor is used everywhere on this page.
+ * ========================================================================== */
+.ct-root.ct-signal .ct-cursor,
+.ct-root.ct-signal .ct-lens {
+  display: none !important;
+}
+
+.cf-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1.4rem;
+}
+
+.ct-root.ct-signal .cf-topic {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-height: 6.2rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm, 16px);
+  background: var(--cf-glass);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cf-topic-ico {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 12px;
+  background: rgba(var(--cf-teal), 0.14);
+  color: var(--accent);
+  font-size: 1.15rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cf-topic-label {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.cf-topic-tick {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.9rem;
+  width: 0.5rem;
+  height: 0.9rem;
+  border: solid transparent;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0.6);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ct-root.ct-signal .cf-topic:hover {
+    border-color: rgba(var(--cf-teal), 0.7);
+    transform: translateY(-2px);
+  }
+}
+
+.ct-root.ct-signal .cf-topic:active {
+  transform: scale(0.98);
+}
+
+.ct-root.ct-signal .cf-topic.on {
+  border-color: var(--inv);
+  background: var(--inv);
+  color: var(--inv-ink);
+}
+
+.ct-root.ct-signal .cf-topic.on .cf-topic-ico {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--inv-ink);
+}
+
+.ct-root.ct-signal .cf-topic.on .cf-topic-tick {
+  border-color: var(--inv-ink);
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+.ct-root.ct-signal .cf-topic:focus-visible {
+  outline: 2px solid rgb(var(--cf-teal));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-root.ct-signal .cf-topic,
+  .cf-topic-ico,
+  .cf-topic-tick {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+ *  NOVA BAR: calm mode
+ *  Clicking a topic makes Nova react: her line changes and, with voice on,
+ *  she speaks. That switched on a spinning colour ring around her face, a
+ *  pulsing ripple on the play button, a sweeping border and a growing glow,
+ *  all circles appearing at once. They are now off. Nova keeps her face,
+ *  the word-by-word captions and the little equaliser bars.
+ * ========================================================================== */
+.ct-root.ct-signal .nv-ct-ring,
+.ct-root.ct-signal .nv-ct-orb::after {
+  display: none;
+}
+
+.ct-root.ct-signal .nv-ct.is-playing::before,
+.ct-root.ct-signal .nv-ct.is-playing .nv-ct-ring {
+  animation: none;
+}
+
+.ct-root.ct-signal .nv-ct.is-playing::before {
+  opacity: 0.45;
+}
+
+.ct-root.ct-signal .nv-ct-play.is-on {
+  animation: none;
+  box-shadow: none;
+}
+
+.ct-root.ct-signal .nv-ct.is-playing {
+  box-shadow:
+    inset 0 1px 0 var(--glass-2),
+    0 24px 48px -36px rgba(11, 31, 34, 0.42);
+}
+
+.ct-root.ct-signal .nv-ct-face {
+  box-shadow: inset 0 0 0 1px rgba(79, 227, 200, 0.35);
+}
+
+/* no pop-in bounce on the line when she reacts to a click */
+.ct-root.ct-signal .nv-ct-line {
+  animation: none;
+}
+
+
+/* ==========================================================================
+ *  FORM: character counter + SEND BUTTON redesign
+ *  1. The round conic-gradient counter badge that appeared inside the message
+ *     box as soon as it had text (clicking a topic fills in a starter line,
+ *     so it popped up right after the click) is now a small "42 / 280" tag.
+ *  2. The Send button no longer slides a colour block in on hover, flips its
+ *     text colour, or chases the cursor. It is a solid button with a clear
+ *     label and one calm hover state.
+ * ========================================================================== */
+.ct-root.ct-signal .ct-count {
+  right: 0.8rem;
+  bottom: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  height: auto;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--glass-2);
+}
+
+.ct-root.ct-signal .ct-count::before {
+  display: none;
+}
+
+.ct-root.ct-signal .ct-count b {
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.ct-root.ct-signal .ct-count b::after {
+  content: " chars";
+  opacity: 0.6;
+}
+
+.ct-root.ct-signal .ct-send {
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+  padding: 0.95rem 1.7rem;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgb(var(--cf-teal)),
+    rgb(var(--cf-mint))
+  );
+  color: #06231e;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transform: none;
+  box-shadow: 0 12px 26px -16px rgba(var(--cf-teal), 0.95);
+  transition:
+    filter 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.ct-root.ct-signal .ct-send::before {
+  display: none;
+}
+
+.ct-root.ct-signal .ct-send:hover:not(:disabled),
+.ct-root.ct-signal .ct-send:focus-visible,
+.ct-root.ct-signal .ct-send.is-loading {
+  color: #06231e;
+}
+
+.ct-root.ct-signal .ct-send:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 16px 30px -14px rgba(var(--cf-teal), 1);
+}
+
+.ct-root.ct-signal .ct-send:hover .ct-send-icon {
+  transform: translate(3px, -3px);
+}
+
+.ct-root.ct-signal .ct-send.is-loading {
+  opacity: 0.75;
+  cursor: progress;
+  box-shadow: none;
+}
+
+.ct-root.ct-signal .ct-send.is-sent,
+.ct-root.ct-signal .ct-send.is-sent:hover:not(:disabled) {
+  background: var(--inv);
+  color: var(--inv-ink);
+  box-shadow: none;
+}
+
+.ct-root.ct-signal .ct-send:disabled {
+  cursor: progress;
+}
+
+@media (max-width: 700px) {
+  .ct-root.ct-signal .ct-send {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* ==========================================================================
+ *  FINAL PASS
+ *  - Counters say "chars" (there is no 280 limit, so "/ 280" was misleading)
+ *  - Smooth scrolling off for reduced-motion, steadier focus rings on cards
+ *  - Topic cards and the Send button share one radius
+ * ========================================================================== */
+.ct-root.ct-signal .cf-topic,
+.ct-root.ct-signal .ct-send {
+  border-radius: var(--r-sm, 16px);
+}
+
+.ct-root.ct-signal .ct-send:focus-visible,
+.ct-root.ct-signal .cf-topic:focus-visible {
+  outline: 2px solid rgb(var(--cf-teal));
+  outline-offset: 3px;
+}

@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./style.css";
+import "./HomeCalm.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import Typewriter from "typewriter-effect";
 import {
   PiArrowRight,
+  PiArrowUp,
+  PiArrowUpRight,
   PiBriefcase,
   PiClock,
   PiHandHeart,
@@ -16,16 +19,79 @@ import { Link } from "react-router-dom";
 import PortraitGate from "./PortraitGate";
 import HomeNova from "./HomeNova";
 import { SupportPanel, HirePanel } from "./HomePanels";
-import ProofBoard from "./ProofBoard";
 import RecruiterBeacon from "./RecruiterBeacon";
 import { HOME_CAPABILITIES, HOME_DECK } from "./homeFantasticData";
 
 const fullName = meta.title.split("|")[0].trim();
 
+/* Adds items to the first group whose label matches, or creates the group. */
+const mergeItems = (groups, test, items, fallbackLabel) => {
+  const at = groups.findIndex((g) => test.test(g.label));
+  if (at === -1) return [...groups, { label: fallbackLabel, items }];
+  const have = new Set(groups[at].items.map((i) => i.toLowerCase()));
+  const fresh = items.filter((i) => !have.has(i.toLowerCase()));
+  return groups.map((g, i) =>
+    i === at ? { ...g, items: [...g.items, ...fresh] } : g,
+  );
+};
+
+const CAPABILITIES = mergeItems(
+  mergeItems(
+    mergeItems(HOME_CAPABILITIES, /working\s*set/i, ["Redis"], "Working set"),
+    /host|deploy/i,
+    ["Vercel", "Netlify", "Render", "Neon DB"],
+    "Hosting",
+  ),
+  /^(db|data)/i,
+  ["PostgreSQL"],
+  "Database",
+);
+
+const calm = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const canHover = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(pointer: fine)").matches &&
-  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  !calm();
+
+/* Soft scroll reveal: fades a block in once, the first time it is seen. */
+const Reveal = ({ as: Tag = "div", delay = 0, className = "", children, ...rest }) => {
+  const ref = useRef(null);
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      setSeen(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <Tag
+      ref={ref}
+      className={`hc-reveal${seen ? " is-in" : ""} ${className}`}
+      style={{ "--d": delay }}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
+};
 
 const Clock = () => {
   const [now, setNow] = useState("");
@@ -50,18 +116,19 @@ const Clock = () => {
   );
 };
 
+/* One calm row in the index list. */
 const Door = ({ to, title, note, onOpen, solid, icon }) => {
-  const cls = `hx-door${solid ? " hx-door--solid" : ""}`;
+  const cls = `hc-door${solid ? " hc-door--solid" : ""}`;
   const inner = (
     <>
-      {icon && (
-        <span className="hx-door-i" aria-hidden="true">
-          {icon}
-        </span>
-      )}
-      <span className="hx-door-t">{title}</span>
-      <span className="hx-sr">. {note}</span>
-      {!onOpen && <PiArrowRight className="hx-door-a" aria-hidden="true" />}
+      <span className="hc-door-i" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="hc-door-t">{title}</span>
+      <span className="hc-door-note">{note}</span>
+      <span className="hc-door-a" aria-hidden="true">
+        {onOpen ? <PiArrowUpRight /> : <PiArrowRight />}
+      </span>
     </>
   );
 
@@ -106,7 +173,7 @@ const TiltPortrait = ({ src }) => {
   };
 
   return (
-    <div className="hx-art hx-rise hf-art" style={{ "--n": 2 }}>
+    <div className="hx-art hx-rise hc-art" style={{ "--n": 2 }}>
       <div
         className="hx-tilt"
         ref={ref}
@@ -121,9 +188,19 @@ const TiltPortrait = ({ src }) => {
   );
 };
 
-const ConsoleCard = ({ code, title, text }) => (
-  <article className="hf-console-card">
-    <span className="hf-console-k">{code}</span>
+/* Lets each tile's soft light follow the pointer. */
+const trackDoor = (e) => {
+  if (!canHover()) return;
+  const door = e.target.closest ? e.target.closest(".hc-door") : null;
+  if (!door) return;
+  const r = door.getBoundingClientRect();
+  door.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  door.style.setProperty("--my", `${e.clientY - r.top}px`);
+};
+
+const Fact = ({ code, title, text }) => (
+  <article className="hc-fact">
+    <span className="hc-fact-k">{code}</span>
     <strong>{title}</strong>
     <small>{text}</small>
   </article>
@@ -156,11 +233,15 @@ export const Home = () => {
     else if (q.has("hire")) setPanel({ kind: "hire", from: null });
   }, []);
 
-  const [still] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [still] = useState(() => calm());
+
+  const toTop = () => {
+    if (rootRef.current)
+      rootRef.current.scrollIntoView({
+        behavior: still ? "auto" : "smooth",
+        block: "start",
+      });
+  };
 
   const roles = [
     introdata.animated.first,
@@ -172,11 +253,10 @@ export const Home = () => {
   ].filter(Boolean);
 
   const words = fullName.split(" ");
-  const longest = Math.max(...words.map((w) => w.length), 4);
 
   return (
     <HelmetProvider>
-      <section id="home" className="home hx-root hf-root" ref={rootRef}>
+      <section id="home" className="home hx-root hc-root" ref={rootRef}>
         <Helmet>
           <meta charSet="utf-8" />
           <title> {meta.title}</title>
@@ -208,19 +288,25 @@ export const Home = () => {
           </filter>
         </svg>
 
-        <div className="hx-frame hf-frame">
+        {/* slow, breathing light behind everything */}
+        <div className="hc-bg" aria-hidden="true">
+          <i />
+          <i />
+        </div>
+
+        <div className="hc-frame">
           <RecruiterBeacon />
 
-          <header className="hf-topbar">
-            <div className="hf-brand hx-rise" style={{ "--n": 0 }}>
-              <span className="hf-mark" aria-hidden="true">MB</span>
-              <span className="hf-brand-text">
+          <header className="hc-top hc-in" style={{ "--n": 0 }}>
+            <div className="hc-brand">
+              <span className="hc-mark" aria-hidden="true">MB</span>
+              <span className="hc-brand-text">
                 <b>{fullName}</b>
                 <small>{HOME_DECK.code}</small>
               </span>
             </div>
 
-            <div className="hx-meta hf-meta hx-rise" style={{ "--n": 0 }}>
+            <div className="hx-meta hc-meta">
               <span className="hx-pill hx-live">
                 <i />
                 {introdata.title}
@@ -230,48 +316,37 @@ export const Home = () => {
             </div>
           </header>
 
-          <div className="hx-hero hf-hero">
-            <main className="hx-main hf-main">
-              <p className="hf-eyebrow hx-rise" style={{ "--n": 1 }}>
+          <div className="hc-hero">
+            <main className="hc-main">
+              <p className="hc-eyebrow hc-in" style={{ "--n": 1 }}>
                 <span>{HOME_DECK.index}</span>
                 <i aria-hidden="true" />
               </p>
 
-              <h1 className="hx-name hf-name hx-rise" style={{ "--n": 1 }} aria-label={fullName}>
+              <h1 className="hc-name" aria-label={fullName}>
                 {words.map((word, i) => (
-                  <span className="hx-line" key={i} aria-hidden="true">
-                    <span
-                      style={{
-                        "--l": i,
-                        "--k": Math.min(
-                          1.7,
-                          longest / Math.max(word.length, 1),
-                        ).toFixed(2),
-                      }}
-                    >
-                      {word}
-                    </span>
+                  <span className="hc-line" key={i} aria-hidden="true">
+                    <span style={{ "--l": i }}>{word}</span>
                   </span>
                 ))}
               </h1>
-              <span className="hf-name-rule" aria-hidden="true" />
 
-              <div className="hx-panel hf-rolecard hx-rise" style={{ "--n": 3 }}>
-                <div className="hf-rolecard-top">
-                  <span className="hf-role-label">
+              <div className="hc-signal hc-in" style={{ "--n": 4 }}>
+                <div className="hc-signal-top">
+                  <span className="hc-signal-label">
                     <i aria-hidden="true" />
                     {HOME_DECK.signal}
                   </span>
                   <button
                     type="button"
-                    className="hf-notes-toggle"
+                    className="hc-notes"
                     onClick={() => setNotesOpen((v) => !v)}
                     aria-expanded={notesOpen}
                   >
                     {notesOpen ? HOME_DECK.introHide : HOME_DECK.intro}
                   </button>
                 </div>
-                <div className="hx-role hf-role">
+                <div className="hc-role">
                   {still ? (
                     <span>{roles[0]}</span>
                   ) : (
@@ -285,15 +360,16 @@ export const Home = () => {
                     />
                   )}
                 </div>
-                <p className={`hx-desc hf-desc ${notesOpen ? "is-open" : "is-clamped"}`}>
+                <p className={`hc-desc ${notesOpen ? "is-open" : "is-clamped"}`}>
                   {introdata.description}
                 </p>
               </div>
 
               <nav
-                className="hx-doors hf-doors hx-rise"
-                style={{ "--n": 4 }}
+                className="hc-doors hc-in"
+                style={{ "--n": 5 }}
                 aria-label="Explore"
+                onPointerMove={trackDoor}
               >
                 <Door
                   to="/portfolio"
@@ -306,12 +382,6 @@ export const Home = () => {
                   title="About me"
                   note="Who I am and where I have worked"
                   icon={<PiUserCircle />}
-                />
-                <Door
-                  title="Support me"
-                  note="Chip in over UPI or PayPal"
-                  icon={<PiHandHeart />}
-                  onOpen={(from) => setPanel({ kind: "support", from })}
                 />
                 <Door
                   title="Hire me"
@@ -329,53 +399,84 @@ export const Home = () => {
               </nav>
             </main>
 
-            <aside className="hf-visual" aria-label="Portrait and portrait puzzle">
+            <aside className="hc-visual hc-in" style={{ "--n": 3 }} aria-label="Portrait and portrait puzzle">
               <PortraitGate src={introdata.your_img_url} name={fullName}>
                 <TiltPortrait src={introdata.your_img_url} />
               </PortraitGate>
-              <div className="hf-visual-foot">
+              <div className="hc-visual-foot">
                 <span>{introdata.title}</span>
                 <span>{HOME_DECK.scan}</span>
               </div>
             </aside>
-
-            <div className="hf-console hx-rise" style={{ "--n": 5 }}>
-              <ConsoleCard code="Status" title="Open to build" text="Product, platform and frontend work" />
-              <ConsoleCard code="Stack" title="React → Spring" text="React, Angular, Java, Python, Django" />
-              <ConsoleCard code="Focus" title="Fast by default" text="Indexes before clusters, metrics before myths" />
-              <ConsoleCard code="Mode" title="Keyboard ready" text="Puzzle, Nova, panels and reduced motion" />
-            </div>
           </div>
 
-          <section className="hf-capabilities hx-rise" style={{ "--n": 6 }} aria-labelledby="hf-cap-title">
-            <div className="hf-section-head">
+          <Reveal className="hc-facts">
+            <Fact code="Status" title="Open to build" text="Product, platform and frontend work" />
+            <Fact code="Stack" title="React + Spring" text="React, Angular, Java, Python, Django" />
+            <Fact code="Focus" title="Fast by default" text="Indexes before clusters, metrics before myths" />
+            <Fact code="Mode" title="Keyboard ready" text="Puzzle, Nova, panels and reduced motion" />
+          </Reveal>
+
+          <Reveal as="section" className="hc-sec" aria-labelledby="hc-cap-title">
+            <div className="hc-sec-head">
               <span>{HOME_DECK.capabilitiesCode}</span>
-              <h2 id="hf-cap-title">{HOME_DECK.capabilitiesTitle}</h2>
+              <h2 id="hc-cap-title">{HOME_DECK.capabilitiesTitle}</h2>
               <p>{HOME_DECK.capabilitiesSub}</p>
             </div>
-            <div className="hf-cap-grid">
-              {HOME_CAPABILITIES.map((group) => (
-                <article className="hf-cap-card" key={group.label}>
-                  <span className="hf-cap-label">{group.label}</span>
-                  <ul className="hf-cap-items">
+            <ul className="hc-cap-list">
+              {CAPABILITIES.map((group) => (
+                <li className="hc-cap-row" key={group.label}>
+                  <span className="hc-cap-label">{group.label}</span>
+                  <ul className="hc-cap-items">
                     {group.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
-                </article>
+                </li>
               ))}
-            </div>
-          </section>
+            </ul>
+          </Reveal>
 
-          <section className="hf-proof-head hx-rise" style={{ "--n": 7 }} aria-labelledby="hf-proof-title">
-            <div className="hf-section-head">
-              <span>{HOME_DECK.receiptsCode}</span>
-              <h2 id="hf-proof-title">{HOME_DECK.receiptsTitle}</h2>
-              <p>{HOME_DECK.receiptsSub}</p>
-            </div>
-          </section>
 
-          <ProofBoard />
+          <footer className="hc-footer">
+            <Reveal className="hc-foot">
+              <div className="hc-foot-copy">
+                <span className="hc-foot-k">Support me</span>
+                <h2>
+                  If something I built helped you, chip in.
+                </h2>
+                <p>
+                  Scan a UPI code in India, or use PayPal.Me from anywhere else.
+                  Every bit keeps the tutorials and open-source work coming.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="hc-support"
+                onClick={(e) =>
+                  setPanel({
+                    kind: "support",
+                    from: e.currentTarget.getBoundingClientRect(),
+                  })
+                }
+                aria-haspopup="dialog"
+              >
+                <PiHandHeart aria-hidden="true" className="hc-support-i" />
+                <span>Support my work</span>
+                <span className="hc-support-go" aria-hidden="true">
+                  <PiArrowUpRight />
+                </span>
+              </button>
+            </Reveal>
+
+            <div className="hc-foot-base">
+              <span>{HOME_DECK.edition}</span>
+              <button type="button" className="hc-top-btn" onClick={toTop}>
+                Back to top
+                <PiArrowUp aria-hidden="true" />
+              </button>
+            </div>
+          </footer>
         </div>
 
         {panel && panel.kind === "support" && (

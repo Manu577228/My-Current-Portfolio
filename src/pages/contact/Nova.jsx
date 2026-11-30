@@ -33,8 +33,18 @@ import {
   makeFacePainter,
 } from "./novaVideo";
 
+/*
+ *  NOVA // UPLINK
+ *  The full-screen Nova that appears after a message is delivered.
+ *  A technical transmission HUD instead of a film scene:
+ *    boot log -> live uplink (face in a targeting reticle, system log,
+ *    payload panel, route tracker) -> DELIVERED glitch card -> receipt.
+ *  Video playback, sound unlock, captions and close/mute logic are unchanged.
+ */
+
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+// These four lines must match what the four nova-sent videos say.
 const LINES = [
   "Hi! I'm Nova, Manu's personal assistant.",
   "Thanks! Your message landed safely.",
@@ -43,12 +53,13 @@ const LINES = [
 ];
 
 const STEPS = ["Message sent", "Informing Manu", "In his inbox"];
-const EQ = [0.7, 1, 0.55, 0.9, 0.6];
-const RAYS = 16;
+const NODES = ["You", "Sent", "Nova", "Inbox"];
+const EQ = [0.55, 0.9, 0.7, 1, 0.6, 0.85, 0.5, 0.95, 0.65];
 const SLATE_MS = 4600;
 const BEAT_MS = 2800;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const pad2 = (n) => String(n).padStart(2, "0");
 
 export const unlockNovaAudio = () => unlockNovaVideo();
 
@@ -78,23 +89,38 @@ const makeId = () => {
   return `NV-${s.slice(0, 4)}-${s.slice(4)}`;
 };
 
-// film timecode HH:MM:SS:FF at 24 fps, starting at 01:00:00:00 like a real reel
-const timecode = (sec) => {
-  const t = Math.floor(sec);
-  const f = Math.floor((sec - t) * 24);
-  const p = (n) => String(n).padStart(2, "0");
-  const total = t + 3600;
-  return `${p(Math.floor(total / 3600))}:${p(Math.floor(total / 60) % 60)}:${p(total % 60)}:${p(f)}`;
+// a real checksum (djb2) of what was sent, shown as the payload fingerprint
+const checksum = (s) => {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+  return h.toString(16).toUpperCase().padStart(8, "0");
 };
 
-// thin threads of light that rise like data in transit (fixed values, so every render is the same)
-const THREADS = Array.from({ length: RAYS }, (_, i) => ({
-  x: (i * 29 + 7) % 100,
-  h: 14 + ((i * 11) % 22),
-  d: 9 + ((i * 5) % 9),
-  t: -((i * 3.7) % 14),
-  w: i % 4 === 0 ? 2 : 1,
-}));
+const byteLength = (s) => {
+  try {
+    return new TextEncoder().encode(s).length;
+  } catch (e) {
+    return s.length;
+  }
+};
+
+// falling hex columns. Fixed values, so every render is identical.
+const lcg = (seed) => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+const RAIN = Array.from({ length: 14 }, (_, i) => {
+  const r = lcg(i * 977 + 13);
+  const rows = Array.from({ length: 34 }, () =>
+    Math.floor(r() * 65536)
+      .toString(16)
+      .toUpperCase()
+      .padStart(4, "0"),
+  ).join("\n");
+  return {
+    x: (i * 100) / 14 + 1.5,
+    d: 28 + ((i * 7) % 19),
+    t: -((i * 5.3) % 24),
+    text: `${rows}\n${rows}`,
+  };
+});
 
 export const Nova = ({ onClose, name, message, topic }) => {
   const rootRef = useRef(null);
@@ -107,33 +133,53 @@ export const Nova = ({ onClose, name, message, topic }) => {
   const closeTimer = useRef(null);
   const mutedRef = useRef(false);
   const soundBlocked = useRef(false); // the browser refused sound: playing muted until the first tap
+  const born = useRef(0);
   const sync = useRef({ i: -1, kind: "video", t0: 0, ms: 0, ended: false });
   const vis = useRef({ t0: 0, stop: 0 });
   const [reduced] = useState(prefersReduced);
   const [lite0] = useState(detectLite);
   const [pass] = useState(() => {
     const d = new Date();
-    const h = d.getHours();
     return {
       id: makeId(),
       time: d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-      tod: h >= 19 || h < 6 ? "NIGHT" : "DAY",
+    };
+  });
+  const [info] = useState(() => {
+    const body = message || "";
+    return {
+      bytes: body ? byteLength(body) : null,
+      chk: checksum(`${name || ""}|${topic || ""}|${body}`),
     };
   });
   const [muted, setMuted] = useState(false);
   const [needsSound, setNeedsSound] = useState(false);
   const [current, setCurrent] = useState(-1);
   const [wordIdx, setWordIdx] = useState(-1);
-  const [stage, setStage] = useState(0);
+  const [stage, setStage] = useState(() => (prefersReduced() ? 3 : 0));
   const [beat, setBeat] = useState(false);
-  // slate -> show -> done
+  // boot -> live -> done  (data-phase: slate | show | done)
   const [phase, setPhase] = useState(() =>
     prefersReduced() ? "done" : "slate",
   );
   const [leaving, setLeaving] = useState(false);
 
-  const slug = `INT. MANU'S INBOX - ${pass.tod}`;
-  const action = "A message has just arrived.";
+  const size = info.bytes != null ? `${info.bytes} B` : "ok";
+  const LOG = [
+    { t: "link.open", v: "ok" },
+    { t: "payload.seal", v: size },
+    { t: "dispatch.send", v: "200 OK" },
+    { t: "route.nova-core", v: "relay" },
+    { t: "inbox.manu", v: "+1 new" },
+  ];
+  const BOOT = [
+    "NOVA.UPLINK  v1.0",
+    "> opening channel ....... ok",
+    `> sealing payload ....... ${size}`,
+    `> checksum .............. ${info.chk}`,
+    `> sender ................ ${(name || "you").slice(0, 14)}`,
+    "> handing over to Nova",
+  ];
 
   const toggleMute = () => {
     const next = !mutedRef.current;
@@ -151,7 +197,7 @@ export const Nova = ({ onClose, name, message, topic }) => {
     if (leaveAt.current) return;
     leaveAt.current = performance.now();
     setLeaving(true);
-    closeTimer.current = setTimeout(onClose, 950);
+    closeTimer.current = setTimeout(onClose, 800);
   };
 
   const onDown = (e) => {
@@ -164,6 +210,7 @@ export const Nova = ({ onClose, name, message, topic }) => {
     }
   };
 
+  /* playback: boot log, then the four clips one after another */
   useEffect(() => {
     if (reduced) return undefined;
     const video = getNovaVideo();
@@ -222,7 +269,7 @@ export const Nova = ({ onClose, name, message, topic }) => {
       if (!alive) return;
       vis.current.t0 = performance.now();
       setPhase("show");
-      await sleep(1700);
+      await sleep(1500);
       for (let i = 0; i < LINES.length; i++) {
         if (!alive) return;
         const url = await novaClip(i);
@@ -267,6 +314,7 @@ export const Nova = ({ onClose, name, message, topic }) => {
     };
   }, [reduced, lite0]);
 
+  /* per-frame bridge: progress, voice level, pointer parallax, uptime, captions */
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return undefined;
@@ -291,6 +339,7 @@ export const Nova = ({ onClose, name, message, topic }) => {
     let frames = 0;
     let slow = 0;
     let prev = 0;
+    if (!born.current) born.current = performance.now();
 
     const onMove = (e) => {
       tx = clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1);
@@ -335,9 +384,9 @@ export const Nova = ({ onClose, name, message, topic }) => {
       }
 
       if (tcRef.current) {
-        const t0 = vis.current.t0;
         const end = vis.current.stop || now;
-        const str = timecode(t0 ? (end - t0) / 1000 : 0);
+        const sec = Math.max(0, (end - born.current) / 1000);
+        const str = `T+${pad2(Math.floor(sec / 60))}:${pad2(Math.floor(sec) % 60)}.${Math.floor((sec * 10) % 10)}`;
         if (str !== lastTc) {
           lastTc = str;
           tcRef.current.textContent = str;
@@ -367,6 +416,7 @@ export const Nova = ({ onClose, name, message, topic }) => {
         root.style.setProperty("--my", my.toFixed(3));
       }
 
+      // a slow device drops the heavy effects by itself
       if (root.dataset.q !== "lite" && root.dataset.phase === "show" && prev) {
         frames += 1;
         if (frames > 30) {
@@ -405,10 +455,8 @@ export const Nova = ({ onClose, name, message, topic }) => {
   }, []);
 
   const words = current >= 0 ? LINES[current].split(" ") : [];
-  const inFilm = phase === "show";
-  const typeMs = 40;
-  const slugDelay = 0.9;
-  const actDelay = slugDelay + (slug.length * typeMs) / 1000 + 0.35;
+  const live = phase === "show";
+  const status = phase === "slate" ? "Boot" : phase === "show" ? "Live" : "Done";
 
   return createPortal(
     <div
@@ -421,112 +469,171 @@ export const Nova = ({ onClose, name, message, topic }) => {
       aria-label="Message sent. Nova, Manu's assistant, confirms it."
       onPointerDown={onDown}
     >
-      {/* the atmosphere: all CSS, so it runs on the GPU and costs the main thread nothing */}
+      {/* atmosphere: pure CSS, so it costs the main thread nothing */}
       <div className="nova-bg" aria-hidden="true" />
-      <div className="nova-beam" aria-hidden="true" />
-      <div className="nova-shaft" aria-hidden="true" />
-      <div className="nova-mark" aria-hidden="true">
-        <span>Nova</span>
+      <div className="nova-wm" aria-hidden="true">
+        <span>NOVA</span>
       </div>
-      <div className="nova-rays" aria-hidden="true">
-        {THREADS.map((r, i) => (
-          <i
+      <div className="nova-rain" aria-hidden="true">
+        {RAIN.map((c, i) => (
+          <pre
             key={i}
-            className="ray"
-            style={{
-              "--x": `${r.x}%`,
-              "--h": `${r.h}vmin`,
-              "--w": `${r.w}px`,
-              "--d": `${r.d}s`,
-              "--t": `${r.t}s`,
-            }}
-          />
+            className="rain"
+            style={{ "--x": `${c.x}%`, "--d": `${c.d}s`, "--t": `${c.t}s` }}
+          >
+            {c.text}
+          </pre>
         ))}
       </div>
+      <div className="nova-sweep" aria-hidden="true" />
 
-      {/* her face: the video, painted with its background removed */}
-      <div className="nova-fig" aria-hidden="true">
-        <div className="nova-par">
-          <div className="nova-head">
-            <canvas ref={cvRef} className="nova-cv" />
-            <canvas
-              ref={ghostRef}
-              className="nova-cv nova-ghost"
-              style={{ opacity: 0 }}
-            />
+      {/* the live uplink */}
+      <div className="nova-ui">
+        <aside className="nova-log" aria-hidden="true">
+          <p className="pn-h">
+            <i /> System log
+          </p>
+          <ul>
+            {LOG.slice(0, 2 + stage).map((l, i) => (
+              <li key={l.t}>
+                <span className="lg-i">{pad2(i + 1)}</span>
+                <span className="lg-t">{l.t}</span>
+                <i className="lg-d" />
+                <span className="lg-v">{l.v}</span>
+              </li>
+            ))}
+            <li className="lg-cur">
+              <span className="lg-i">&gt;</span>
+              <span className="lg-caret" />
+            </li>
+          </ul>
+        </aside>
+
+        <div className="nova-fig" aria-hidden="true">
+          <i className="fig-ring r1" />
+          <i className="fig-ring r2" />
+          <i className="fig-core" />
+          <div className="nova-par">
+            <div className="nova-head">
+              <canvas ref={cvRef} className="nova-cv" />
+              <canvas
+                ref={ghostRef}
+                className="nova-cv nova-ghost"
+                style={{ opacity: 0 }}
+              />
+            </div>
           </div>
+          <i className="fig-lines" />
+          <i className="fig-scan" />
+          <i className="fig-br br-tl" />
+          <i className="fig-br br-tr" />
+          <i className="fig-br br-bl" />
+          <i className="fig-br br-br" />
+          <span className="fig-tag tg-tl">NOVA-01</span>
+          <span className="fig-tag tg-br">
+            <i /> {live ? "Transmitting" : phase === "done" ? "Standby" : "Online"}
+          </span>
         </div>
+
+        <aside className="nova-pay" aria-hidden="true">
+          <p className="pn-h">
+            <i /> Payload
+          </p>
+          <dl>
+            <div>
+              <dt>From</dt>
+              <dd>{name || "you"}</dd>
+            </div>
+            <div>
+              <dt>Channel</dt>
+              <dd>{topic || "direct"}</dd>
+            </div>
+            <div>
+              <dt>Size</dt>
+              <dd>{info.bytes != null ? `${info.bytes} B` : "n/a"}</dd>
+            </div>
+            <div>
+              <dt>Chk</dt>
+              <dd>{info.chk}</dd>
+            </div>
+          </dl>
+          <span className="nova-eq" aria-hidden="true">
+            {EQ.map((k, i) => (
+              <i key={i} style={{ "--k": k }} />
+            ))}
+          </span>
+        </aside>
+
+        <p className="nova-sub">
+          {reduced ? (
+            LINES.join(" ")
+          ) : (
+            <>
+              <span className="nova-sr" aria-live="polite">
+                {live && current >= 0 ? LINES[current] : ""}
+              </span>
+              <span aria-hidden="true">
+                {current >= 0 && (
+                  <span key={current} className="nova-line">
+                    <span className="nova-cap">
+                      NOVA {pad2(current + 1)}/{pad2(LINES.length)}
+                    </span>
+                    {words.map((w, i) => (
+                      <span
+                        key={`${current}-${i}`}
+                        className={`nova-w ${i < wordIdx ? "is-said" : i === wordIdx ? "is-now" : "is-up"}`}
+                      >
+                        {w}{" "}
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </span>
+            </>
+          )}
+        </p>
+
+        <footer className="nova-foot">
+          <ol className="nova-route" aria-label="Delivery progress">
+            {NODES.map((label, i) => (
+              <li
+                key={label}
+                className={stage > i ? "is-done" : stage === i ? "is-now" : ""}
+                title={i > 0 ? STEPS[i - 1] : "Your browser"}
+              >
+                <i />
+                <span>{label}</span>
+              </li>
+            ))}
+          </ol>
+        </footer>
       </div>
       <div ref={holderRef} className="nova-src" aria-hidden="true" />
-      <div className="nova-floor" aria-hidden="true" />
 
-      {/* the title card that lands after the third line */}
+      {/* DELIVERED: the glitch card that lands after the third line */}
       {beat && (
         <>
           <div className="nova-flash" aria-hidden="true" />
-          <div className="nova-streak" aria-hidden="true" />
           <div className="nova-title" aria-hidden="true">
-            <span className="t-glow" />
-            <span className="t-word">Delivered.</span>
+            <span className="t-word" data-text="DELIVERED">
+              DELIVERED
+            </span>
             <span className="t-rule" />
-            <span className="t-sub">Safe in Manu&rsquo;s inbox</span>
+            <span className="t-sub">payload accepted &middot; inbox +1</span>
           </div>
         </>
       )}
 
-      {/* film look */}
-      <div className="nova-grade" aria-hidden="true" />
       <div className="nova-vig" aria-hidden="true" />
-      <div className="nova-grain" aria-hidden="true" />
+      <div className="nova-prog" aria-hidden="true" />
 
-      {/* viewfinder corners */}
-      <i className="nova-vf vf-tl" aria-hidden="true" />
-      <i className="nova-vf vf-tr" aria-hidden="true" />
-      <i className="nova-vf vf-bl" aria-hidden="true" />
-      <i className="nova-vf vf-br" aria-hidden="true" />
-
-      {/* subtitles */}
-      <p className="nova-sub">
-        {reduced ? (
-          LINES.join(" ")
-        ) : (
-          <>
-            <span className="nova-sr" aria-live="polite">
-              {inFilm && current >= 0 ? LINES[current] : ""}
-            </span>
-            <span aria-hidden="true">
-              {current >= 0 && (
-                <span key={current} className="nova-line">
-                  <span className="nova-cap">
-                    {String(current + 1).padStart(2, "0")} /{" "}
-                    {String(LINES.length).padStart(2, "0")}
-                  </span>
-                  {words.map((w, i) => (
-                    <span
-                      key={`${current}-${i}`}
-                      className={`nova-w ${i < wordIdx ? "is-said" : i === wordIdx ? "is-now" : "is-up"}`}
-                    >
-                      {w}{" "}
-                    </span>
-                  ))}
-                </span>
-              )}
-            </span>
-          </>
-        )}
-      </p>
-
-      {needsSound && phase !== "done" && (
-        <button type="button" className="nova-sound">
-          Tap anywhere for sound
-        </button>
-      )}
-
-      {/* the delivery receipt: a ticket that settles in after her last line */}
-      <div className="nova-done">
+      {/* the receipt: a transmission manifest that settles in after her last line */}
+      <section className="nova-done" aria-label="Delivery receipt">
+        <i className="dn-c c1" aria-hidden="true" />
+        <i className="dn-c c2" aria-hidden="true" />
         <div className="done-top">
           <svg className="done-check" viewBox="0 0 48 48" aria-hidden="true">
-            <rect x="4" y="4" width="40" height="40" rx="12" />
+            <rect x="4" y="4" width="40" height="40" rx="10" />
             <path d="M15 25l7 7 12-14" />
           </svg>
           <div className="done-txt">
@@ -535,19 +642,22 @@ export const Nova = ({ onClose, name, message, topic }) => {
               {pass.time} &middot; {pass.id}
             </span>
           </div>
+          <em className="done-stamp">OK</em>
         </div>
-        {(name || topic) && (
-          <dl className="done-meta">
-            <div>
-              <dt>From</dt>
-              <dd>{name || "You"}</dd>
-            </div>
-            <div>
-              <dt>Channel</dt>
-              <dd>{topic || "Direct line"}</dd>
-            </div>
-          </dl>
-        )}
+        <dl className="done-meta">
+          <div>
+            <dt>From</dt>
+            <dd>{name || "You"}</dd>
+          </div>
+          <div>
+            <dt>Channel</dt>
+            <dd>{topic || "Direct line"}</dd>
+          </div>
+          <div>
+            <dt>Chk</dt>
+            <dd>{info.chk}</dd>
+          </div>
+        </dl>
         {message && <blockquote className="done-quote">{message}</blockquote>}
         <div className="done-foot">
           <button
@@ -556,124 +666,82 @@ export const Nova = ({ onClose, name, message, topic }) => {
             onClick={close}
             tabIndex={phase === "done" ? 0 : -1}
           >
-            <span>Thanks, Nova</span>
+            <span>Close channel</span>
           </button>
         </div>
-      </div>
+      </section>
 
-      {/* the letterbox: black bars that part like a curtain. All the controls live in them */}
-      <div className="nova-bar nova-bar-top" aria-hidden="true" />
-      <div className="nova-bar nova-bar-bot" aria-hidden="true" />
+      {needsSound && phase !== "done" && (
+        <button type="button" className="nova-sound">
+          Tap anywhere for sound
+        </button>
+      )}
 
-      <div className="nova-inbox" aria-hidden="true">
-        <svg viewBox="0 0 64 48">
-          <rect x="3" y="3" width="58" height="42" rx="9" />
-          <path d="M6 10l26 21L58 10" />
-        </svg>
-        <b>Manu&rsquo;s inbox</b>
-        <span key={stage >= 3 ? 3 : stage} className="ib-status">
-          {stage < 1
-            ? "Receiving\u2026"
-            : stage === 1
-              ? "Message sent"
-              : stage === 2
-                ? "Informing Manu"
-                : "1 new message"}
-        </span>
-        {stage >= 3 && <em className="ib-badge">1</em>}
-      </div>
-
-      <div className="nova-hud">
-        <span className="hud-rec">
+      {/* top bar: identity, status, uptime and the controls */}
+      <header className="nova-top">
+        <span className="top-brand">
           <i aria-hidden="true" />
-          {phase === "done" ? "CUT" : "REC"}
+          Nova // Uplink
         </span>
-        <span className="hud-tc" ref={tcRef}>
-          01:00:00:00
+        <span className="top-ch" aria-hidden="true">
+          CH {pass.id}
         </span>
-        <span className="hud-cam">Nova</span>
-        <span className="nova-eq" aria-hidden="true">
-          {EQ.map((k, i) => (
-            <i key={i} style={{ "--k": k }} />
-          ))}
+        <span className="top-sp" />
+        <span className="top-st" aria-hidden="true">
+          {status}
         </span>
-      </div>
-
-      <button
-        type="button"
-        className="nova-x"
-        ref={closeBtn}
-        onClick={close}
-        aria-label="Close"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
-
-      <button
-        type="button"
-        className="nova-x nova-mute"
-        onClick={toggleMute}
-        aria-label={muted ? "Unmute Nova" : "Mute Nova"}
-        aria-pressed={muted}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 9v6h4l5 4V5L8 9H4z" />
-          {muted ? (
-            <path d="M17 9l5 6M22 9l-5 6" />
-          ) : (
-            <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
-          )}
-        </svg>
-      </button>
-
-      <div className="nova-foot">
-        <div className="nova-scrub" aria-hidden="true">
-          <i />
-        </div>
-        <ol className="nova-chap" aria-label="Delivery progress">
-          {STEPS.map((label, i) => (
-            <li
-              key={label}
-              className={stage > i ? "is-done" : stage === i ? "is-now" : ""}
-              style={{ left: `${(i + 1) * 25}%` }}
-            >
-              {label}
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      {/* the slate: Manu's inbox, centred on black. An envelope draws itself, a slugline types itself */}
-      {phase === "slate" && !reduced && (
-        <div className="nova-slate" aria-hidden="true">
-          <svg className="slate-mail" viewBox="0 0 64 48">
-            <rect x="2" y="2" width="60" height="44" rx="9" pathLength="1" />
-            <path d="M5 9l27 22L59 9" pathLength="1" />
+        <span className="top-tc" ref={tcRef} aria-hidden="true">
+          T+00:00.0
+        </span>
+        <button
+          type="button"
+          className="nova-x nova-mute"
+          onClick={toggleMute}
+          aria-label={muted ? "Unmute Nova" : "Mute Nova"}
+          aria-pressed={muted}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            {muted ? (
+              <path d="M17 9l5 6M22 9l-5 6" />
+            ) : (
+              <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+            )}
           </svg>
-          <p
-            className="nova-slug"
-            style={{
-              "--n": slug.length,
-              "--ms": `${typeMs}ms`,
-              "--d": `${slugDelay}s`,
-            }}
-          >
-            <span>{slug}</span>
-          </p>
-          <i className="slate-rule" />
-          <p
-            className="nova-act"
-            style={{
-              "--n": action.length,
-              "--ms": `${typeMs}ms`,
-              "--d": `${actDelay}s`,
-            }}
-          >
-            <span>{action}</span>
-          </p>
-          {name && <p className="slate-from">from {name}</p>}
+        </button>
+        <button
+          type="button"
+          className="nova-x"
+          ref={closeBtn}
+          onClick={close}
+          aria-label="Close"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </header>
+
+      {/* boot log: types itself while the first clip loads */}
+      {phase === "slate" && !reduced && (
+        <div className="nova-boot" aria-hidden="true">
+          <div className="boot-box">
+            <i className="boot-ring" />
+            {BOOT.map((line, i) => (
+              <span
+                key={i}
+                className={`boot-l${i === 0 ? " is-head" : ""}`}
+                style={{
+                  "--n": line.length,
+                  "--ms": `${line.length * 22}ms`,
+                  "--d": `${0.35 + i * 0.62}s`,
+                }}
+              >
+                {line}
+              </span>
+            ))}
+            <i className="boot-bar" />
+          </div>
         </div>
       )}
     </div>,
