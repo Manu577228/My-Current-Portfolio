@@ -1,6 +1,26 @@
 /*
- *  PROJECTS — "DECK OS" EDITION
- *  Presentation copy only. Project facts still come from content_option.jsx.
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
  */
 
 export const PORTFOLIO_DECK = {

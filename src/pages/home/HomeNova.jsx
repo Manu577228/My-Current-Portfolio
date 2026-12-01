@@ -25,7 +25,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { PiPlayFill, PiPauseFill, PiX, PiCaretDown } from "react-icons/pi";
+import { AiCaretDown, AiClose, AiPause, AiPlay } from "./AnimatedIcons";
 import NovaTalkingFace from "./NovaTalkingFace";
 import { NAME, AUDIO_SRC, lines } from "./NovaIntro";
 import "./Homenova.css";
@@ -127,7 +127,7 @@ const HomeNova = () => {
   const [status, setStatus] = useState("idle");
   const [caption, setCaption] = useState("");
   const [engine, setEngine] = useState("");
-  // collapsed: the card shrinks to just Nova's face, bottom right
+
   const [collapsed, setCollapsed] = useState(false);
   const [host, setHost] = useState(null);
   const miniRef = useRef(null);
@@ -436,8 +436,7 @@ const HomeNova = () => {
   }
 
   useEffect(() => {
-    // Ancestors of the card use backdrop-filter and containers, which trap
-    // position:fixed. The collapsed bubble is rendered into .hx-root instead.
+
     const d = dockRef.current;
     setHost((d && d.closest(".hx-root")) || document.body);
   }, []);
@@ -470,11 +469,10 @@ const HomeNova = () => {
           ? "Hear Nova again"
           : "Play Nova's introduction";
 
-  const playIcon = status === "playing" ? <PiPauseFill /> : <PiPlayFill />;
+  const playIcon = status === "playing" ? <AiPause /> : <AiPlay />;
 
   return (
     <>
-      {}
       <div
         className={`nh${open && !collapsed ? " expanded" : ""}${
           open && collapsed ? " min" : ""
@@ -499,11 +497,10 @@ const HomeNova = () => {
           <div className="nh-title">Meet Nova</div>
           <div className="nh-actions">
             <span className="nh-play" aria-hidden="true">
-              <PiPlayFill />
+              <AiPlay />
             </span>
           </div>
         </div>
-        {}
         {open && !collapsed && (
           <div
             className={`ns ${status}`}
@@ -552,7 +549,7 @@ const HomeNova = () => {
                   onClick={close}
                   aria-label="Close Nova"
                 >
-                  <PiX />
+                  <AiClose />
                 </button>
               </div>
               <button
@@ -561,7 +558,7 @@ const HomeNova = () => {
                 onClick={() => setCollapsed(true)}
                 aria-label="Collapse Nova"
               >
-                <PiCaretDown />
+                <AiCaretDown />
               </button>
             </div>
           </div>

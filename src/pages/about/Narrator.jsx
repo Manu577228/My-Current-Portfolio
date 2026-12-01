@@ -24,12 +24,7 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import {
-  PiPlayFill,
-  PiPauseFill,
-  PiX,
-  PiCaretDown,
-} from "react-icons/pi";
+import { PiPlayFill, PiPauseFill, PiX, PiCaretDown } from "react-icons/pi";
 import { chapters } from "./Narration";
 import { Nova } from "./Nova";
 import {
@@ -42,6 +37,7 @@ import {
   sentenceCues,
   wordCues,
 } from "./voiceMotion";
+import { analyzeAudio, buildTimeAt, partOffsets } from "./narrationSync";
 import "./narrator.css";
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
@@ -142,6 +138,7 @@ export const Narrator = ({ rootRef }) => {
     sents: [],
     sentCum: [],
     chars: [],
+    tm: null,
     userAt: 0,
     t0: 0,
     dur: 1,
@@ -187,6 +184,7 @@ export const Narrator = ({ rootRef }) => {
     }
     r.analyser = null;
     r.reader = null;
+    r.tm = null;
     r.cues = [];
     r.boundary = false;
     r.uStart = 0;
@@ -251,10 +249,32 @@ export const Narrator = ({ rootRef }) => {
     if (el) el.style.setProperty("--lvl", r.vis.toFixed(3));
 
     if (r.items.length) {
-      const total = (r.cum[r.cum.length - 1] || 1) + r.tail;
-      const at = r.p * total;
-      let i = r.cum.findIndex((c) => c > at);
-      if (i < 0) i = r.items.length - 1;
+      const tm = r.mode === "audio" && r.audio ? r.tm : null;
+      let tt = 0;
+      let i;
+      let at = 0;
+      if (tm) {
+        const c = r.ctx;
+        const lat = c ? (c.outputLatency || 0) + (c.baseLatency || 0) : 0;
+        tt = r.audio.currentTime - lat + 0.03;
+        i = -1;
+        for (let k = 0; k < tm.itemT.length; k++) {
+          if (tt >= tm.itemT[k] - 0.04) i = k;
+          else break;
+        }
+        if (ch.exact) {
+          const last = tm.itemT.length - 1;
+          if (i === last && tt > tm.lastEnd + 0.12) i = -1;
+        } else if (i < 0) {
+          i = 0;
+        }
+      } else {
+        const total = (r.cum[r.cum.length - 1] || 1) + r.tail;
+        at = r.p * total;
+        i = r.cum.findIndex((c) => c > at);
+        if (i < 0) i = r.items.length - 1;
+      }
+
       if (i !== r.spot) {
         if (r.items[r.spot]) {
           r.items[r.spot]
@@ -264,7 +284,7 @@ export const Narrator = ({ rootRef }) => {
         r.spot = i;
         r.wk = -1;
         r.items.forEach((n, k) => n.classList.toggle("speaking", k === i));
-        if (ch.follow && Date.now() - r.userAt > 4000) {
+        if (i >= 0 && ch.follow && Date.now() - r.userAt > 4000) {
           r.items[i].scrollIntoView({
             behavior: reduced() ? "auto" : "smooth",
             block: "center",
@@ -272,16 +292,26 @@ export const Narrator = ({ rootRef }) => {
         }
       }
 
-      if (ch.words) {
+      if (ch.words && i >= 0) {
         const item = r.items[i];
-        const from = i ? r.cum[i - 1] : ch.lead || 0;
-        const span = Math.max(1, r.cum[i] - from);
         const words =
           item._rw || (item._rw = [...item.querySelectorAll(".rw")]);
-        const k = Math.min(
-          words.length - 1,
-          Math.floor(clamp((at - from) / span) * words.length),
-        );
+        let k;
+        if (tm && tm.wordT[i]) {
+          const wt = tm.wordT[i];
+          k = 0;
+          for (let j = 0; j < wt.length; j++) {
+            if (tt >= wt[j] - 0.02) k = j;
+            else break;
+          }
+        } else {
+          const from = i ? r.cum[i - 1] : ch.lead || 0;
+          const span = Math.max(1, r.cum[i] - from);
+          k = Math.min(
+            words.length - 1,
+            Math.floor(clamp((at - from) / span) * words.length),
+          );
+        }
         if (k !== r.wk) {
           r.wk = k;
           words.forEach((w, j) => {
@@ -457,12 +487,10 @@ export const Narrator = ({ rootRef }) => {
       r.tail = ch.tail || 0;
 
       if (ch.exact && r.items.length) {
-        /* Place every item at its real position in the spoken sentence.
-           Commas and full stops add a short pause, so they count extra. */
         const PAUSE = 4;
         const txt = ch.text;
         const wt = (off) =>
-          off + PAUSE * ((txt.slice(0, off).match(/[,.;:!?]/g) || []).length);
+          off + PAUSE * (txt.slice(0, off).match(/[,.;:!?]/g) || []).length;
         const starts = [];
         let from = ch.lead || 0;
         r.items.forEach((n) => {
@@ -511,6 +539,7 @@ export const Narrator = ({ rootRef }) => {
           a.pause();
         } catch (e) {}
         R.current.audio = null;
+        R.current.tm = null;
         R.current.analyser = null;
         R.current.reader = null;
         speak(ch, gen, why);
@@ -519,6 +548,35 @@ export const Narrator = ({ rootRef }) => {
       a.addEventListener("ended", () => finish(i, gen));
       a.src = ch.file;
       r.audio = a;
+      r.tm = null;
+      if (r.items.length) {
+        analyzeAudio(ch.file).then((an) => {
+          if (!an || gen !== R.current.gen || R.current.idx !== i) return;
+          const timeAt = buildTimeAt(ch.text, an);
+          const parts =
+            ch.parts ||
+            R.current.items.map((n) =>
+              (n.textContent || "").replace(/\s+/g, " ").trim(),
+            );
+          const offs = partOffsets(ch.text, parts, ch.lead || 0);
+          const itemT = offs.map((o) => timeAt(o));
+          const wordT = R.current.items.map((n, k) => {
+            if (!ch.words) return null;
+            let pos = offs[k];
+            return [...n.querySelectorAll(".rw")].map((w) => {
+              const at = ch.text.indexOf(w.textContent, pos);
+              if (at >= 0) pos = at + w.textContent.length;
+              return timeAt(at >= 0 ? at : pos);
+            });
+          });
+          const lastK = parts.length - 1;
+          R.current.tm = {
+            itemT,
+            wordT,
+            lastEnd: timeAt(offs[lastK] + parts[lastK].length),
+          };
+        });
+      }
       r.mode = "audio";
       setEngine("Nova");
       attachAnalyser(a);

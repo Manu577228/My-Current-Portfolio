@@ -1,8 +1,26 @@
 /*
- *  HOME — "FANTASTIC" EDITION
- *  Copy and small datasets for the flagship home experience.
- *  Content here is presentation-only; portfolio facts still come from
- *  content_option.jsx and proofData.jsx.
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
  */
 
 export const HOME_DECK = {
@@ -17,16 +35,5 @@ export const HOME_DECK = {
   receiptsTitle: "Receipts, not adjectives.",
   receiptsSub:
     "Six public signals. Hover, tap, or let the counters roll when this board enters view.",
-  capabilitiesCode: "03 / Capabilities",
-  capabilitiesTitle: "The working set.",
-  capabilitiesSub:
-    "Tools I reach for when a product has to survive real traffic and real users.",
   footer: "Designed, developed and continuously rebuilt by Manu Bharadwaj.",
 };
-
-export const HOME_CAPABILITIES = [
-  { label: "Frontend", items: ["React", "Angular", "Next.js", "TypeScript"] },
-  { label: "Backend", items: ["Spring Boot", "Django", "FastAPI", "Node.js"] },
-  { label: "Data", items: ["MySQL", "MS SQL", "MongoDB", "Apache Kafka"] },
-  { label: "Delivery", items: ["AWS EC2", "Jenkins", "GitHub", "DSA"] },
-];

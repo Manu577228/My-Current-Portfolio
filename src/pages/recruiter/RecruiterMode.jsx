@@ -118,8 +118,15 @@ const Ext = ({ href, className, children }) => (
     <NewTab />
   </a>
 );
-const Ico = ({ I, c, big }) => (
-  <span className={`rm-ico${big ? " is-big" : ""}`} style={{ "--c": c }} aria-hidden="true">
+const MOTION = new Map([
+  [PiTrophy, "hop"], [PiCode, "blink"], [PiYoutubeLogo, "pulse"], [PiGauge, "swing"],
+  [PiCube, "spin"], [PiLightning, "zap"], [PiRocketLaunch, "lift"], [PiFlowArrow, "slide"],
+  [PiBuildings, "rise"], [PiUsersThree, "pulse"], [PiLockKey, "swing"], [PiTreeStructure, "hop"],
+  [PiBrowsers, "slide"], [PiCpu, "blink"], [PiSparkle, "spin"], [PiGithubLogo, "hop"],
+  [PiLinkedinLogo, "pulse"], [PiEnvelopeSimple, "lift"],
+]);
+const Ico = ({ I, big }) => (
+  <span className={`rm-ico m-${MOTION.get(I) || "float"}${big ? " is-big" : ""}`} aria-hidden="true">
     <I />
   </span>
 );
@@ -143,7 +150,7 @@ const Thumb = ({ src }) => {
     </span>
   );
 };
-const VIZ_COL = ["#14b8a6", "#e0b886", "#c9956a", "#5eead4", "#f3e6c4"];
+const VIZ_COL = ["#5eead4", "#e8c08a", "#c9956a", "#2dd4bf", "#f3e6c4"];
 const ProofViz = ({ v, id }) => {
   if (!v) return null;
   const arc = v.type === "arc";
@@ -176,7 +183,7 @@ const ProofViz = ({ v, id }) => {
           <defs>
             <linearGradient id={`vg${id}`} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#5eead4" />
-              <stop offset="55%" stopColor="#f3e6c4" />
+              <stop offset="55%" stopColor="#e8c08a" />
               <stop offset="100%" stopColor="#c9956a" />
             </linearGradient>
           </defs>
@@ -384,6 +391,20 @@ export const RecruiterMode = () => {
     return () => io.disconnect();
   }, [prefs.calm]);
   useEffect(() => { if (h1.current) h1.current.focus({ preventScroll: true }); }, []);
+  useEffect(() => {
+    const el = root.current;
+    const bar = el && el.querySelector(".rm-top");
+    if (!bar) return undefined;
+    const measure = () => el.style.setProperty("--toph", `${bar.offsetHeight}px`);
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", measure);
+      return () => window.removeEventListener("resize", measure);
+    }
+    const ro = new ResizeObserver(measure);
+    ro.observe(bar);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {} }, [prefs]);
   useEffect(() => {
     const html = document.documentElement;
@@ -582,23 +603,13 @@ export const RecruiterMode = () => {
         <div className="rm-bg" aria-hidden="true" />
         <div className="rm-prog" aria-hidden="true"><i /></div>
         <div className="rm-wrap">
-          <div className="rm-eyebrow" aria-hidden="true"><b>{SIGNAL.code}</b><i /><span>{SIGNAL.edition}</span></div>
-          <div className="rm-tick" aria-hidden="true">
-            <div>
-              {[0, 1].map((k) => (
-                <ul key={k}>
-                  {STATS.map((s) => <li key={s.label}><i /><b>{s.value}</b>{s.label}</li>)}
-                </ul>
-              ))}
-            </div>
-          </div>
           <nav className="rm-top rm-panel" aria-label="Page tools">
             <span className="rm-brand" aria-hidden="true">MB<span>.</span></span>
             <Link to="/" className="rm-back"><PiArrowLeft aria-hidden="true" />Main site</Link>
             <span className="rm-tag">Recruiter dashboard</span>
             <div className="rm-tools">
               <button type="button" className="rm-link" onClick={() => setPalette(true)} aria-haspopup="dialog">
-                <PiMagnifyingGlass aria-hidden="true" />Jump to anything
+                <PiMagnifyingGlass aria-hidden="true" />Search
                 <kbd aria-hidden="true">Ctrl K</kbd>
               </button>
               <button type="button" className="rm-link" onClick={() => set({ light: !prefs.light }, `${prefs.light ? "Dark" : "Light"} theme on.`)}>
@@ -643,12 +654,12 @@ export const RecruiterMode = () => {
               <small>{SIGNAL.response}</small>
             </article>
             <article className="rm-panel rm-widget">
-              <div className="rm-widget-h"><PiSparkle aria-hidden="true" /><span>Focus</span></div>
+              <div className="rm-widget-h"><PiSparkle aria-hidden="true" /><span>Works best in</span></div>
               <b>{SIGNAL.focus}</b>
               <small>{SIGNAL.stack}</small>
             </article>
             <article className="rm-panel rm-widget is-wide">
-              <div className="rm-widget-h"><PiListChecks aria-hidden="true" /><span>Signal log</span></div>
+              <div className="rm-widget-h"><PiListChecks aria-hidden="true" /><span>Latest</span></div>
               <ul className="rm-log">
                 {SIGNAL.log.map((l) => (
                   <li key={l.time + l.text} data-tone={l.tone}>
@@ -657,20 +668,8 @@ export const RecruiterMode = () => {
                 ))}
               </ul>
             </article>
-            <article className="rm-panel rm-widget is-wide">
-              <div className="rm-widget-h"><PiGauge aria-hidden="true" /><span>Coverage</span></div>
-              <ul className="rm-cov">
-                {SIGNAL.coverage.map((c) => (
-                  <li key={c.label}>
-                    <span>{c.label}</span>
-                    <div className="rm-cov-bar"><i style={{ width: `${c.value}%` }} /></div>
-                    <b>{c.value}%</b>
-                  </li>
-                ))}
-              </ul>
-            </article>
             <article className="rm-panel rm-widget is-wide rm-widget-act">
-              <div className="rm-widget-h"><PiCommand aria-hidden="true" /><span>Quick actions</span></div>
+              <div className="rm-widget-h"><PiCommand aria-hidden="true" /><span>Take action</span></div>
               <div className="rm-row">
                 <a className="rm-btn is-solid" href={RESUME_SRC} download={RESUME_FILENAME}><PiDownloadSimple aria-hidden="true" />Résumé</a>
                 {R.email && <a className="rm-btn" href={`mailto:${R.email}`}><PiEnvelopeSimple aria-hidden="true" />Email</a>}

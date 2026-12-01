@@ -142,8 +142,10 @@ export default function SkillOrb({ items }) {
         const ty = atan2(-x, z);
         const z1 = -x * sin(ty) + z * cos(ty);
         const tp = clamp(atan2(y, z1), -1.2, 1.2);
-        s.yaw += wrap(ty - s.yaw) * 0.075;
-        s.pitch += (tp - s.pitch) * 0.075;
+
+        const ease = now < s.focusUntil ? 0.075 : 0.16;
+        s.yaw += wrap(ty - s.yaw) * ease;
+        s.pitch += (tp - s.pitch) * ease;
         s.vy = 0;
         s.vp = 0;
       } else if (!s.drag) {
@@ -174,7 +176,11 @@ export default function SkillOrb({ items }) {
         const d = (z2 + 1) / 2;
         const sc = 0.6 + 0.55 * d;
         t.style.transform = `translate(-50%, -50%) translate(${(x1 * RX).toFixed(1)}px, ${(y2 * R).toFixed(1)}px) scale(${sc.toFixed(3)})`;
-        t.style.opacity = (0.16 + 0.84 * Math.pow(d, 1.25)).toFixed(3);
+        const said = t.classList.contains("speaking");
+        t.style.opacity = Math.max(
+          0.16 + 0.84 * Math.pow(d, 1.25),
+          said ? 0.9 : 0,
+        ).toFixed(3);
         t.style.zIndex = String(round(d * 100));
         t.style.pointerEvents = d < 0.3 ? "none" : "auto";
         t.classList.toggle("front", d > 0.92);

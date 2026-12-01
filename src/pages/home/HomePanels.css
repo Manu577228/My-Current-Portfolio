@@ -34,7 +34,8 @@
   --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   position: fixed;
   inset: 0;
-  z-index: 9998;
+
+  z-index: 2147483000;
   display: grid;
   place-items: center;
   padding: var(--gap);
@@ -187,6 +188,8 @@
 
 .hp-x {
   position: absolute;
+  z-index: 20;
+  pointer-events: auto;
   top: clamp(0.8rem, 2.4vw, 1.1rem);
   right: clamp(0.8rem, 2.4vw, 1.1rem);
   display: grid;

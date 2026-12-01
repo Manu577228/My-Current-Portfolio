@@ -82,14 +82,11 @@ function dropCurtain() {
   );
 }
 
-const TITLES = ["One developer", "Every layer of the stack", "No limits"];
-const SCENES = [
-  "01 / 03 · Access",
-  "02 / 03 · The stack",
-  "03 / 03 · The reveal",
-];
+const SCENE_NAMES = ["Access", "The stack", "The reveal"];
+const NODES = ["Boot", "Stack", "Identity", "Ready"];
+const EQ = [0.55, 0.9, 0.7, 1, 0.6, 0.85, 0.5, 0.95, 0.65];
+const pad2 = (n) => String(n).padStart(2, "0");
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const smooth = (t) => t * t * (3 - 2 * t);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 const Loader = ({
@@ -108,6 +105,8 @@ const Loader = ({
   const [inFinale, setInFinale] = useState(false);
   const [scene, setScene] = useState(-1);
   const digitRefs = useRef([]);
+  const rootRef = useRef(null);
+  const tcRef = useRef(null);
   const entered = useRef(false);
   const exitTimer = useRef(null);
   const pRef = useRef(0);
@@ -196,9 +195,27 @@ const Loader = ({
     let lastN = -1;
     let lastStage = -1;
     let lastScene = -1;
+    let lastAmp = -1;
+    let lastTc = "";
 
     const tick = (now) => {
       raf = requestAnimationFrame(tick);
+      const root = rootRef.current;
+      if (root) {
+        const av = shared.amp || 0;
+        if (Math.abs(av - lastAmp) > 0.012) {
+          lastAmp = av;
+          root.style.setProperty("--amp", av.toFixed(2));
+        }
+        if (tcRef.current) {
+          const sec = Math.max(0, (now - start) / 1000);
+          const str = `T+${pad2(Math.floor(sec / 60))}:${pad2(Math.floor(sec) % 60)}.${Math.floor((sec * 10) % 10)}`;
+          if (str !== lastTc) {
+            lastTc = str;
+            tcRef.current.textContent = str;
+          }
+        }
+      }
       const dt = Math.min(now - prev, 100);
       prev = now;
 
@@ -254,7 +271,6 @@ const Loader = ({
   }, [duration, finale, started]);
 
   const ready = stage === 3;
-  const titleIdx = inFinale ? -1 : scene;
 
   useEffect(() => {
     if (!ready) return undefined;
@@ -296,118 +312,179 @@ const Loader = ({
     LOGS.length - 1,
     Math.floor((progress / 100) * LOGS.length),
   );
+  const shown = ready ? LOGS.length : idx + 1;
+  const logFrom = Math.max(0, shown - 6);
+  const logLines = LOGS.slice(logFrom, shown);
+  const routeNow = ready ? 3 : inFinale ? 2 : Math.max(0, scene);
+  const pill = ready
+    ? "Ready"
+    : inFinale
+      ? "Identity"
+      : SCENE_NAMES[scene] || "Booting";
 
   return (
     <div
+      ref={rootRef}
       className={`loader-container ld ${ready ? "is-ready" : ""} ${leaving ? "is-leaving" : ""}`}
       aria-label={`Loading ${name}`}
-      data-scene={scene >= 0 ? scene : undefined}
     >
       {started && (
         <BrightFace
           pRef={pRef}
           ampRef={ampRef.current}
           name={name}
-          scene={scene}
+          status={inFinale ? "Verified" : "Transmitting"}
         />
       )}
 
       {started && (
         <>
+          <div className="ld-bg" aria-hidden="true" />
+          <div className="ld-sweep" aria-hidden="true" />
           <div className="ld-vig" aria-hidden="true" />
-          {!inFinale && scene >= 0 && (
-            <div key={scene} className="ld-cut" aria-hidden="true" />
-          )}
-          <div className="ld-flare" aria-hidden="true" />
-          <div className="ld-grain" aria-hidden="true" />
-          <div className="ld-letter is-top" aria-hidden="true" />
-          <div className="ld-letter is-bottom" aria-hidden="true" />
-          <div className="ld-frame" aria-hidden="true" />
-          <div className="ld-hud" aria-hidden="true">
-            <span className="ld-hud-l">
-              <i className="ld-rec" />
-              Portfolio · Full-stack engineer
-            </span>
-            <span className="ld-hud-r">
-              {inFinale ? "Identity" : SCENES[scene] || "Booting"}
-            </span>
-          </div>
-          {!inFinale && titleIdx >= 0 && (
-            <p key={titleIdx} className="ld-title" aria-hidden="true">
-              {TITLES[titleIdx]}
+
+          <aside className="ld-log" aria-hidden="true">
+            <p className="pn-h">
+              <i /> System log
             </p>
-          )}
-        </>
-      )}
+            <ul>
+              {logLines.map((l, i) => {
+                const n = logFrom + i;
+                const last = n === shown - 1 && !ready;
+                return (
+                  <li key={n}>
+                    <span className="lg-i">{pad2(n + 1)}</span>
+                    <span className="lg-t">{l}</span>
+                    <i className="lg-d" />
+                    <span className="lg-v">{last ? ".." : "ok"}</span>
+                  </li>
+                );
+              })}
+              <li className="lg-cur">
+                <span className="lg-i">&gt;</span>
+                <span className="lg-caret" />
+              </li>
+            </ul>
+          </aside>
 
-      {started && (
-        <footer
-          className="ld-console"
-          role="status"
-          aria-label="Loading progress"
-        >
-          {gateGone && !ready && !leaving && (
-            <button
-              type="button"
-              className="ld-skip"
-              onClick={skip}
-              aria-label="Skip the intro and go to the home screen"
-            >
-              Skip intro
-              <svg
-                viewBox="0 0 24 24"
-                width="14"
-                height="14"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 5 7 7-7 7" />
-                <path d="m13 5 7 7-7 7" />
-              </svg>
-            </button>
-          )}
-
-          <div
-            className="counter"
-            role="img"
-            aria-label={`${progress} percent`}
-          >
-            <div className="odo" aria-hidden="true">
-              {[0, 1, 2].map((i) => (
-                <span className="odo-col" key={i}>
-                  <span
-                    className="odo-strip"
-                    ref={(el) => (digitRefs.current[i] = el)}
-                  >
-                    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => (
-                      <b key={d}>{d}</b>
-                    ))}
+          <aside className="ld-pay" aria-hidden="true">
+            <p className="pn-h">
+              <i /> Identity
+            </p>
+            <div className="counter">
+              <div className="odo">
+                {[0, 1, 2].map((i) => (
+                  <span className="odo-col" key={i}>
+                    <span
+                      className="odo-strip"
+                      ref={(el) => (digitRefs.current[i] = el)}
+                    >
+                      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => (
+                        <b key={d}>{d}</b>
+                      ))}
+                    </span>
                   </span>
-                </span>
+                ))}
+              </div>
+              <small>%</small>
+            </div>
+            <dl>
+              <div>
+                <dt>Name</dt>
+                <dd>{name}</dd>
+              </div>
+              <div>
+                <dt>Role</dt>
+                <dd>Full-stack engineer</dd>
+              </div>
+              <div>
+                <dt>Session</dt>
+                <dd>guest</dd>
+              </div>
+              <div>
+                <dt>Chk</dt>
+                <dd>0x9F3A21</dd>
+              </div>
+            </dl>
+            <span className="ld-eq" aria-hidden="true">
+              {EQ.map((k, i) => (
+                <i key={i} style={{ "--k": k }} />
               ))}
-            </div>
-            <small>%</small>
-          </div>
+            </span>
+          </aside>
 
-          <div className="ld-mid">
-            <p className="ld-ticker">
-              <span className="ld-dim">{ready ? "[ ok ]" : "[ .. ]"}</span>
-              <span className={ready ? "" : "ld-active"}>
-                {ready ? "open session as guest" : LOGS[idx]}
-              </span>
-            </p>
-            <div className="ld-bar" aria-hidden="true">
-              <i style={{ width: `${progress}%` }} />
-            </div>
+          <header className="ld-top">
+            <span className="top-brand">
+              <i aria-hidden="true" />
+              Portfolio // Boot
+            </span>
+            <span className="top-ch" aria-hidden="true">
+              CH NV-0001
+            </span>
+            <span className="top-sp" />
+            <span className="top-pc" aria-hidden="true">
+              {progress}%
+            </span>
+            <span className="top-st" aria-hidden="true">
+              {pill}
+            </span>
+            <span className="top-tc" ref={tcRef} aria-hidden="true">
+              T+00:00.0
+            </span>
+            {gateGone && !ready && !leaving && (
+              <button
+                type="button"
+                className="ld-skip"
+                onClick={skip}
+                aria-label="Skip the intro and go to the home screen"
+              >
+                Skip intro
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 5 7 7-7 7" />
+                  <path d="m13 5 7 7-7 7" />
+                </svg>
+              </button>
+            )}
+          </header>
+
+          <footer
+            className="ld-foot"
+            role="status"
+            aria-label={`Loading progress ${progress} percent`}
+          >
             <span key={stage} className="ld-status">
               {STATUS[stage]}
             </span>
-          </div>
-        </footer>
+            <ol className="ld-route" aria-hidden="true">
+              {NODES.map((label, i) => (
+                <li
+                  key={label}
+                  className={
+                    routeNow > i ? "is-done" : routeNow === i ? "is-now" : ""
+                  }
+                >
+                  <i />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ol>
+          </footer>
+          <div
+            className="ld-prog"
+            aria-hidden="true"
+            style={{ transform: `scaleX(${progress / 100})` }}
+          />
+        </>
       )}
 
       {!gateGone && (

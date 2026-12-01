@@ -278,3 +278,87 @@
     transform: none;
   }
 }
+
+
+/* ==========================================================
+   UPLINK EDITION: captions sit above the route tracker,
+   in the same mono type as the rest of the terminal.
+   ========================================================== */
+.as {
+  z-index: 3;
+  bottom: calc(6.4rem + env(safe-area-inset-bottom, 0px));
+  gap: 0.5rem;
+  padding: 0 max(1rem, 3vw);
+  background: none;
+  font-family: var(--mono, ui-monospace, Menlo, Consolas, monospace);
+}
+.as-name {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: rgb(var(--clay, 214, 140, 70));
+}
+.as-dim {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 251, 246, 0.6);
+}
+.as-live {
+  background: rgb(var(--mint, 79, 227, 200));
+  box-shadow:
+    0 0 0 calc(var(--amp) * 7px) rgba(79, 227, 200, 0.22),
+    0 0 10px rgba(79, 227, 200, 0.8);
+}
+.as-text {
+  max-width: min(50rem, 92vw);
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.55;
+  text-shadow: none;
+}
+.as-w.is-now {
+  color: rgb(var(--mint, 79, 227, 200));
+  text-shadow: 0 0 14px rgba(79, 227, 200, 0.7);
+}
+.as-btn {
+  border-color: rgba(79, 227, 200, 0.5);
+  background: rgba(2, 8, 10, 0.6);
+  color: rgb(var(--mint, 79, 227, 200));
+}
+.as-btn:hover {
+  background: rgb(var(--mint, 79, 227, 200));
+  color: #02130f;
+}
+.as-sound {
+  background: rgba(2, 8, 10, 0.85);
+  border: 1px solid rgba(79, 227, 200, 0.5);
+  color: rgb(var(--mint, 79, 227, 200));
+  font-family: inherit;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.as-wv {
+  display: none;
+}
+@media (max-width: 860px) {
+  .as {
+    bottom: calc(5.6rem + env(safe-area-inset-bottom, 0px));
+    padding: 0 1rem;
+  }
+  .as-text {
+    font-size: 0.95rem;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .as {
+    left: 0;
+    right: 0;
+    width: auto;
+    bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px));
+    padding: 0 1rem;
+  }
+  .as-text {
+    font-size: 0.85rem;
+  }
+}

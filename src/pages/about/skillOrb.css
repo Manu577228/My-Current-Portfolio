@@ -139,10 +139,6 @@
   }
 }
 
-/* ---------- PROFILE OS integration ----------
- * The field stays a dark instrument panel in both themes. Tags borrow the
- * same teal/mint/clay signals as the rest of the dashboard. No JS hooks move.
- */
 .ab-root.ab-warm .orb-field {
   --orb-ink: #f2f7f4;
   --orb-muted: rgba(242, 247, 244, 0.66);

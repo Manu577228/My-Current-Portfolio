@@ -1,11 +1,35 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { PiHandWaving, PiArrowRight, PiIdentificationCard } from "react-icons/pi";
+import { AiArrowRight, AiId, AiWave } from "./AnimatedIcons";
 import "./RecruiterBeacon.css";
 
 const pick = (cs, name, fallback) => cs.getPropertyValue(name).trim() || fallback;
 
-// Is the page background dark or light? Drives the neumorphic shadows.
 const toneOf = (color) => {
   const probe = document.createElement("i");
   probe.style.color = color;
@@ -20,7 +44,6 @@ const RecruiterBeacon = ({ to = "/recruiter" }) => {
   const ref = useRef(null);
   const [tone, setTone] = useState("dark");
 
-  // Reads the page's paper colour so the neumorphic shadows suit dark and light themes.
   useEffect(() => {
     const read = () => {
       if (!ref.current) return;
@@ -52,7 +75,7 @@ const RecruiterBeacon = ({ to = "/recruiter" }) => {
         <span className="rb-glass">
           <span className="rb-lead">
             <span className="rb-wave" aria-hidden="true">
-              <PiHandWaving />
+              <AiWave />
             </span>
             <span className="rb-copy">
               <small>Hiring?</small>
@@ -61,10 +84,10 @@ const RecruiterBeacon = ({ to = "/recruiter" }) => {
           </span>
 
           <span className="rb-btn">
-            <PiIdentificationCard aria-hidden="true" className="rb-btn-i" />
+            <AiId aria-hidden="true" className="rb-btn-i" />
             <span className="rb-btn-t">Recruiter Mode</span>
             <span className="rb-btn-go" aria-hidden="true">
-              <PiArrowRight />
+              <AiArrowRight />
             </span>
           </span>
         </span>

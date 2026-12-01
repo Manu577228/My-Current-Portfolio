@@ -31,15 +31,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import {
-  PiX,
-  PiCopy,
-  PiCheck,
-  PiDownloadSimple,
-  PiDeviceMobile,
-  PiFilePdf,
-  PiArrowUpRight,
-} from "react-icons/pi";
+import { AiArrowUpRight, AiCheck, AiClose, AiCopy, AiDownload, AiPdf, AiPhone } from "./AnimatedIcons";
 import {
   UPI_ID,
   UPI_NAME,
@@ -247,7 +239,7 @@ export const SupportTicket = ({ onClose, showTitle = true }) => {
           aria-label="Close"
           data-autofocus
         >
-          <PiX />
+          <AiClose />
         </button>
       )}
 
@@ -294,17 +286,15 @@ export const SupportTicket = ({ onClose, showTitle = true }) => {
         </div>
         <button type="button" className="hp-btn is-solid" onClick={copy}>
           {copied ? (
-            <PiCheck aria-hidden="true" />
+            <AiCheck aria-hidden="true" />
           ) : (
-            <PiCopy aria-hidden="true" />
+            <AiCopy aria-hidden="true" />
           )}
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
-
-      {}
       <a className="hp-btn hp-pay" href={payHref}>
-        <PiDeviceMobile aria-hidden="true" />
+        <AiPhone aria-hidden="true" />
         Pay with a UPI app
       </a>
 
@@ -324,7 +314,7 @@ export const SupportTicket = ({ onClose, showTitle = true }) => {
           rel="noopener noreferrer"
         >
           <span>Open</span>
-          <PiArrowUpRight aria-hidden="true" />
+          <AiArrowUpRight aria-hidden="true" />
         </a>
       </div>
     </>
@@ -394,7 +384,7 @@ export const HirePanel = ({
                 download={RESUME_FILENAME}
                 data-autofocus
               >
-                <PiDownloadSimple aria-hidden="true" />
+                <AiDownload aria-hidden="true" />
                 Download
               </a>
               <button
@@ -403,7 +393,7 @@ export const HirePanel = ({
                 onClick={close}
                 aria-label="Close"
               >
-                <PiX />
+                <AiClose />
               </button>
             </div>
           </header>
@@ -436,7 +426,7 @@ export const HirePanel = ({
             </div>
           ) : (
             <div className="hp-fb">
-              <PiFilePdf aria-hidden="true" />
+              <AiPdf aria-hidden="true" />
               <p>
                 The preview could not load on this device. Tap <b>Download</b>{" "}
                 to get my resume as a PDF.

@@ -31,7 +31,7 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { PiShuffle, PiSkipForward, PiSpeakerHigh } from "react-icons/pi";
+import { AiShuffle, AiSkip, AiSpeaker } from "./AnimatedIcons";
 import "./puzzle.css";
 
 const STORAGE_KEY = "hx-portrait-unlocked";
@@ -357,7 +357,7 @@ const IntroStage = ({
                 className="hx-intro-btn is-solid"
                 onClick={start}
               >
-                <PiSpeakerHigh aria-hidden="true" />
+                <AiSpeaker aria-hidden="true" />
                 Tap to hear me
               </button>
             )}
@@ -367,7 +367,7 @@ const IntroStage = ({
               onClick={() => finish("skip")}
               autoFocus
             >
-              <PiSkipForward aria-hidden="true" />
+              <AiSkip aria-hidden="true" />
               Skip
             </button>
           </div>
@@ -641,7 +641,7 @@ const PortraitGate = ({ src, children, name = "", tagline = "" }) => {
               onClick={() => reset(mode)}
               disabled={won}
             >
-              <PiShuffle aria-hidden="true" />
+              <AiShuffle aria-hidden="true" />
               Reshuffle
             </button>
           </div>

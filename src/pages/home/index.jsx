@@ -1,51 +1,57 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./style.css";
 import "./HomeCalm.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import Typewriter from "typewriter-effect";
 import {
-  PiArrowRight,
-  PiArrowUp,
-  PiArrowUpRight,
-  PiBriefcase,
-  PiClock,
-  PiHandHeart,
-  PiPaperPlaneTilt,
-  PiSquaresFour,
-  PiUserCircle,
-} from "react-icons/pi";
+  AiArrowRight,
+  AiArrowUp,
+  AiArrowUpRight,
+  AiBolt,
+  AiBriefcase,
+  AiClock,
+  AiHeart,
+  AiKeys,
+  AiLayers,
+  AiProjects,
+  AiRadar,
+  AiSend,
+  AiUser,
+} from "./AnimatedIcons";
 import { introdata, meta } from "../../content_option";
 import { Link } from "react-router-dom";
 import PortraitGate from "./PortraitGate";
 import HomeNova from "./HomeNova";
 import { SupportPanel, HirePanel } from "./HomePanels";
 import RecruiterBeacon from "./RecruiterBeacon";
-import { HOME_CAPABILITIES, HOME_DECK } from "./homeFantasticData";
+import { HOME_DECK } from "./homeFantasticData";
 
 const fullName = meta.title.split("|")[0].trim();
-
-/* Adds items to the first group whose label matches, or creates the group. */
-const mergeItems = (groups, test, items, fallbackLabel) => {
-  const at = groups.findIndex((g) => test.test(g.label));
-  if (at === -1) return [...groups, { label: fallbackLabel, items }];
-  const have = new Set(groups[at].items.map((i) => i.toLowerCase()));
-  const fresh = items.filter((i) => !have.has(i.toLowerCase()));
-  return groups.map((g, i) =>
-    i === at ? { ...g, items: [...g.items, ...fresh] } : g,
-  );
-};
-
-const CAPABILITIES = mergeItems(
-  mergeItems(
-    mergeItems(HOME_CAPABILITIES, /working\s*set/i, ["Redis"], "Working set"),
-    /host|deploy/i,
-    ["Vercel", "Netlify", "Render", "Neon DB"],
-    "Hosting",
-  ),
-  /^(db|data)/i,
-  ["PostgreSQL"],
-  "Database",
-);
 
 const calm = () =>
   typeof window !== "undefined" &&
@@ -56,7 +62,6 @@ const canHover = () =>
   window.matchMedia("(pointer: fine)").matches &&
   !calm();
 
-/* Soft scroll reveal: fades a block in once, the first time it is seen. */
 const Reveal = ({ as: Tag = "div", delay = 0, className = "", children, ...rest }) => {
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
@@ -110,13 +115,12 @@ const Clock = () => {
   }, []);
   return (
     <span className="hx-pill hx-clock hf-clock">
-      <PiClock aria-hidden="true" />
+      <AiClock />
       Your time <b>{now}</b>
     </span>
   );
 };
 
-/* One calm row in the index list. */
 const Door = ({ to, title, note, onOpen, solid, icon }) => {
   const cls = `hc-door${solid ? " hc-door--solid" : ""}`;
   const inner = (
@@ -127,7 +131,7 @@ const Door = ({ to, title, note, onOpen, solid, icon }) => {
       <span className="hc-door-t">{title}</span>
       <span className="hc-door-note">{note}</span>
       <span className="hc-door-a" aria-hidden="true">
-        {onOpen ? <PiArrowUpRight /> : <PiArrowRight />}
+        {onOpen ? <AiArrowUpRight /> : <AiArrowRight />}
       </span>
     </>
   );
@@ -188,7 +192,6 @@ const TiltPortrait = ({ src }) => {
   );
 };
 
-/* Lets each tile's soft light follow the pointer. */
 const trackDoor = (e) => {
   if (!canHover()) return;
   const door = e.target.closest ? e.target.closest(".hc-door") : null;
@@ -198,11 +201,16 @@ const trackDoor = (e) => {
   door.style.setProperty("--my", `${e.clientY - r.top}px`);
 };
 
-const Fact = ({ code, title, text }) => (
+const Fact = ({ icon, code, title, text }) => (
   <article className="hc-fact">
-    <span className="hc-fact-k">{code}</span>
-    <strong>{title}</strong>
-    <small>{text}</small>
+    <span className="hc-fact-i" aria-hidden="true">
+      {icon}
+    </span>
+    <span className="hc-fact-b">
+      <span className="hc-fact-k">{code}</span>
+      <strong>{title}</strong>
+      <small>{text}</small>
+    </span>
   </article>
 );
 
@@ -287,11 +295,10 @@ export const Home = () => {
             />
           </filter>
         </svg>
-
-        {/* slow, breathing light behind everything */}
         <div className="hc-bg" aria-hidden="true">
           <i />
           <i />
+          <b className="hc-stars" />
         </div>
 
         <div className="hc-frame">
@@ -365,38 +372,6 @@ export const Home = () => {
                 </p>
               </div>
 
-              <nav
-                className="hc-doors hc-in"
-                style={{ "--n": 5 }}
-                aria-label="Explore"
-                onPointerMove={trackDoor}
-              >
-                <Door
-                  to="/portfolio"
-                  title="Projects"
-                  note="Things I have built"
-                  icon={<PiSquaresFour />}
-                />
-                <Door
-                  to="/about"
-                  title="About me"
-                  note="Who I am and where I have worked"
-                  icon={<PiUserCircle />}
-                />
-                <Door
-                  title="Hire me"
-                  note="View or download my resume"
-                  icon={<PiBriefcase />}
-                  solid
-                  onOpen={(from) => setPanel({ kind: "hire", from })}
-                />
-                <Door
-                  to="/contact"
-                  title="Contact me"
-                  note="Say hello"
-                  icon={<PiPaperPlaneTilt />}
-                />
-              </nav>
             </main>
 
             <aside className="hc-visual hc-in" style={{ "--n": 3 }} aria-label="Portrait and portrait puzzle">
@@ -410,33 +385,45 @@ export const Home = () => {
             </aside>
           </div>
 
+          <nav
+            className="hc-doors hc-in"
+            style={{ "--n": 5 }}
+            aria-label="Explore"
+            onPointerMove={trackDoor}
+          >
+            <Door
+              to="/portfolio"
+              title="Projects"
+              note="Things I have built"
+              icon={<AiProjects />}
+            />
+            <Door
+              to="/about"
+              title="About me"
+              note="Who I am and where I have worked"
+              icon={<AiUser />}
+            />
+            <Door
+              title="Hire me"
+              note="View or download my resume"
+              icon={<AiBriefcase />}
+              solid
+              onOpen={(from) => setPanel({ kind: "hire", from })}
+            />
+            <Door
+              to="/contact"
+              title="Contact me"
+              note="Say hello"
+              icon={<AiSend />}
+            />
+          </nav>
+
           <Reveal className="hc-facts">
-            <Fact code="Status" title="Open to build" text="Product, platform and frontend work" />
-            <Fact code="Stack" title="React + Spring" text="React, Angular, Java, Python, Django" />
-            <Fact code="Focus" title="Fast by default" text="Indexes before clusters, metrics before myths" />
-            <Fact code="Mode" title="Keyboard ready" text="Puzzle, Nova, panels and reduced motion" />
+            <Fact icon={<AiRadar />} code="Status" title="Open to build" text="Product, platform and frontend work" />
+            <Fact icon={<AiLayers />} code="Stack" title="React + Spring" text="React, Angular, Java, Python, Django" />
+            <Fact icon={<AiBolt />} code="Focus" title="Fast by default" text="Indexes before clusters, metrics before myths" />
+            <Fact icon={<AiKeys />} code="Mode" title="Keyboard ready" text="Puzzle, Nova, panels and reduced motion" />
           </Reveal>
-
-          <Reveal as="section" className="hc-sec" aria-labelledby="hc-cap-title">
-            <div className="hc-sec-head">
-              <span>{HOME_DECK.capabilitiesCode}</span>
-              <h2 id="hc-cap-title">{HOME_DECK.capabilitiesTitle}</h2>
-              <p>{HOME_DECK.capabilitiesSub}</p>
-            </div>
-            <ul className="hc-cap-list">
-              {CAPABILITIES.map((group) => (
-                <li className="hc-cap-row" key={group.label}>
-                  <span className="hc-cap-label">{group.label}</span>
-                  <ul className="hc-cap-items">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
 
           <footer className="hc-footer">
             <Reveal className="hc-foot">
@@ -461,10 +448,10 @@ export const Home = () => {
                 }
                 aria-haspopup="dialog"
               >
-                <PiHandHeart aria-hidden="true" className="hc-support-i" />
+                <AiHeart className="hc-support-i" />
                 <span>Support my work</span>
                 <span className="hc-support-go" aria-hidden="true">
-                  <PiArrowUpRight />
+                  <AiArrowUpRight />
                 </span>
               </button>
             </Reveal>
@@ -473,7 +460,7 @@ export const Home = () => {
               <span>{HOME_DECK.edition}</span>
               <button type="button" className="hc-top-btn" onClick={toTop}>
                 Back to top
-                <PiArrowUp aria-hidden="true" />
+                <AiArrowUp />
               </button>
             </div>
           </footer>

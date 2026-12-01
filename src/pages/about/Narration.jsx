@@ -34,16 +34,15 @@ const joinList = (arr) =>
 
 const story = (dataabout.aboutme || "").replace(/\s*\n\s*/g, " ").trim();
 
-const work =
-  "Here is where he has worked. " +
-  worktimeline
-    .map(
-      (w) =>
-        `${w.jobtitle}${w.where ? `, at ${w.where}` : ""}${
-          w.date ? `, ${w.date}` : ""
-        }.`,
-    )
-    .join(" ");
+const workParts = worktimeline.map(
+  (w) =>
+    `${w.jobtitle}${w.where ? `, at ${w.where}` : ""}${
+      w.date ? `, ${w.date}` : ""
+    }.`,
+);
+const work = "Here is where he has worked. " + workParts.join(" ");
+
+const skillParts = skills.map((s) => String(s.name));
 
 const toolkit =
   `And here is his toolkit: ${joinList(skills.map((s) => s.name))}. ` +
@@ -75,11 +74,12 @@ export const chapters = [
     id: "work",
     label: "Work",
     file: "/audio/about/03-work.mp3",
-    scroll: ".timeline",
-    spot: ".tl-row",
+    scroll: ".wk-list",
+    spot: ".wk-row",
     follow: true,
     lead: "Here is where he has worked. ".length,
     pad: 9,
+    parts: workParts,
     text: work,
   },
   {
@@ -91,6 +91,7 @@ export const chapters = [
     exact: true,
     lead: "And here is his toolkit: ".length,
     pad: 2,
+    parts: skillParts,
     tail: "Go on, push the pebbles around. They always find their way back."
       .length,
     text: toolkit,

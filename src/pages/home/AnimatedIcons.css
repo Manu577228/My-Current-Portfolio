@@ -1,0 +1,292 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
+.ai {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+}
+.ai * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ai-projects .q {
+  animation: ai-pop 3.6s ease-in-out infinite;
+}
+.ai-projects .q2 { animation-delay: 0.25s; }
+.ai-projects .q4 { animation-delay: 0.5s; }
+.ai-projects .q3 { animation-delay: 0.75s; }
+@keyframes ai-pop {
+  0%, 55%, 100% { transform: scale(1) rotate(0); }
+  25% { transform: scale(0.72) rotate(12deg); }
+}
+
+.ai-user .head { animation: ai-bob 3.2s ease-in-out infinite; }
+.ai-user .body { animation: ai-breathe 3.2s ease-in-out infinite; }
+@keyframes ai-bob {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-1.3px); }
+}
+@keyframes ai-breathe {
+  0%, 100% { transform: scaleX(1); }
+  45% { transform: scaleX(1.06); }
+}
+
+.ai-briefcase .handle { animation: ai-lift 3.4s ease-in-out infinite; }
+.ai-briefcase .clasp { animation: ai-flash 3.4s ease-in-out infinite; }
+@keyframes ai-lift {
+  0%, 60%, 100% { transform: translateY(0); }
+  25%, 40% { transform: translateY(-1.8px); }
+}
+@keyframes ai-flash {
+  0%, 60%, 100% { opacity: 1; }
+  30% { opacity: 0.2; }
+}
+
+.ai-send .plane { animation: ai-fly 3.6s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+@keyframes ai-fly {
+  0%, 45%, 100% { transform: translate(0, 0); opacity: 1; }
+  62% { transform: translate(7px, -7px); opacity: 0; }
+  63% { transform: translate(-7px, 7px); opacity: 0; }
+  80% { transform: translate(0, 0); opacity: 1; }
+}
+
+.ai-heart path { animation: ai-beat 2s ease-in-out infinite; }
+@keyframes ai-beat {
+  0%, 40%, 100% { transform: scale(1); }
+  12% { transform: scale(1.2); }
+  24% { transform: scale(0.96); }
+  32% { transform: scale(1.12); }
+}
+
+.ai-arrow-r .mv { animation: ai-nudge-r 2.4s ease-in-out infinite; }
+.ai-arrow-ur .mv { animation: ai-nudge-ur 2.4s ease-in-out infinite; }
+.ai-arrow-u .mv { animation: ai-nudge-u 2.4s ease-in-out infinite; }
+.ai-caret .mv { animation: ai-nudge-d 2.4s ease-in-out infinite; }
+.ai-download .mv { animation: ai-nudge-d 2s ease-in-out infinite; }
+.ai-skip .mv { animation: ai-nudge-r 2.2s ease-in-out infinite; }
+@keyframes ai-nudge-r {
+  0%, 55%, 100% { transform: translateX(0); }
+  25% { transform: translateX(2px); }
+}
+@keyframes ai-nudge-ur {
+  0%, 55%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1.8px, -1.8px); }
+}
+@keyframes ai-nudge-u {
+  0%, 55%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-2px); }
+}
+@keyframes ai-nudge-d {
+  0%, 55%, 100% { transform: translateY(0); }
+  25% { transform: translateY(2px); }
+}
+
+.ai-clock .min,
+.ai-clock .hr {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+.ai-clock .min { animation: ai-turn 6s linear infinite; }
+.ai-clock .hr { animation: ai-turn 72s linear infinite; }
+@keyframes ai-turn {
+  to { transform: rotate(360deg); }
+}
+
+.ai-radar .sweep {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  animation: ai-turn 3.4s linear infinite;
+}
+.ai-radar .blip { animation: ai-blip 3.4s ease-out infinite; }
+@keyframes ai-blip {
+  0%, 40%, 100% { opacity: 0.15; transform: scale(0.8); }
+  55% { opacity: 1; transform: scale(1.6); }
+}
+
+.ai-layers .l1 { animation: ai-l1 3.2s ease-in-out infinite; }
+.ai-layers .l3 { animation: ai-l3 3.2s ease-in-out infinite; }
+@keyframes ai-l1 {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-2.2px); }
+}
+@keyframes ai-l3 {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(2.2px); }
+}
+
+.ai-bolt .zap { animation: ai-zap 2.6s steps(1, end) infinite; }
+@keyframes ai-zap {
+  0%, 60%, 100% { opacity: 1; transform: scale(1); }
+  66% { opacity: 0.35; }
+  72% { opacity: 1; transform: scale(1.12); }
+  78% { opacity: 0.5; }
+  84% { opacity: 1; transform: scale(1); }
+}
+
+.ai-keys .k { animation: ai-key 2.4s ease-in-out infinite; }
+.ai-keys .k2 { animation-delay: 0.2s; }
+.ai-keys .k3 { animation-delay: 0.4s; }
+.ai-keys .k4 { animation-delay: 0.6s; }
+.ai-keys .space { animation: ai-press 2.4s ease-in-out 0.9s infinite; }
+@keyframes ai-key {
+  0%, 30%, 100% { opacity: 1; transform: translateY(0); }
+  12% { opacity: 0.3; transform: translateY(0.8px); }
+}
+@keyframes ai-press {
+  0%, 30%, 100% { transform: translateY(0); }
+  12% { transform: translateY(0.9px); }
+}
+
+.ai-code .lt { animation: ai-lt 3s ease-in-out infinite; }
+.ai-code .rt { animation: ai-rt 3s ease-in-out infinite; }
+.ai-code .sl { animation: ai-flash 3s ease-in-out infinite; }
+@keyframes ai-lt {
+  0%, 55%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-1.4px); }
+}
+@keyframes ai-rt {
+  0%, 55%, 100% { transform: translateX(0); }
+  25% { transform: translateX(1.4px); }
+}
+
+.ai-db .d3 { animation: ai-flash 3s ease-in-out 0.6s infinite; }
+
+.ai-spark path { animation: ai-twinkle 2.8s ease-in-out infinite; }
+@keyframes ai-twinkle {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50% { transform: scale(0.8) rotate(45deg); }
+}
+
+.ai-id .ln,
+.ai-pdf .ln {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.ai-id .ln1,
+.ai-pdf .ln1 { animation: ai-write 3.6s ease-in-out infinite; }
+.ai-id .ln2,
+.ai-pdf .ln2 { animation: ai-write 3.6s ease-in-out 0.35s infinite; }
+@keyframes ai-write {
+  0% { opacity: 0; transform: scaleX(0.1); }
+  25%, 85% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+.ai-id .ln,
+.ai-pdf .ln { transform-origin: left center; }
+
+.ai-close { animation: ai-spin-hint 5s ease-in-out infinite; }
+@keyframes ai-spin-hint {
+  0%, 80%, 100% { transform: rotate(0); }
+  90% { transform: rotate(90deg); }
+}
+
+.ai-copy .front { animation: ai-slide 3s ease-in-out infinite; }
+@keyframes ai-slide {
+  0%, 60%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-1.6px, -1.6px); }
+}
+
+.ai-check .tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: ai-draw 0.45s ease-out both;
+}
+@keyframes ai-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.ai-phone .dev { animation: ai-buzz 3.6s ease-in-out infinite; }
+@keyframes ai-buzz {
+  0%, 70%, 100% { transform: rotate(0); }
+  74% { transform: rotate(-6deg); }
+  78% { transform: rotate(6deg); }
+  82% { transform: rotate(-5deg); }
+  86% { transform: rotate(4deg); }
+  90% { transform: rotate(0); }
+}
+
+.ai-play .tri { animation: ai-throb 2.4s ease-in-out infinite; }
+.ai-pause .b1 { animation: ai-bar 1.6s ease-in-out infinite; }
+.ai-pause .b2 { animation: ai-bar 1.6s ease-in-out 0.4s infinite; }
+@keyframes ai-throb {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.88); }
+}
+@keyframes ai-bar {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.72); }
+}
+
+.ai-speaker .w1 { animation: ai-wave 2s ease-in-out infinite; }
+.ai-speaker .w2 { animation: ai-wave 2s ease-in-out 0.3s infinite; }
+@keyframes ai-wave {
+  0%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+.ai-shuffle .flow {
+  stroke-dasharray: 4 3;
+  animation: ai-flow 1.4s linear infinite;
+}
+@keyframes ai-flow {
+  to { stroke-dashoffset: -14; }
+}
+
+.ai-wave .hand {
+  transform-origin: 50% 100%;
+  animation: ai-hand 2.6s ease-in-out infinite;
+}
+.ai-wave .arc { animation: ai-wave 2.6s ease-in-out infinite; }
+.ai-wave .a2 { animation-delay: 0.3s; }
+@keyframes ai-hand {
+  0%, 60%, 100% { transform: rotate(0); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-9deg); }
+  30% { transform: rotate(12deg); }
+  40% { transform: rotate(-5deg); }
+}
+
+.ai-trophy .shine { animation: ai-flash 2.8s ease-in-out infinite; }
+
+.ai-function .x { animation: ai-spin-hint 4s ease-in-out infinite; }
+
+.ai-tree .n { animation: ai-throb 2.8s ease-in-out infinite; }
+.ai-tree .n2 { animation-delay: 0.35s; }
+.ai-tree .n3 { animation-delay: 0.7s; }
+
+.ai-youtube .tri { animation: ai-throb 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ai,
+  .ai * {
+    animation: none !important;
+  }
+}

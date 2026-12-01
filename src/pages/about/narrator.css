@@ -64,21 +64,21 @@
     translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.ab-root .About-header .tl-row.speaking::before {
+.ab-root .About-header .wk-row.speaking::before {
   opacity: 1;
   transform: scale(1);
 }
 
-.ab-root .About-header .tl-row.speaking .tl-title {
+.ab-root .About-header .wk-row.speaking .wk-title {
   transform: translateX(0.8rem);
 }
 
-.ab-root .About-header .tl-row.speaking .tl-date,
-.ab-root .About-header .tl-row.speaking .tl-where {
+.ab-root .About-header .wk-row.speaking .wk-date,
+.ab-root .About-header .wk-row.speaking .wk-where {
   opacity: 1;
 }
 
-.ab-root.narrating .About-header .timeline .tl-row:not(.speaking) > span {
+.ab-root.narrating .About-header .wk-list .wk-row:not(.speaking) > span {
   opacity: 0.28;
 }
 
@@ -1198,10 +1198,6 @@
   }
 }
 
-/* ---------- PROFILE OS integration ----------
- * The dock and chapter sheet now use the same theme variables as the
- * dashboard. Light/dark values come from style.css, so no JS hook changes.
- */
 .ab-root.ab-warm .nv-dock {
   --nv-fill-a: var(--pd-glass-strong);
   --nv-fill-b: var(--pd-glass);
@@ -1367,10 +1363,6 @@
   }
 }
 
-/* ---------- Collapsed Nova ----------
- * Collapse button shrinks the dock to just Nova's face, bottom right.
- * Tap the face to expand. Narration keeps running while collapsed.
- */
 .nv-dock .nv-collapse {
   display: grid;
   place-items: center;
@@ -1448,7 +1440,6 @@
   }
 }
 
-/* Collapse chevron sits at the far end of the dock; dock is wider to fit it */
 .ab-root.ab-warm .nv-dock.open:not(.min) {
   width: min(730px, calc(100vw - 28px));
 }
@@ -1466,4 +1457,104 @@
     height: 32px;
     font-size: 1rem;
   }
+}
+
+@keyframes nv-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.ab-root .nv-dock,
+.nv-dock {
+  border: 0;
+  background: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--raised);
+  animation: nv-fade 0.4s ease 0.6s both;
+}
+
+.nv-dock::before,
+.nv-dock.playing::before {
+  display: none;
+  animation: none;
+}
+
+.nv-dock.playing {
+  box-shadow: var(--raised);
+}
+
+.nv-face {
+  border: 0;
+  background: #1d1b19;
+  box-shadow: var(--raised-sm);
+}
+
+.nv-dock .nv-play {
+  background: var(--inv);
+  color: var(--inv-ink);
+  box-shadow: var(--raised-sm);
+  animation: none;
+}
+.nv-dock.idle .nv-play,
+.nv-dock.playing .nv-play {
+  animation: none;
+}
+.nv-dock .nv-play:active {
+  box-shadow: none;
+  transform: none;
+}
+
+.nv-dock .nv-close,
+.nv-dock .nv-collapse {
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--raised-sm);
+}
+
+.nv-dock .nv-chapters button {
+  border: 0;
+  background: var(--bg);
+  color: var(--muted);
+  box-shadow: var(--raised-sm);
+}
+.nv-dock .nv-chapters button.done {
+  color: var(--ink);
+}
+.nv-dock .nv-chapters button.on {
+  background: var(--bg);
+  color: var(--accent);
+  box-shadow: var(--pressed-sm);
+}
+
+.ab-root .About-header .say.speaking {
+  translate: 0 0;
+}
+.ab-root .About-header .say.speaking::after {
+  transform: scaleY(1);
+  box-shadow: none;
+}
+.ab-root .About-header .wk-row.speaking::before {
+  opacity: 1;
+}
+.ab-root .About-header .wk-row.speaking .wk-title {
+  transform: none;
+}
+
+.ab-root.narrating .About-header .say.speaking .rw {
+  opacity: 0.4 !important;
+}
+.ab-root.narrating .About-header .say.speaking .rw.said,
+.ab-root.narrating .About-header .say.speaking .rw.now {
+  opacity: 1 !important;
+}
+
+.ab-root.ab-warm .orb-glow {
+  scale: none;
+  transition: none;
+}
+.ab-root .orb-tag.speaking {
+  box-shadow: 0 0 0 3px rgba(var(--mint), 0.25);
 }

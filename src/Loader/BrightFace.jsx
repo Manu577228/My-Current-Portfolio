@@ -33,28 +33,11 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const ease = (t) => t * t * (3 - 2 * t);
 const COUNT = 3;
 
-const WORDS = [
-  ["ACCESS GRANTED", "IDENTITY VERIFIED", "SESSION OPEN", "WELCOME"],
-
-  [
-    "REACT · ANGULAR · NEXT.JS · REDUX",
-    "SPRING BOOT · DJANGO · EXPRESS · GRAPHQL",
-    "JAVA · PYTHON · TYPESCRIPT · JAVASCRIPT",
-    "MYSQL · MONGODB · REDIS · KAFKA",
-    "DOCKER · AWS · JENKINS · GITHUB ACTIONS",
-  ],
-
-  [
-    "FULL-STACK ENGINEER",
-    "BUILD · SHIP · SCALE",
-    "FRONT END TO BACK END",
-    "NOW WATCH THIS",
-  ],
-];
-
 const HANDOFF = 0.05;
 
 const FADE_FROM = 0.855;
+// how much of Nova fades away when the name appears (1 = fully gone)
+const NOVA_FADE = 0.62;
 
 const P = {
   vids: null,
@@ -368,17 +351,18 @@ export default function BrightFace({
   pRef,
   ampRef,
   name = "Manu Bharadwaj",
-  scene = 0,
+  status = "Transmitting",
 }) {
   const fig = useRef(null);
   const root = useRef(null);
-  const bgText = useRef(null);
 
   const max = (() => {
     if (typeof window === "undefined") return 640;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const side =
-      window.innerWidth <= 640 ? window.innerWidth : window.innerHeight * 0.76;
+      window.innerWidth <= 860
+        ? window.innerWidth * 0.82
+        : Math.min(window.innerHeight * 0.52, window.innerWidth * 0.44);
     return Math.round(Math.max(480, Math.min(960, side * dpr)));
   })();
 
@@ -388,11 +372,10 @@ export default function BrightFace({
     ).matches;
     const start = performance.now();
     let raf;
-    let gone = false;
     const loopFn = (now) => {
       raf = requestAnimationFrame(loopFn);
       const el = fig.current;
-      if (!el || gone) return;
+      if (!el) return;
       const p = reduce ? 1 : pRef?.current || 0;
 
       const fade = ease(clamp((p - FADE_FROM) / 0.03));
@@ -404,14 +387,8 @@ export default function BrightFace({
         rt.style.setProperty("--mm", mm.toFixed(3));
         rt.toggleAttribute("data-name", mm > 0.01);
       }
-      const o = (arrive * (1 - fade)).toFixed(3);
-      if (fade > 0.995) {
-        gone = true;
-        el.style.display = "none";
-        if (bgText.current) bgText.current.style.display = "none";
-        return;
-      }
-      if (bgText.current) bgText.current.style.opacity = o;
+      // Nova stays on stage at the end: she dims behind the name instead of vanishing
+      const o = (arrive * (1 - fade * NOVA_FADE)).toFixed(3);
       el.style.opacity = o;
       el.style.translate = `0 ${((1 - arrive) * 40).toFixed(1)}px`;
     };
@@ -419,43 +396,26 @@ export default function BrightFace({
     return () => cancelAnimationFrame(raf);
   }, [pRef]);
 
-  const words = WORDS[Math.min(Math.max(scene, 0), WORDS.length - 1)];
-  const rows = Array.from({ length: 7 }, (_, r) => {
-    const w = words[r % words.length];
-    return (
-      <div
-        key={`${scene}-${r}`}
-        className={`bf-bgrow ${r % 2 ? "is-line" : ""}`}
-        style={{
-          animationDuration: `${52 + ((r * 7) % 30)}s`,
-          animationDirection: r % 2 ? "reverse" : "normal",
-          animationDelay: `${-((r * 13) % 40)}s`,
-        }}
-      >
-        {Array.from(
-          { length: Math.max(2, Math.ceil(44 / w.length)) },
-          (_, i) => (
-            <span key={i}>{w}</span>
-          ),
-        )}
-      </div>
-    );
-  });
-
   return (
     <div className="dn-stage" aria-hidden="true">
-      <div className="bf-bgtext" ref={bgText}>
-        <div className="bf-glow">
-          <div className="bf-rays" />
-        </div>
-        {rows}
-      </div>
       <div className="bf-fig" ref={fig}>
+        <i className="bf-ring r1" />
+        <i className="bf-ring r2" />
+        <i className="bf-core" />
         <div className="bf-pop">
           <div className="bf-head">
             <FaceCanvas ampRef={ampRef} max={max} soft />
           </div>
         </div>
+        <i className="bf-scan" />
+        <i className="bf-br br-tl" />
+        <i className="bf-br br-tr" />
+        <i className="bf-br br-bl" />
+        <i className="bf-br br-br" />
+        <span className="bf-tag tg-tl">NOVA-01</span>
+        <span className="bf-tag tg-br">
+          <i /> {status}
+        </span>
       </div>
       <NameParticles pRef={pRef} name={name} />
     </div>

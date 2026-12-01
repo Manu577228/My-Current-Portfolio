@@ -1,3 +1,28 @@
+/*
+ *  ╔══════════════════════════════════════════════════════════════════╗
+ *  ║                                                                  ║
+ *  ║   ███╗   ███╗ █████╗ ███╗   ██╗██╗   ██╗                         ║
+ *  ║   ████╗ ████║██╔══██╗████╗  ██║██║   ██║                         ║
+ *  ║   ██╔████╔██║███████║██╔██╗ ██║██║   ██║                         ║
+ *  ║   ██║╚██╔╝██║██╔══██║██║╚██╗██║██║   ██║                         ║
+ *  ║   ██║ ╚═╝ ██║██║  ██║██║ ╚████║╚██████╔╝                         ║
+ *  ║   ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝                          ║
+ *  ║                                                                  ║
+ *  ║                    PERSONAL PORTFOLIO                            ║
+ *  ║                    Designed & Developed                          ║
+ *  ║                                                                  ║
+ *  ╠══════════════════════════════════════════════════════════════════╣
+ *  ║                                                                  ║
+ *  ║  AUTHOR    : Manu Bharadwaj                                      ║
+ *  ║  GITHUB    : https://github.com/Manu577228                       ║
+ *  ║  YOUTUBE   : https://www.youtube.com/@code-with-Bharadwaj        ║
+ *  ║  PORTFOLIO : https://manu-bharadwaj-portfolio.vercel.app/        ║
+ *  ║                                                                  ║
+ *  ║  © 2026 Manu Bharadwaj. All rights reserved.                     ║
+ *  ║                                                                  ║
+ *  ╚══════════════════════════════════════════════════════════════════╝
+ */
+
 @property --rb-a {
   syntax: "<angle>";
   inherits: false;
@@ -62,7 +87,6 @@
 .rb-link:hover::before { opacity: 1; }
 .rb-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
-/* Glassmorphism shell */
 .rb-glass {
   position: relative;
   overflow: hidden;
@@ -111,8 +135,6 @@
   width: 2.4rem;
   height: 2.4rem;
   color: var(--shelf, #2bc4a8);
-  transform-origin: 70% 80%;
-  animation: rb-wave 2.6s ease-in-out 1.4s infinite;
 }
 .rb-wave svg { width: 1.8rem; height: 1.8rem; }
 .rb-copy { display: flex; flex-direction: column; gap: 0.15rem; line-height: 1; }
@@ -132,7 +154,6 @@
   white-space: nowrap;
 }
 
-/* Neumorphic raised button */
 .rb-btn {
   position: relative;
   display: inline-flex;
@@ -177,7 +198,7 @@
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .rb-link:hover .rb-btn-go { transform: translateX(2px) rotate(-45deg); }
-/* pressed = neumorphic inset */
+
 .rb-link:active .rb-btn {
   transform: scale(0.98);
   box-shadow:

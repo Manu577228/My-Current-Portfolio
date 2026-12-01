@@ -264,7 +264,12 @@ export default function Assistant({
         {started && !finished && (
           <span className="as-live" aria-hidden="true" />
         )}
-        <span className="as-name">{name}</span>
+        <span className="as-name">
+          {name}
+          {current >= 0
+            ? ` ${String(current + 1).padStart(2, "0")}/${String(lines.length).padStart(2, "0")}`
+            : ""}
+        </span>
         <span className="as-dim">{owner}'s assistant</span>
         {!finished && (
           <button

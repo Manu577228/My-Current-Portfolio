@@ -336,7 +336,6 @@
   }
 }
 
-/* ---------- Collapse chevron + collapsed bubble ---------- */
 .nh.expanded .ns {
   width: min(100%, 730px);
 }
@@ -365,7 +364,6 @@
   }
 }
 
-/* the inline pill is hidden while the bubble is showing */
 .hx-root .nh.min {
   display: none;
 }
