@@ -610,3 +610,7 @@ The portfolio combines five routed experiences with shared content, interactive 
 ---
 
 **Verification note:** Source excerpts inspected: package.json, entry point, router, App, five page implementations, StackRush, novaLipSync, PdfPages, recruiterData, panelsData and proofData. Remaining source, CSS, lockfile, binary assets, external project repositories and runtime behavior require further review. No application source files were changed as part of this documentation update.
+
+---
+
+[Explore my other engineering projects and algorithm repositories](https://github.com/Manu577228?tab=repositories)
