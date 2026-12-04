@@ -91,7 +91,7 @@
   display: inline-flex;
   align-items: center;
   font-size: 1.25rem;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-ui);
   font-weight: bold;
   line-height: 1;
   color: var(--hd-ink) !important;
@@ -137,7 +137,7 @@
 .hd-dock a.hd-lnk {
   display: block;
   padding: 0 1.1rem;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--hd-ink);
@@ -401,7 +401,7 @@
   display: none;
   flex-direction: column;
   gap: 0.35rem;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-ui);
 }
 
 @media (min-width: 992px) {
@@ -418,7 +418,7 @@
 
 .hd-meta-big {
   display: block;
-  font-family: "Bricolage Grotesque", "Roboto", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(4rem, 9vw, 8rem);
   font-weight: 800;
   font-stretch: 85%;
@@ -466,7 +466,7 @@
   padding: 0.3rem 0;
   color: var(--text-color-2);
   text-decoration: none;
-  font-family: "Bricolage Grotesque", "Roboto", sans-serif;
+  font-family: var(--font-display);
 }
 
 .ml:hover {
@@ -481,7 +481,7 @@
 .ml-idx {
   align-self: start;
   padding-top: 1.1em;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -659,7 +659,7 @@
   border-radius: 999px;
   background: var(--text-color-2);
   color: var(--primary-color);
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
@@ -681,7 +681,7 @@
   z-index: 2;
   flex: none;
   padding: 0.9rem 7vw 1.6rem;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-ui);
   font-size: 14px;
   color: var(--text-color-2);
 }
@@ -717,7 +717,7 @@
   border-radius: 50%;
   background: var(--text-color-2);
   color: var(--primary-color);
-  font-family: "Bricolage Grotesque", "Roboto", sans-serif;
+  font-family: var(--font-display);
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: -0.02em;

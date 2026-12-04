@@ -48,9 +48,7 @@
   --shelf-rgb: 43, 196, 168;
   --clay: 214, 140, 70;
   --shadow: 0 26px 60px -24px rgba(60, 40, 20, 0.45);
-  --display:
-    "Instrument Sans", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI",
-    sans-serif;
+  --display: var(--font-display);
   --text-color: var(--ink);
   --bg-color: var(--bg);
 }
@@ -325,11 +323,8 @@
   align-items: center;
   gap: 0.7rem;
   margin: 0 0 1.1rem;
-  font:
-    700 0.7rem/1 "Hanken Grotesk",
-    system-ui,
-    sans-serif;
-  letter-spacing: 0.3em;
+  font: 600 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
 }

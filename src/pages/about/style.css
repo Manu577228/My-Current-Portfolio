@@ -39,9 +39,7 @@
   --inv: #181b20;
   --inv-ink: #f4f6f8;
 
-  --display:
-    "Instrument Sans", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI",
-    sans-serif;
+  --display: var(--font-display);
   --body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --line: rgba(24, 27, 32, 0.14);
