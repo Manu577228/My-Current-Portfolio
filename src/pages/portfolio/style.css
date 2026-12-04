@@ -44,7 +44,7 @@
   --shadow: 0 34px 80px -46px rgba(11, 31, 34, 0.72);
   --ico: 3rem;
   --cw: clamp(15rem, 24vw, 20.5rem);
-  --display: "Instrument Sans", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: var(--font-display);
 
   --pd-glass: rgba(255, 255, 255, 0.52);
   --pd-glass-strong: rgba(255, 255, 255, 0.78);
@@ -278,8 +278,8 @@
   align-items: center;
   gap: 0.7rem;
   margin: 0 0 1rem;
-  font: 700 0.66rem/1 "Hanken Grotesk", system-ui, sans-serif;
-  letter-spacing: 0.28em;
+  font: 600 0.66rem/1 var(--font-mono);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
 }

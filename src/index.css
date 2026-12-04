@@ -23,9 +23,12 @@
  *  ╚══════════════════════════════════════════════════════════════════╝
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap");
 
 :root {
+  --font-display: "Bricolage Grotesque", var(--font-ui);
+  --font-ui: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --bg-color: #000000;
   --primary-color: #000000;
   --secondary-color: #ffffff;
@@ -49,7 +52,6 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Raleway", sans-serif;
   cursor: default;
 }
 
@@ -68,6 +70,7 @@ html.dark-mode {
 }
 
 body {
+  font-family: var(--font-ui);
   min-height: 100vh;
   overflow-x: hidden;
 
