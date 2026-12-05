@@ -65,10 +65,9 @@ const NameParticles = ({ pRef, name = "Manu Bharadwaj" }) => {
       canvas.height = H * dpr;
 
       const phone = W <= 640;
-      const fs = Math.min(0.17 * H, 0.15 * W);
+      let fs = Math.min(0.17 * H, 0.15 * W);
       const lines = name.split(" ");
       const cy = (H - H * (phone ? 0.1 : 0.14)) / 2;
-      const lh = fs * 0.98;
 
       const off = document.createElement("canvas");
       off.width = W;
@@ -78,6 +77,17 @@ const NameParticles = ({ pRef, name = "Manu Bharadwaj" }) => {
       g.font = `800 ${fs}px Syne, system-ui, -apple-system, "Segoe UI", sans-serif`;
       g.textAlign = "center";
       g.textBaseline = "middle";
+
+      // Fit the widest line before sampling pixels, leaving room for particle motion.
+      const maxWidth = Math.max(1, W - 2 * Math.max(12, W * 0.04));
+      const widest = Math.max(1, ...lines.map((t) => {
+        const m = g.measureText(t);
+        return Math.max(m.width, 2 * (m.actualBoundingBoxLeft || 0), 2 * (m.actualBoundingBoxRight || 0));
+      }));
+      fs *= Math.min(1, maxWidth / widest);
+      g.font = `800 ${fs}px Syne, system-ui, -apple-system, "Segoe UI", sans-serif`;
+      const lh = fs * 0.98;
+
       lines.forEach((t, i) =>
         g.fillText(t, W / 2, cy + (i - (lines.length - 1) / 2) * lh),
       );
