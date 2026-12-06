@@ -812,17 +812,21 @@ export const RecruiterMode = () => {
               <section id="rm-hackathons" tabIndex={-1} aria-labelledby="rm-hackathons-h" className="rm-sec">
                 <SecHead id="rm-hackathons-h" Icon={PiTrophy} title="Recent hackathons" count="3 projects · 3 demos" sub="From challenge to working prototype. Explore the engineering, watch the product in action, and inspect the source." />
                 <style>{`
-                  .rm-hack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;align-items:start}
-                  .rm-hack-card{padding:clamp(1rem,3vw,1.6rem);display:grid;gap:1rem;min-width:0;background:linear-gradient(145deg,var(--inner),transparent 50%),var(--card)}
+                  #rm-hackathons{container-type:inline-size}
+                  .rm-hack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch;grid-auto-rows:1fr}
+                  .rm-hack-card{--hack-pad:clamp(.85rem,1.5vw,1.25rem);padding:var(--hack-pad);display:flex;flex-direction:column;gap:.85rem;min-width:0;height:100%;background:linear-gradient(145deg,var(--inner),transparent 50%),var(--card)}
                   .rm-hack-card h3{font:800 clamp(1.5rem,3vw,2rem)/1.15 var(--disp);overflow-wrap:anywhere}
                   .rm-hack-top{display:flex;align-items:center;justify-content:space-between;gap:.7rem;color:var(--blue)}
                   .rm-hack-top small{font-weight:700;letter-spacing:.1em;text-transform:uppercase}
                   .rm-hack-event{font-weight:700;color:var(--sun)}
                   .rm-hack-card p{color:var(--cmuted)}
-                  .rm-hack-video{display:grid;gap:.65rem;padding-top:.8rem;border-top:1px solid var(--line)}
-                  .rm-hack-screen{aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.8rem;background:var(--base)}
+                  .rm-hack-video{display:grid;gap:.65rem;margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line)}
+                  .rm-hack-screen{aspect-ratio:16/9;position:relative;overflow:hidden;margin-inline:calc(-1 * var(--hack-pad));width:calc(100% + 2 * var(--hack-pad));min-height:0;border-block:1px solid var(--line);background:var(--base)}
                   .rm-hack-screen iframe{display:block;width:100%;height:100%;border:0}
-                  .rm-hack-caption{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:700}
+                  .rm-hack-caption{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:700;min-height:2.8em}
+                  .rm-hack-card .rm-row .rm-btn{width:100%;justify-content:center}
+                  @container (max-width: 960px){.rm-hack-grid{grid-template-columns:1fr}.rm-hack-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);grid-template-rows:auto auto 1fr auto auto;column-gap:1.2rem;align-content:start}.rm-hack-card>.rm-hack-video{grid-column:2;grid-row:1/6;margin-top:0;padding-top:0;border-top:0;align-content:center}.rm-hack-screen{margin-inline:0;width:100%;border:1px solid var(--line);border-radius:.7rem}}
+                  @container (max-width: 520px){.rm-hack-card{display:flex}.rm-hack-card>.rm-hack-video{margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line)}.rm-hack-screen{margin-inline:calc(-1 * var(--hack-pad));width:calc(100% + 2 * var(--hack-pad));border-radius:0}}
                   .rm-hack-caption svg{color:var(--blue);flex-shrink:0}
                   @media print{.rm-hack-screen{display:none}.rm-hack-card{break-inside:avoid}}
                 `}</style>
