@@ -65,7 +65,8 @@ const SECTIONS = [
 
 const HACKATHONS = [
   { name: "ContextHeist", event: "Hackathon prototype", pitch: "An evidence-driven AI knowledge challenge that exposes missing operational context and lets authorized humans validate answers.", tags: ["AI", "Knowledge validation", "Evidence"], repo: "ContextHeist", videos: [{ title: "Complete product walkthrough · 2:30", id: "15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7" }] },
-  { name: "HydroGrid", event: "GeeksforGeeks × OpenAI Build with Codex Challenge", pitch: "A disaster response and rescue coordination prototype featuring flood-aware routing, resource allocation and reproducible simulation.", tags: ["Graph algorithms", "Simulation", "Disaster response"], repo: "HydroGrid", videos: [{ title: "Product full demo", id: "1FmsFFsrT8vD9kF-BMhG-OohGTDQN_t1L" }, { title: "Additional uninterrupted walkthrough", id: "1jJ8GMaX2-H7PTDvZ0NfsGTn9CX2Muchb" }] },
+  { name: "NexusTwin", event: "Atlassian Codegeist 2026", pitch: "A Jira organizational digital twin that models dependency cascades, simulates disruptions and evaluates recovery options before human approval.", tags: ["Atlassian Forge", "Rovo AI", "React & TypeScript", "Graph algorithms"], repo: "NexusTwin", videos: [{ title: "Complete product demo · 4K", id: "1mL1eUff9de_jWWzEYQC9QoWLlkk0isbQ" }] },
+  { name: "HydroGrid", event: "GeeksforGeeks × OpenAI Build with Codex Challenge", pitch: "A disaster response and rescue coordination prototype featuring flood-aware routing, resource allocation and reproducible simulation.", tags: ["Graph algorithms", "Simulation", "Disaster response"], repo: "HydroGrid", videos: [{ title: "Product full demo", id: "1FmsFFsrT8vD9kF-BMhG-OohGTDQN_t1L" }] },
 ];
 
 const PROFILES = [
@@ -809,9 +810,9 @@ export const RecruiterMode = () => {
               </section>
 
               <section id="rm-hackathons" tabIndex={-1} aria-labelledby="rm-hackathons-h" className="rm-sec">
-                <SecHead id="rm-hackathons-h" Icon={PiTrophy} title="Recent hackathons" count="2 projects · 3 demos" sub="From challenge to working prototype. Explore the engineering, watch the product in action, and inspect the source." />
+                <SecHead id="rm-hackathons-h" Icon={PiTrophy} title="Recent hackathons" count="3 projects · 3 demos" sub="From challenge to working prototype. Explore the engineering, watch the product in action, and inspect the source." />
                 <style>{`
-                  .rm-hack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;align-items:start}
+                  .rm-hack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;align-items:start}
                   .rm-hack-card{padding:clamp(1rem,3vw,1.6rem);display:grid;gap:1rem;min-width:0;background:linear-gradient(145deg,var(--inner),transparent 50%),var(--card)}
                   .rm-hack-card h3{font:800 clamp(1.5rem,3vw,2rem)/1.15 var(--disp);overflow-wrap:anywhere}
                   .rm-hack-top{display:flex;align-items:center;justify-content:space-between;gap:.7rem;color:var(--blue)}
@@ -828,7 +829,7 @@ export const RecruiterMode = () => {
                 <div className="rm-hack-grid">
                   {HACKATHONS.map((h, i) => (
                     <article key={h.repo} className="rm-panel rm-hack-card">
-                      <div className="rm-hack-top"><Ico I={i === 0 ? PiCpu : PiFlowArrow} big /><small>Build / 0{i + 1}</small></div>
+                      <div className="rm-hack-top"><Ico I={i === 0 ? PiCpu : i === 1 ? PiTreeStructure : PiFlowArrow} big /><small>Build / 0{i + 1}</small></div>
                       <div><p className="rm-hack-event">{h.event}</p><h3>{h.name}</h3></div>
                       <p>{h.pitch}</p>
                       <ul className="rm-chips" aria-label="Engineering highlights">{h.tags.map(t => <li key={t} className="rm-chip">{t}</li>)}</ul>
