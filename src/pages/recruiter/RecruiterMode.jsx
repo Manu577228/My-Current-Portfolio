@@ -52,6 +52,7 @@ const SIZE_NAMES = ["Normal", "Large", "Extra large"];
 
 const SECTIONS = [
   { id: "rm-overview", label: "Overview", Icon: PiSquaresFour },
+  { id: "rm-hackathons", label: "Hackathons", Icon: PiTrophy },
   { id: "rm-proof", label: "Proof", Icon: PiShieldCheck },
   { id: "rm-perf", label: "Performance", Icon: PiChartBar },
   { id: "rm-exp", label: "Experience", Icon: PiBriefcase },
@@ -59,6 +60,12 @@ const SECTIONS = [
   { id: "rm-skills", label: "Skills", Icon: PiCpu },
   { id: "rm-os", label: "Open source", Icon: PiGithubLogo },
   { id: "rm-contact", label: "Contact", Icon: PiEnvelopeSimple },
+];
+
+
+const HACKATHONS = [
+  { name: "ContextHeist", event: "Hackathon prototype", pitch: "An evidence-driven AI knowledge challenge that exposes missing operational context and lets authorized humans validate answers.", tags: ["AI", "Knowledge validation", "Evidence"], repo: "ContextHeist", videos: [{ title: "Complete product walkthrough · 2:30", id: "15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7" }] },
+  { name: "HydroGrid", event: "GeeksforGeeks × OpenAI Build with Codex Challenge", pitch: "A disaster response and rescue coordination prototype featuring flood-aware routing, resource allocation and reproducible simulation.", tags: ["Graph algorithms", "Simulation", "Disaster response"], repo: "HydroGrid", videos: [{ title: "Product full demo", id: "1FmsFFsrT8vD9kF-BMhG-OohGTDQN_t1L" }, { title: "Additional uninterrupted walkthrough", id: "1jJ8GMaX2-H7PTDvZ0NfsGTn9CX2Muchb" }] },
 ];
 
 const PROFILES = [
@@ -799,6 +806,43 @@ export const RecruiterMode = () => {
                   })}
                 </div>
                 <p className="rm-sub">Skills and projects below re-sort to match. {shown.length} of {projects.length} projects fit this view.</p>
+              </section>
+
+              <section id="rm-hackathons" tabIndex={-1} aria-labelledby="rm-hackathons-h" className="rm-sec">
+                <SecHead id="rm-hackathons-h" Icon={PiTrophy} title="Recent hackathons" count="2 projects · 3 demos" sub="From challenge to working prototype. Explore the engineering, watch the product in action, and inspect the source." />
+                <style>{`
+                  .rm-hack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;align-items:start}
+                  .rm-hack-card{padding:clamp(1rem,3vw,1.6rem);display:grid;gap:1rem;min-width:0;background:linear-gradient(145deg,var(--inner),transparent 50%),var(--card)}
+                  .rm-hack-card h3{font:800 clamp(1.5rem,3vw,2rem)/1.15 var(--disp);overflow-wrap:anywhere}
+                  .rm-hack-top{display:flex;align-items:center;justify-content:space-between;gap:.7rem;color:var(--blue)}
+                  .rm-hack-top small{font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+                  .rm-hack-event{font-weight:700;color:var(--sun)}
+                  .rm-hack-card p{color:var(--cmuted)}
+                  .rm-hack-video{display:grid;gap:.65rem;padding-top:.8rem;border-top:1px solid var(--line)}
+                  .rm-hack-screen{aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:.8rem;background:var(--base)}
+                  .rm-hack-screen iframe{display:block;width:100%;height:100%;border:0}
+                  .rm-hack-caption{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:700}
+                  .rm-hack-caption svg{color:var(--blue);flex-shrink:0}
+                  @media print{.rm-hack-screen{display:none}.rm-hack-card{break-inside:avoid}}
+                `}</style>
+                <div className="rm-hack-grid">
+                  {HACKATHONS.map((h, i) => (
+                    <article key={h.repo} className="rm-panel rm-hack-card">
+                      <div className="rm-hack-top"><Ico I={i === 0 ? PiCpu : PiFlowArrow} big /><small>Build / 0{i + 1}</small></div>
+                      <div><p className="rm-hack-event">{h.event}</p><h3>{h.name}</h3></div>
+                      <p>{h.pitch}</p>
+                      <ul className="rm-chips" aria-label="Engineering highlights">{h.tags.map(t => <li key={t} className="rm-chip">{t}</li>)}</ul>
+                      <div className="rm-row"><Ext className="rm-btn is-solid" href={`https://github.com/Manu577228/${h.repo}`}><PiGithubLogo aria-hidden="true" />Explore source <PiArrowUpRight aria-hidden="true" /></Ext></div>
+                      {h.videos.map(v => (
+                        <div key={v.id} className="rm-hack-video">
+                          <div className="rm-hack-caption"><PiYoutubeLogo aria-hidden="true" />{v.title}</div>
+                          <div className="rm-hack-screen"><iframe src={`https://drive.google.com/file/d/${v.id}/preview`} title={`${h.name} — ${v.title}`} loading="lazy" allow="autoplay; fullscreen" allowFullScreen /></div>
+                          <div className="rm-row"><Ext className="rm-btn" href={`https://drive.google.com/file/d/${v.id}/view`}><PiArrowUpRight aria-hidden="true" />Open in Google Drive</Ext></div>
+                        </div>
+                      ))}
+                    </article>
+                  ))}
+                </div>
               </section>
 
               <section id="rm-proof" tabIndex={-1} aria-labelledby="rm-proof-h" className="rm-sec">
