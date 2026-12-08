@@ -64,6 +64,7 @@ const SECTIONS = [
 
 
 const HACKATHONS = [
+  { name: "STERILE OS", event: "Twilio Voice AI Hackathon · Track 1", pitch: "A voice-first surgical workflow simulation where Nova proposes actions, authorized humans approve them, and an auditable ledger records the outcome using synthetic data.", tags: ["Twilio Voice & SMS", "ConversationRelay", "Groq AI", "Neon PostgreSQL", "TypeScript"], repo: "Sterile-OS", live: "https://sterile-os.vercel.app/", videos: [{ title: "Product demo · 3 min", id: "1iTUBhvpwl0gY4h4G3aaU8mRHXBICM4EE" }] },
   { name: "ContextHeist", event: "Hackathon prototype", pitch: "An evidence-driven AI knowledge challenge that exposes missing operational context and lets authorized humans validate answers.", tags: ["AI", "Knowledge validation", "Evidence"], repo: "ContextHeist", videos: [{ title: "Complete product walkthrough · 2:30", id: "15eOMaoo_A2PQOyTtrZZD4a0fgTDgVrL7" }] },
   { name: "NexusTwin", event: "Atlassian Codegeist 2026", pitch: "A Jira organizational digital twin that models dependency cascades, simulates disruptions and evaluates recovery options before human approval.", tags: ["Atlassian Forge", "Rovo AI", "React & TypeScript", "Graph algorithms"], repo: "NexusTwin", videos: [{ title: "Complete product demo · 4K", id: "1mL1eUff9de_jWWzEYQC9QoWLlkk0isbQ" }] },
   { name: "HydroGrid", event: "GeeksforGeeks × OpenAI Build with Codex Challenge", pitch: "A disaster response and rescue coordination prototype featuring flood-aware routing, resource allocation and reproducible simulation.", tags: ["Graph algorithms", "Simulation", "Disaster response"], repo: "HydroGrid", videos: [{ title: "Product full demo", id: "1FmsFFsrT8vD9kF-BMhG-OohGTDQN_t1L" }] },
@@ -810,10 +811,10 @@ export const RecruiterMode = () => {
               </section>
 
               <section id="rm-hackathons" tabIndex={-1} aria-labelledby="rm-hackathons-h" className="rm-sec">
-                <SecHead id="rm-hackathons-h" Icon={PiTrophy} title="Recent hackathons" count="3 projects · 3 demos" sub="From challenge to working prototype. Explore the engineering, watch the product in action, and inspect the source." />
+                <SecHead id="rm-hackathons-h" Icon={PiTrophy} title="Recent hackathons" count={`${HACKATHONS.length} projects · ${HACKATHONS.reduce((n, h) => n + h.videos.length, 0)} demos`} sub="From challenge to working prototype. Explore the engineering, watch the product in action, and inspect the source." />
                 <style>{`
                   #rm-hackathons{container-type:inline-size}
-                  .rm-hack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch;grid-auto-rows:1fr}
+                  .rm-hack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:stretch}
                   .rm-hack-card{--hack-pad:clamp(.85rem,1.5vw,1.25rem);padding:var(--hack-pad);display:flex;flex-direction:column;gap:.85rem;min-width:0;height:100%;background:linear-gradient(145deg,var(--inner),transparent 50%),var(--card)}
                   .rm-hack-card h3{font:800 clamp(1.5rem,3vw,2rem)/1.15 var(--disp);overflow-wrap:anywhere}
                   .rm-hack-top{display:flex;align-items:center;justify-content:space-between;gap:.7rem;color:var(--blue)}
@@ -824,20 +825,19 @@ export const RecruiterMode = () => {
                   .rm-hack-screen{aspect-ratio:16/9;position:relative;overflow:hidden;margin-inline:calc(-1 * var(--hack-pad));width:calc(100% + 2 * var(--hack-pad));min-height:0;border-block:1px solid var(--line);background:var(--base)}
                   .rm-hack-screen iframe{display:block;width:100%;height:100%;border:0}
                   .rm-hack-caption{display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:700;min-height:2.8em}
-                  .rm-hack-card .rm-row .rm-btn{width:100%;justify-content:center}
-                  @container (max-width: 960px){.rm-hack-grid{grid-template-columns:1fr}.rm-hack-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);grid-template-rows:auto auto 1fr auto auto;column-gap:1.2rem;align-content:start}.rm-hack-card>.rm-hack-video{grid-column:2;grid-row:1/6;margin-top:0;padding-top:0;border-top:0;align-content:center}.rm-hack-screen{margin-inline:0;width:100%;border:1px solid var(--line);border-radius:.7rem}}
-                  @container (max-width: 520px){.rm-hack-card{display:flex}.rm-hack-card>.rm-hack-video{margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line)}.rm-hack-screen{margin-inline:calc(-1 * var(--hack-pad));width:calc(100% + 2 * var(--hack-pad));border-radius:0}}
+                  .rm-hack-card .rm-row .rm-btn{flex:1 1 8rem;min-width:0;justify-content:center;text-align:center}
+                  @container (max-width: 620px){.rm-hack-grid{grid-template-columns:1fr}}
                   .rm-hack-caption svg{color:var(--blue);flex-shrink:0}
                   @media print{.rm-hack-screen{display:none}.rm-hack-card{break-inside:avoid}}
                 `}</style>
                 <div className="rm-hack-grid">
                   {HACKATHONS.map((h, i) => (
                     <article key={h.repo} className="rm-panel rm-hack-card">
-                      <div className="rm-hack-top"><Ico I={i === 0 ? PiCpu : i === 1 ? PiTreeStructure : PiFlowArrow} big /><small>Build / 0{i + 1}</small></div>
+                      <div className="rm-hack-top"><Ico I={h.repo === "Sterile-OS" ? PiShieldCheck : h.repo === "ContextHeist" ? PiCpu : h.repo === "NexusTwin" ? PiTreeStructure : PiFlowArrow} big /><small>Build / 0{i + 1}</small></div>
                       <div><p className="rm-hack-event">{h.event}</p><h3>{h.name}</h3></div>
                       <p>{h.pitch}</p>
                       <ul className="rm-chips" aria-label="Engineering highlights">{h.tags.map(t => <li key={t} className="rm-chip">{t}</li>)}</ul>
-                      <div className="rm-row"><Ext className="rm-btn is-solid" href={`https://github.com/Manu577228/${h.repo}`}><PiGithubLogo aria-hidden="true" />Explore source <PiArrowUpRight aria-hidden="true" /></Ext></div>
+                      <div className="rm-row">{h.live && <Ext className="rm-btn is-solid" href={h.live}><PiBrowsers aria-hidden="true" />Live site <PiArrowUpRight aria-hidden="true" /></Ext>}<Ext className={`rm-btn${h.live ? "" : " is-solid"}`} href={`https://github.com/Manu577228/${h.repo}`}><PiGithubLogo aria-hidden="true" />Explore source <PiArrowUpRight aria-hidden="true" /></Ext></div>
                       {h.videos.map(v => (
                         <div key={v.id} className="rm-hack-video">
                           <div className="rm-hack-caption"><PiYoutubeLogo aria-hidden="true" />{v.title}</div>
