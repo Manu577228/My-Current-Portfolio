@@ -214,6 +214,92 @@ const Fact = ({ icon, code, title, text }) => (
   </article>
 );
 
+const RECENT_BUILDS = [
+  { name: "STERILE OS", event: "Twilio Voice AI Hackathon · Track 1", stack: ["Twilio", "ConversationRelay", "Groq AI", "Neon", "TypeScript"] },
+  { name: "ContextHeist", event: "Hackathon prototype", stack: ["AI", "Knowledge validation", "Evidence"] },
+  { name: "NexusTwin", event: "Atlassian Codegeist 2026", stack: ["Atlassian Forge", "Rovo AI", "React", "TypeScript"] },
+  { name: "HydroGrid", event: "GeeksforGeeks × OpenAI Codex Challenge", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
+];
+
+const HackathonSignal = () => {
+  const [paused, setPaused] = useState(false);
+  const tiles = () => RECENT_BUILDS.map((build, i) => (
+    <li className="hc-build-tile" key={build.name}>
+      <span className="hc-build-index" aria-hidden="true">0{i + 1}</span>
+      <div className="hc-build-info">
+        <span className="hc-build-event">{build.event}</span>
+        <strong>{build.name}</strong>
+        <div className="hc-build-stack">{build.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
+      </div>
+    </li>
+  ));
+
+  return (
+    <section className={`hc-build-signal${paused ? " is-paused" : ""}`} aria-labelledby="hc-build-heading">
+      <style>{`
+        .hc-build-signal{min-width:0;margin:0 0 clamp(.85rem,2vw,1.5rem);padding:.75rem;border:1px solid var(--hc-line2);border-radius:1.15rem;background:linear-gradient(120deg,rgba(var(--hc-acc-rgb),.10),transparent 55%),var(--sheet);box-shadow:0 12px 34px -25px rgba(var(--hc-acc-rgb),.5)}
+        .hc-build-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem .9rem;padding:0 .2rem .65rem}
+        .hc-build-heading{display:flex;align-items:center;gap:.6rem;min-width:0}
+        .hc-build-beacon{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:.65rem;background:rgba(var(--hc-acc-rgb),.14);color:var(--acc);font-size:1.05rem}
+        .hc-build-heading h2{margin:0;color:var(--ink);font:800 clamp(.8rem,1.5vw,.98rem)/1.25 var(--hc-wide)}
+        .hc-build-heading small{display:block;margin-top:.15rem;color:var(--t55);font:600 .67rem/1.3 var(--hc-sans)}
+        .hc-build-actions{display:flex;align-items:center;gap:.4rem}
+        .hc-build-actions button,.hc-build-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;padding:.35rem .65rem;min-height:2rem;border:1px solid var(--hc-line2);border-radius:.6rem;background:transparent;color:var(--ink);text-decoration:none;font:700 .72rem/1.2 var(--hc-sans);cursor:pointer}
+        .hc-build-actions a{color:var(--acc);border-color:rgba(var(--hc-acc-rgb),.45)}
+        .hc-build-actions :is(button,a):hover{background:rgba(var(--hc-acc-rgb),.13)}
+        .hc-build-actions :is(button,a):focus-visible,.hc-build-window:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+        .hc-build-window{min-width:0;overflow:hidden;border-radius:.8rem}
+        .hc-build-track{display:flex;width:max-content;animation:hc-build-loop 37s linear infinite}
+        .hc-build-group{display:flex;flex:none;align-items:stretch;gap:.55rem;list-style:none;margin:0;padding:0 .55rem 0 0}
+        .hc-build-tile{display:flex;align-items:center;gap:.7rem;flex:none;padding:.6rem .85rem;border:1px solid var(--hc-line);border-radius:.75rem;background:var(--paper);min-width:16rem;max-width:25rem}
+        .hc-build-index{flex:none;font:800 1.4rem/1 var(--hc-wide);letter-spacing:-.07em;color:var(--acc);opacity:.75}
+        .hc-build-info{min-width:0;display:grid;gap:.22rem}
+        .hc-build-event{font:600 .68rem/1.25 var(--hc-sans);color:var(--t55)}
+        .hc-build-info strong{font:800 .98rem/1.15 var(--hc-wide);color:var(--ink)}
+        .hc-build-stack{display:flex;flex-wrap:wrap;gap:.22rem}
+        .hc-build-stack span{font:700 .64rem/1.2 var(--hc-sans);padding:.2rem .4rem;border-radius:.35rem;background:rgba(var(--hc-acc-rgb),.11);color:var(--acc)}
+        .hc-build-window:hover .hc-build-track,.hc-build-window:focus-within .hc-build-track{animation-play-state:paused}
+        .hc-build-signal.is-paused .hc-build-window{overflow-x:auto}
+        .hc-build-signal.is-paused .hc-build-track{animation:none}
+        .hc-build-signal.is-paused .hc-build-copy{display:none}
+        @keyframes hc-build-loop{to{transform:translateX(-50%)}}
+        @media(max-width:575.98px){
+          .hc-build-signal{padding:.55rem}
+          .hc-build-head{gap:.4rem;padding-bottom:.5rem}
+          .hc-build-tile{min-width:14rem;max-width:19rem;padding:.55rem .65rem}
+          .hc-build-actions button,.hc-build-actions a{padding:.35rem .5rem}
+        }
+        @media(prefers-reduced-motion:reduce){
+          .hc-build-track{animation:none}
+          .hc-build-copy,.hc-build-pause{display:none}
+          .hc-build-window{overflow-x:auto}
+        }
+      `}</style>
+      <div className="hc-build-head">
+        <div className="hc-build-heading">
+          <span className="hc-build-beacon" aria-hidden="true"><AiRadar /></span>
+          <div>
+            <h2 id="hc-build-heading">Recent hackathons participated</h2>
+            <small>4 builds · Events &amp; engineering stacks</small>
+          </div>
+        </div>
+        <div className="hc-build-actions">
+          <button className="hc-build-pause" type="button" aria-pressed={paused} onClick={() => setPaused(p => !p)}>
+            {paused ? "Resume motion" : "Pause motion"}
+          </button>
+          <Link to="/recruiter">Recruiter mode <AiArrowUpRight /></Link>
+        </div>
+      </div>
+      <div className="hc-build-window" tabIndex={0} role="region" aria-label="Recent hackathon projects and technology stacks">
+        <div className="hc-build-track">
+          <ul className="hc-build-group">{tiles()}</ul>
+          <ul className="hc-build-group hc-build-copy" aria-hidden="true">{tiles()}</ul>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 export const Home = () => {
   const rootRef = useRef(null);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -322,6 +408,8 @@ export const Home = () => {
               <Clock />
             </div>
           </header>
+
+          <HackathonSignal />
 
           <div className="hc-hero">
             <main className="hc-main">
