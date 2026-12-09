@@ -219,12 +219,15 @@ const RECENT_BUILDS = [
   { name: "ContextHeist", event: "Hackathon prototype", stack: ["AI", "Knowledge validation", "Evidence"] },
   { name: "NexusTwin", event: "Atlassian Codegeist 2026", stack: ["Atlassian Forge", "Rovo AI", "React", "TypeScript"] },
   { name: "HydroGrid", event: "GeeksforGeeks × OpenAI Codex Challenge", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
+  { name: "HydroGrid", event: "AGENTRA 2K26", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
+  { name: "HydroGrid", event: "Open Agentic Web Challenge by Cognizant", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
+  { name: "HydroGrid", event: "Creators AI Winter Challenge", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
 ];
 
 const HackathonSignal = () => {
   const [paused, setPaused] = useState(false);
   const tiles = () => RECENT_BUILDS.map((build, i) => (
-    <li className="hc-build-tile" key={build.name}>
+    <li className="hc-build-tile" key={`${build.name}-${build.event}`}>
       <span className="hc-build-index" aria-hidden="true">0{i + 1}</span>
       <div className="hc-build-info">
         <span className="hc-build-event">{build.event}</span>
@@ -280,7 +283,7 @@ const HackathonSignal = () => {
           <span className="hc-build-beacon" aria-hidden="true"><AiRadar /></span>
           <div>
             <h2 id="hc-build-heading">Recent hackathons participated</h2>
-            <small>4 builds · Events &amp; engineering stacks</small>
+            <small>{RECENT_BUILDS.length} entries · Events &amp; engineering stacks</small>
           </div>
         </div>
         <div className="hc-build-actions">
