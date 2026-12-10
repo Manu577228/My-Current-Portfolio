@@ -234,7 +234,6 @@ kbd{font:600 .68rem var(--sans);padding:.05rem .4rem;border-radius:.3rem;border:
 .rm-viz-t{fill:none;stroke:var(--cink);stroke-width:1.2;opacity:.35;transform-origin:60px 60px;}
 .rm-viz-b{fill:none;stroke:var(--line);stroke-width:9;stroke-linecap:round}
 .rm-viz-a{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:var(--len) 100;opacity:1}
-.rm-sec.is-in .rm-viz-a{stroke-dasharray:var(--len) 100;opacity:1}
 .rm-viz-o{fill:none;stroke:var(--cink);stroke-width:1;opacity:.4;transform-origin:60px 60px;}
 .rm-viz-c{position:relative;display:grid;gap:.05rem;text-align:center;line-height:1}
 .rm-viz-c b{font:800 1.4rem/1 var(--disp);letter-spacing:-.03em;color:var(--cink)}
@@ -258,7 +257,7 @@ kbd{font:600 .68rem var(--sans);padding:.05rem .4rem;border-radius:.3rem;border:
 .rm-met dt{font:600 .78rem var(--sans);color:var(--cmuted)}
 .rm-met dd{font:800 1.45rem/1.2 var(--disp);letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums}
 .rm-bar{position:relative;height:2.2rem;border-radius:.7rem;overflow:hidden;border:1px solid var(--line);background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%),var(--inner)}
-.rm-bar i{position:absolute;inset:0 auto 0 0;min-width:.5rem;background:var(--solid);width:100%;min-width:0;transform-origin:left center;transition:transform .48s var(--ease)}
+.rm-bar i{position:absolute;inset:0 auto 0 0;background:var(--solid);width:100%;min-width:0;transform-origin:left center;transition:transform .48s var(--ease)}
 .rm-bar b{position:absolute;right:.7rem;top:50%;transform:translateY(-50%);font:800 .85rem var(--sans);color:var(--cink)}
 
 /* ───────── experience ───────── */
@@ -423,7 +422,7 @@ kbd{font:600 .68rem var(--sans);padding:.05rem .4rem;border-radius:.3rem;border:
 .rm-panel{transform-origin:center center}
 .rm-pal{animation:rm-depth .28s var(--ease)}
 .rm-a11y{animation:rm-pop .25s var(--ease)}
-.rm .rm-hack-screen:has(>button){display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,var(--inner),transparent 72%),var(--base)}
+.rm .rm-hack-screen{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,var(--inner),transparent 72%),var(--base)}
 .rm-hack-play{display:flex;align-items:center;gap:.65rem;padding:.8rem 1.1rem;border:1px solid var(--line);border-radius:1rem;background:var(--card2);color:var(--cink);cursor:pointer;transition:transform .25s var(--ease),border-color .2s ease}
 .rm-hack-play svg{font-size:1.4rem;color:var(--blue)}
 .rm-hack-play:hover{border-color:var(--blue)}
@@ -446,3 +445,14 @@ kbd{font:600 .68rem var(--sans);padding:.05rem .4rem;border-radius:.3rem;border:
   .rm svg{transform:none}
 }
 @media print{.rm-reveal{animation:none!important;opacity:1;transform:none}}
+
+/* The shared router normally translates the entire page by its full height.
+   Keep this long dashboard in place so fixed controls and scroll stay stable. */
+.rm.page-enter{opacity:0;transform:none}
+.rm.page-enter-active{opacity:1;transform:none;transition:opacity .24s ease-out}
+.rm.page-exit{opacity:1;transform:none;pointer-events:none}
+.rm.page-exit-active{opacity:0;transform:none;transition:opacity .18s ease-out;pointer-events:none}
+.rm[data-calm=on].page-enter,.rm[data-calm=on].page-enter-active,.rm[data-calm=on].page-exit,.rm[data-calm=on].page-exit-active{opacity:1;transition:none}
+@media (prefers-reduced-motion:reduce){
+  .rm.page-enter,.rm.page-enter-active,.rm.page-exit,.rm.page-exit-active{opacity:1;transition:none}
+}
