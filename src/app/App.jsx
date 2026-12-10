@@ -31,7 +31,6 @@ import { Analytics } from "@vercel/analytics/react";
 import Headermain from "../header";
 import Loader from "../Loader/Loader";
 import "./App.css";
-import "./SpatialDesign.css";
 
 const SAFETY_MS = 120000;
 
@@ -360,108 +359,9 @@ function Cursor() {
   );
 }
 
-// A single observer and a single pointer frame, scoped to the current route.
-// Existing puzzle, project deck, Nova and form interactions keep their handlers.
-function useSpatialMotion(pathname, ready) {
-  useEffect(() => {
-    if (!ready) return undefined;
-    const main = document.getElementById("main");
-    if (!main) return undefined;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const revealSelector = ".ab-root .ed-hero, .ab-root .ed-side, .ab-root .say-group, .ab-root .wk-row, .ab-root .field-wrap, .ab-root .ed-end, .pf-head, .pd-widget, .pf-plate, .pd-section-head, .ct-signal .sg-head, .cf-widget, .ct-signal .sg-card, .hc-build-signal";
-    const tiltSelector = ".hc-door, .hc-fact, .hc-build-tile, .pd-widget, .cf-widget, .ab-root .wk-row";
-    let observer = null;
-    let active = null;
-    let bounds = null;
-    let frame = 0;
-    let px = 0;
-    let py = 0;
-    const targets = Array.from(main.querySelectorAll(revealSelector));
-    const tiles = Array.from(main.querySelectorAll(tiltSelector));
-    const seen = new WeakSet();
-    const reset = () => {
-      if (frame) cancelAnimationFrame(frame);
-      frame = 0;
-      if (active) {
-        active.classList.remove("sp-hover");
-        active.style.removeProperty("--sp-rx");
-        active.style.removeProperty("--sp-ry");
-      }
-      active = null;
-      bounds = null;
-    };
-    const draw = () => {
-      frame = 0;
-      if (!active || !bounds) return;
-      const x = Math.max(-1, Math.min(1, (px - bounds.left) / Math.max(1, bounds.width) * 2 - 1));
-      const y = Math.max(-1, Math.min(1, (py - bounds.top) / Math.max(1, bounds.height) * 2 - 1));
-      active.style.setProperty("--sp-rx", (-y * 7).toFixed(2) + "deg");
-      active.style.setProperty("--sp-ry", (x * 9).toFixed(2) + "deg");
-    };
-    const move = (e) => {
-      if (reduced.matches || !fine.matches || e.pointerType === "touch") return;
-      const target = e.target instanceof Element ? e.target.closest(tiltSelector) : null;
-      if (target !== active) {
-        reset();
-        if (!target || !main.contains(target)) return;
-        active = target;
-        bounds = target.getBoundingClientRect();
-        target.classList.add("sp-tilt", "sp-hover");
-      }
-      if (!active) return;
-      px = e.clientX;
-      py = e.clientY;
-      if (!frame) frame = requestAnimationFrame(draw);
-    };
-    const configure = () => {
-      reset();
-      observer?.disconnect();
-      observer = null;
-      if (reduced.matches) {
-        targets.forEach((el) => el.classList.remove("sp-arrive"));
-        return;
-      }
-      if (typeof IntersectionObserver === "undefined") return;
-      observer = new IntersectionObserver((entries) => {
-        entries.forEach(({ target, isIntersecting }) => {
-          if (!isIntersecting || seen.has(target)) return;
-          observer?.unobserve(target);
-          seen.add(target);
-          if (!target.matches(":focus-within")) target.classList.add("sp-arrive");
-        });
-      }, { rootMargin: "0px 0px 80px 0px", threshold: 0 });
-      targets.forEach((el) => { if (!seen.has(el)) observer.observe(el); });
-    };
-    tiles.forEach((el) => el.classList.add("sp-tilt"));
-    configure();
-    main.addEventListener("pointermove", move, { passive: true });
-    main.addEventListener("pointerleave", reset);
-    window.addEventListener("scroll", reset, { passive: true });
-    window.addEventListener("resize", reset);
-    window.addEventListener("blur", reset);
-    reduced.addEventListener?.("change", configure);
-    fine.addEventListener?.("change", reset);
-    return () => {
-      reset();
-      observer?.disconnect();
-      targets.forEach((el) => el.classList.remove("sp-arrive"));
-      tiles.forEach((el) => el.classList.remove("sp-tilt", "sp-hover"));
-      main.removeEventListener("pointermove", move);
-      main.removeEventListener("pointerleave", reset);
-      window.removeEventListener("scroll", reset);
-      window.removeEventListener("resize", reset);
-      window.removeEventListener("blur", reset);
-      reduced.removeEventListener?.("change", configure);
-      fine.removeEventListener?.("change", reset);
-    };
-  }, [pathname, ready]);
-}
-
 function Shell() {
   const [ready, finishLoader] = useReady();
   const { pathname } = useLocation();
-  useSpatialMotion(pathname, ready);
 
   useEffect(() => {
     window.scrollTo(0, 0);
