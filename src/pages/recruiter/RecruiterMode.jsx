@@ -236,54 +236,23 @@ const Switch = ({ on, onChange, children, hint }) => (
   </button>
 );
 
-const useSeen = (calm) => {
-  const ref = useRef(null);
-  const [seen, setSeen] = useState(Boolean(calm));
-  useEffect(() => {
-    if (calm || seen || typeof IntersectionObserver === "undefined") {
-      setSeen(true);
-      return undefined;
-    }
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setSeen(true);
-        io.disconnect();
-      }
-    }, { threshold: 0.2 });
-    if (ref.current) io.observe(ref.current);
-    return () => io.disconnect();
-  }, [calm, seen]);
-  return [ref, seen];
-};
+// Keep the evidence readable immediately, without per-frame React renders.
+const Count = ({ value }) => <b>{value}</b>;
 
-const Count = ({ value, calm }) => {
-  const m = /^(\d+)(.*)$/.exec(value);
-  const end = m ? +m[1] : 0;
-  const numeric = Boolean(m);
-  const tail = m ? m[2] : "";
-  const [n, setN] = useState(calm || !numeric ? end : 0);
-  const ref = useRef(null);
-  useEffect(() => {
-    if (calm || !numeric || typeof IntersectionObserver === "undefined") {
-      setN(end);
-      return undefined;
-    }
-    let raf;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const tick = (t) => {
-        const p = Math.min(1, (t - t0) / 1100);
-        setN(Math.round(end * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    });
-    if (ref.current) io.observe(ref.current);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [end, calm, numeric]);
-  return <b ref={ref}>{numeric ? `${n}${tail}` : value}</b>;
+// Drive previews are expensive independent documents. Mount only on request.
+const HackathonVideo = ({ id, name }) => {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className="rm-hack-screen">
+      {loaded ? (
+        <iframe src={`https://drive.google.com/file/d/${id}/preview`} title={`${name} — demo video`} allow="autoplay; fullscreen" allowFullScreen />
+      ) : (
+        <button type="button" className="rm-hack-play" onClick={() => setLoaded(true)} aria-label={`Load ${name} demo video`}>
+          <PiYoutubeLogo aria-hidden="true" /> Load video
+        </button>
+      )}
+    </div>
+  );
 };
 
 const Palette = ({ items, onPick, onClose }) => {
@@ -374,31 +343,51 @@ export const RecruiterMode = () => {
   const h1 = useRef(null);
   const root = useRef(null);
   const opener = useRef(null);
-  const [perfRef, perfSeen] = useSeen(prefs.calm);
+
+  useEffect(() => {
+    const progress = root.current?.querySelector(".rm-prog i");
+    if (!progress) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const h = document.documentElement;
+      const ratio = Math.max(0, Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)));
+      progress.style.setProperty("--p", ratio.toFixed(4));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    if (ro && root.current) ro.observe(root.current);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) cancelAnimationFrame(frame);
+      ro?.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const el = root.current;
-    if (!el) return undefined;
-    const on = () => {
-      const h = document.documentElement;
-      el.style.setProperty("--p", (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)).toFixed(4));
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-  useEffect(() => {
-    const els = root.current ? [...root.current.querySelectorAll(".rm-sec")] : [];
-    if (prefs.calm || typeof IntersectionObserver === "undefined") {
-      els.forEach((e) => e.classList.add("is-in"));
-      return undefined;
-    }
-    const io = new IntersectionObserver((list) => list.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-    }), { threshold: 0.08 });
-    els.forEach((e) => io.observe(e));
+    if (!el || prefs.calm || mq("(prefers-reduced-motion: reduce)") || typeof IntersectionObserver === "undefined") return undefined;
+    const targets = el.querySelectorAll(".rm-top, .rm-dash > .rm-panel, .rm-sec .rm-sh, .rm-sec .rm-panel, .rm-end");
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const target = entry.target;
+        io.unobserve(target);
+        if (target.dataset.rmSeen) continue;
+        target.dataset.rmSeen = "true";
+        // Avoid starting a reveal on already-visible content after a fast scroll.
+        if (!target.matches(":focus-within")) target.classList.add("rm-reveal");
+      }
+    }, { rootMargin: "0px 0px 100px 0px", threshold: 0 });
+    targets.forEach((target) => { if (!target.dataset.rmSeen && !target.querySelector(".rm-panel")) io.observe(target); });
     return () => io.disconnect();
-  }, [prefs.calm]);
+  }, [prefs.calm, lens, tech, query, kind]);
   useEffect(() => { if (h1.current) h1.current.focus({ preventScroll: true }); }, []);
   useEffect(() => {
     const el = root.current;
@@ -452,7 +441,7 @@ export const RecruiterMode = () => {
     const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean);
     const io = new IntersectionObserver((entries) => {
       const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (seen[0]) setActive(seen[0].target.id);
+      if (seen[0]) setActive((current) => current === seen[0].target.id ? current : seen[0].target.id);
     }, { rootMargin: "-18% 0px -66% 0px" });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -466,7 +455,7 @@ export const RecruiterMode = () => {
   const jump = (id) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.scrollIntoView({ behavior: prefs.calm ? "auto" : "smooth", block: "start" });
+    el.scrollIntoView({ behavior: prefs.calm || mq("(prefers-reduced-motion: reduce)") ? "instant" : "smooth", block: "start" });
     el.focus({ preventScroll: true });
     setActive(id);
   };
@@ -595,19 +584,7 @@ export const RecruiterMode = () => {
         data-contrast={prefs.contrast ? "high" : "normal"}
         data-readable={prefs.readable ? "on" : "off"}
         data-calm={prefs.calm ? "on" : "off"}
-        onPointerMove={(e) => {
-          e.currentTarget.style.setProperty("--gx", `${e.clientX}px`);
-          e.currentTarget.style.setProperty("--gy", `${e.clientY}px`);
-          const el = e.target.closest && e.target.closest(".rm-panel");
-          if (!el) return;
-          const r = el.getBoundingClientRect();
-          el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-          el.style.setProperty("--my", `${e.clientY - r.top}px`);
-          if (r.width < 520 && !prefs.calm) {
-            el.style.setProperty("--ty", `${((e.clientX - r.left) / r.width - 0.5) * 9}deg`);
-            el.style.setProperty("--tx", `${-((e.clientY - r.top) / r.height - 0.5) * 9}deg`);
-          }
-        }}
+
       >
         <div className="rm-bg" aria-hidden="true" />
         <div className="rm-prog" aria-hidden="true"><i /></div>
@@ -841,7 +818,7 @@ export const RecruiterMode = () => {
                       {h.videos.map(v => (
                         <div key={v.id} className="rm-hack-video">
                           <div className="rm-hack-caption"><PiYoutubeLogo aria-hidden="true" />{v.title}</div>
-                          <div className="rm-hack-screen"><iframe src={`https://drive.google.com/file/d/${v.id}/preview`} title={`${h.name} — ${v.title}`} loading="lazy" allow="autoplay; fullscreen" allowFullScreen /></div>
+                          <HackathonVideo id={v.id} name={h.name} />
                           <div className="rm-row"><Ext className="rm-btn" href={`https://drive.google.com/file/d/${v.id}/view`}><PiArrowUpRight aria-hidden="true" />Open in Google Drive</Ext></div>
                         </div>
                       ))}
@@ -880,7 +857,7 @@ export const RecruiterMode = () => {
                 </ul>
               </section>
 
-              <section id="rm-perf" tabIndex={-1} aria-labelledby="rm-perf-h" className="rm-sec" ref={perfRef}>
+              <section id="rm-perf" tabIndex={-1} aria-labelledby="rm-perf-h" className="rm-sec">
                 <SecHead n="03" id="rm-perf-h" Icon={PiChartBar} title="Performance" count="k6 results" sub="Load and stress test results for the systems I shipped. Bars show p95 latency on a 0 to 500 ms scale, shorter is better." />
                 <ul className="rm-perf">
                   {PERF.map((t, i) => (
@@ -895,7 +872,7 @@ export const RecruiterMode = () => {
                       </dl>
                       {t.p95 != null && (
                         <div className="rm-bar" role="img" aria-label={`p95 latency ${t.p95} milliseconds on a 0 to 500 millisecond scale`}>
-                          <i style={{ width: perfSeen ? `${Math.min(100, t.p95 / 5)}%` : "0%" }} />
+                          <i style={{ transform: `scaleX(${Math.min(1, t.p95 / 500)})` }} />
                           <b>{t.p95} ms</b>
                         </div>
                       )}
