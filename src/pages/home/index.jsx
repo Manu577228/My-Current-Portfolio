@@ -216,6 +216,7 @@ const Fact = ({ icon, code, title, text }) => (
 
 const RECENT_BUILDS = [
   { name: "STERILE OS", event: "Twilio Voice AI Hackathon · Track 1", stack: ["Twilio", "ConversationRelay", "Groq AI", "Neon", "TypeScript"] },
+  { name: "DEAD SIGNAL", event: "Twilio Voice AI Hackathon · Track 2", stack: ["Twilio", "ConversationRelay", "FastAPI", "Groq AI", "Three.js"] },
   { name: "ContextHeist", event: "Netlify Unwrapped 2026 · Track 2", stack: ["AI", "Knowledge validation", "Evidence"] },
   { name: "NexusTwin", event: "Atlassian Codegeist 2026", stack: ["Atlassian Forge", "Rovo AI", "React", "TypeScript"] },
   { name: "HydroGrid", event: "GeeksforGeeks × OpenAI Codex Challenge", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
