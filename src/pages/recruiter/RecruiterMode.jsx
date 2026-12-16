@@ -68,7 +68,7 @@ const HACKATHONS = [
   { name: "DEAD SIGNAL", event: "Twilio Voice AI Hackathon · Track 2 — Voice-First NPC", pitch: "An interactive sci-fi voice experience where callers speak to NOVA, an AI aboard a failing orbital station. Twilio ConversationRelay connects live telephone calls to a deterministic mission engine with revision-safe state, optional browser pairing and three distinct narrative endings.", tags: ["Twilio Voice", "ConversationRelay", "FastAPI", "Groq AI", "React & Three.js"], repo: "DeadSignal", live: "https://dead-signal-nova.onrender.com", videos: [{ title: "Extended product demo · 4:56", id: "12VTsExLMA9Er8kBHNydhjcz0oc3iTKv9", url: "https://drive.google.com/file/d/12VTsExLMA9Er8kBHNydhjcz0oc3iTKv9/view?usp=drive_link" }] },
   { name: "ContextHeist", event: "Hackathon prototype", pitch: "An evidence-driven AI knowledge challenge that exposes missing operational context and lets authorized humans validate answers.", tags: ["AI", "Knowledge validation", "Evidence"], repo: "ContextHeist", videos: [{ title: "Complete product walkthrough · 2:30", id: "1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG", url: "https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?pli=1" }] },
   { name: "NexusTwin", event: "Atlassian Codegeist 2026", pitch: "A Jira organizational digital twin that models dependency cascades, simulates disruptions and evaluates recovery options before human approval.", tags: ["Atlassian Forge", "Rovo AI", "React & TypeScript", "Graph algorithms"], repo: "NexusTwin", videos: [{ title: "Complete product demo · 4K", id: "9xYdDPa3ROs", provider: "youtube", url: "https://youtu.be/9xYdDPa3ROs?si=OTCDF_bfijDO_agY" }] },
-  { name: "HydroGrid", event: "GeeksforGeeks × OpenAI Build with Codex Challenge", pitch: "A disaster response and rescue coordination prototype featuring flood-aware routing, resource allocation and reproducible simulation.", tags: ["Graph algorithms", "Simulation", "Disaster response"], repo: "HydroGrid", videos: [{ title: "Product full demo", id: "1FmsFFsrT8vD9kF-BMhG-OohGTDQN_t1L" }] },
+  { name: "Floodveya", event: "GeeksforGeeks × OpenAI Build with Codex Challenge", pitch: "A disaster response and rescue coordination prototype featuring flood-aware routing, resource allocation and reproducible simulation.", tags: ["Graph algorithms", "Simulation", "Disaster response"], repo: "Floodveya", videos: [{ title: "Product full demo", id: "1255932519", provider: "vimeo", url: "https://vimeo.com/1255932519?share=copy&fl=sv&fe=ci" }] },
 ];
 
 const PROFILES = [
@@ -246,7 +246,7 @@ const HackathonVideo = ({ id, name, provider }) => {
   return (
     <div className="rm-hack-screen">
       {loaded ? (
-        <iframe src={provider === "youtube" ? `https://www.youtube.com/embed/${id}` : `https://drive.google.com/file/d/${id}/preview`} title={`${name} — demo video`} allow="autoplay; fullscreen" allowFullScreen />
+        <iframe src={provider === "youtube" ? `https://www.youtube.com/embed/${id}` : provider === "vimeo" ? `https://player.vimeo.com/video/${id}` : `https://drive.google.com/file/d/${id}/preview`} title={`${name} — demo video`} allow="autoplay; fullscreen" allowFullScreen />
       ) : (
         <button type="button" className="rm-hack-play" onClick={() => setLoaded(true)} aria-label={`Load ${name} demo video`}>
           <PiYoutubeLogo aria-hidden="true" /> Load video
@@ -820,7 +820,7 @@ export const RecruiterMode = () => {
                         <div key={v.id} className="rm-hack-video">
                           <div className="rm-hack-caption"><PiYoutubeLogo aria-hidden="true" />{v.title}</div>
                           <HackathonVideo id={v.id} name={h.name} provider={v.provider} />
-                          <div className="rm-row"><Ext className="rm-btn" href={v.url || `https://drive.google.com/file/d/${v.id}/view`}><PiArrowUpRight aria-hidden="true" />{v.provider === "youtube" ? "Open in YouTube" : "Open in Google Drive"}</Ext></div>
+                          <div className="rm-row"><Ext className="rm-btn" href={v.url || `https://drive.google.com/file/d/${v.id}/view`}><PiArrowUpRight aria-hidden="true" />{v.provider === "youtube" ? "Open in YouTube" : v.provider === "vimeo" ? "Open in Vimeo" : "Open in Google Drive"}</Ext></div>
                         </div>
                       ))}
                     </article>
