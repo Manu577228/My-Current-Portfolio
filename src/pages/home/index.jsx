@@ -219,10 +219,10 @@ const RECENT_BUILDS = [
   { name: "DEAD SIGNAL", event: "Twilio Voice AI Hackathon · Track 2", stack: ["Twilio", "ConversationRelay", "FastAPI", "Groq AI", "Three.js"] },
   { name: "ContextHeist", event: "Netlify Unwrapped 2026 · Track 2", stack: ["AI", "Knowledge validation", "Evidence"] },
   { name: "NexusTwin", event: "Atlassian Codegeist 2026", stack: ["Atlassian Forge", "Rovo AI", "React", "TypeScript"] },
-  { name: "HydroGrid", event: "GeeksforGeeks × OpenAI Codex Challenge", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
-  { name: "HydroGrid", event: "AGENTRA 2K26", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
-  { name: "HydroGrid", event: "Open Agentic Web Challenge by Cognizant", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
-  { name: "HydroGrid", event: "Creators AI Winter Challenge", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
+  { name: "Floodveya", event: "GeeksforGeeks × OpenAI Codex Challenge", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
+  { name: "Floodveya", event: "AGENTRA 2K26", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
+  { name: "Floodveya", event: "Open Agentic Web Challenge by Cognizant", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
+  { name: "Floodveya", event: "Creators AI Winter Challenge", stack: ["Graph algorithms", "Simulation", "Disaster response"] },
 ];
 
 const HackathonSignal = () => {
