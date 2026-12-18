@@ -215,6 +215,7 @@ const Fact = ({ icon, code, title, text }) => (
 );
 
 const RECENT_BUILDS = [
+  { name: "AgentEscrow", event: "Stellar Hacks: Full Orbit 2026", stack: ["Stellar", "Soroban", "Rust", "Next.js", "Ollama"], demo: "https://vimeo.com/1256453498?share=copy&fl=sv&fe=ci", live: "https://web-manu-bharadwajs-projects.vercel.app/", repo: "https://github.com/Manu577228/AgentEscrow" },
   { name: "STERILE OS", event: "Twilio Voice AI Hackathon · Track 1", stack: ["Twilio", "ConversationRelay", "Groq AI", "Neon", "TypeScript"] },
   { name: "DEAD SIGNAL", event: "Twilio Voice AI Hackathon · Track 2", stack: ["Twilio", "ConversationRelay", "FastAPI", "Groq AI", "Three.js"] },
   { name: "ContextHeist", event: "Netlify Unwrapped 2026 · Track 2", stack: ["AI", "Knowledge validation", "Evidence"] },
@@ -234,6 +235,7 @@ const HackathonSignal = () => {
         <span className="hc-build-event">{build.event}</span>
         <strong>{build.name}</strong>
         <div className="hc-build-stack">{build.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
+        {build.demo && <div className="hc-build-links"><a href={build.demo} target="_blank" rel="noopener noreferrer">Watch demo ↗</a><a href={build.live} target="_blank" rel="noopener noreferrer">Live site ↗</a><a href={build.repo} target="_blank" rel="noopener noreferrer">Source ↗</a></div>}
       </div>
     </li>
   ));
@@ -261,7 +263,7 @@ const HackathonSignal = () => {
         .hc-build-event{font:600 .68rem/1.25 var(--hc-sans);color:var(--t55)}
         .hc-build-info strong{font:800 .98rem/1.15 var(--hc-wide);color:var(--ink)}
         .hc-build-stack{display:flex;flex-wrap:wrap;gap:.22rem}
-        .hc-build-stack span{font:700 .64rem/1.2 var(--hc-sans);padding:.2rem .4rem;border-radius:.35rem;background:rgba(var(--hc-acc-rgb),.11);color:var(--acc)}
+        .hc-build-links{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.25rem}.hc-build-links a{font:700 .67rem/1.3 var(--hc-sans);color:var(--acc);text-decoration:underline;text-underline-offset:3px}.hc-build-links a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.hc-build-stack span{font:700 .64rem/1.2 var(--hc-sans);padding:.2rem .4rem;border-radius:.35rem;background:rgba(var(--hc-acc-rgb),.11);color:var(--acc)}
         .hc-build-window:hover .hc-build-track,.hc-build-window:focus-within .hc-build-track{animation-play-state:paused}
         .hc-build-signal.is-paused .hc-build-window{overflow-x:auto}
         .hc-build-signal.is-paused .hc-build-track{animation:none}
