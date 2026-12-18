@@ -91,6 +91,15 @@ const skills = [
 
 const dataportfolio = [
   {
+    title: "AgentEscrow",
+    img: "https://raw.githubusercontent.com/Manu577228/AgentEscrow/main/docs/assets/agentescrow-demo-preview.svg",
+    description: "Stellar Soroban escrow for AI-agent deliverables: SHA-256 proof-based settlement, deadline refunds, live Testnet RPC evidence and an Ollama artifact demonstration. 14 contract and 20 SDK tests passed.",
+    link: "https://github.com/Manu577228/AgentEscrow",
+    demo: "https://vimeo.com/1256453498?share=copy&fl=sv&fe=ci",
+    live: "https://web-manu-bharadwajs-projects.vercel.app/",
+    stack: ["Rust", "Soroban", "Stellar", "Next.js", "FastAPI", "Ollama"],
+  },
+  {
     title: "URL Shortener Service",
     img: "/project-images/url-shortener.png",
     description:
