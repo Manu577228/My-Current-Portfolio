@@ -64,6 +64,7 @@ const SECTIONS = [
 
 
 const HACKATHONS = [
+  { name: "AgentEscrow", event: "Stellar Hacks: Full Orbit 2026", pitch: "Programmable escrow for AI-agent deliverables on Stellar Testnet. Soroban-enforced SHA-256 artifact matching, settlement, deadline refunds, and independently inspectable transactions.", tags: ["Rust", "Soroban", "Stellar Testnet", "Ollama", "Next.js"], repo: "AgentEscrow", live: "https://web-manu-bharadwajs-projects.vercel.app/", videos: [{ title: "Complete cinematic product demo", id: "1256453498", provider: "vimeo", url: "https://vimeo.com/1256453498?share=copy&fl=sv&fe=ci" }] },
   { name: "STERILE OS", event: "Twilio Voice AI Hackathon · Track 1", pitch: "A voice-first surgical workflow simulation where Nova proposes actions, authorized humans approve them, and an auditable ledger records the outcome using synthetic data.", tags: ["Twilio Voice & SMS", "ConversationRelay", "Groq AI", "Neon PostgreSQL", "TypeScript"], repo: "Sterile-OS", live: "https://sterile-os.vercel.app/", videos: [{ title: "Extended product walkthrough", id: "1w97xpg0sxp--EZd_NI-i-B44GXzLZcRy", url: "https://drive.google.com/file/d/1w97xpg0sxp--EZd_NI-i-B44GXzLZcRy/view?usp=drive_link" }] },
   { name: "DEAD SIGNAL", event: "Twilio Voice AI Hackathon · Track 2 — Voice-First NPC", pitch: "An interactive sci-fi voice experience where callers speak to NOVA, an AI aboard a failing orbital station. Twilio ConversationRelay connects live telephone calls to a deterministic mission engine with revision-safe state, optional browser pairing and three distinct narrative endings.", tags: ["Twilio Voice", "ConversationRelay", "FastAPI", "Groq AI", "React & Three.js"], repo: "DeadSignal", live: "https://dead-signal-nova.onrender.com", videos: [{ title: "Extended product demo · 4:56", id: "12VTsExLMA9Er8kBHNydhjcz0oc3iTKv9", url: "https://drive.google.com/file/d/12VTsExLMA9Er8kBHNydhjcz0oc3iTKv9/view?usp=drive_link" }] },
   { name: "ContextHeist", event: "Hackathon prototype", pitch: "An evidence-driven AI knowledge challenge that exposes missing operational context and lets authorized humans validate answers.", tags: ["AI", "Knowledge validation", "Evidence"], repo: "ContextHeist", videos: [{ title: "Complete product walkthrough · 2:30", id: "1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG", url: "https://drive.google.com/file/d/1b_BAnanyuTCjIgtHj6l7CExUF8-uoYrG/view?pli=1" }] },
@@ -485,6 +486,7 @@ export const RecruiterMode = () => {
           stack: (pin && pin.stack) || item.stack || STACKS[item.title] || [],
           link: (pin && pin.link) || item.link,
           repo: pin && pin.repo,
+          demo: (pin && pin.demo) || item.demo,
           pitch: pin ? pin.pitch : clip(item.description),
           featured: Boolean(pin),
           rank: pin ? pin.rank : FEATURED.length + i,
@@ -946,6 +948,7 @@ export const RecruiterMode = () => {
                             <div className="rm-row">
                               {p.link && <Ext className="rm-btn is-solid" href={p.link}><PiArrowUpRight aria-hidden="true" />Live demo</Ext>}
                               {p.repo && <Ext className="rm-btn" href={p.repo}><PiGithubLogo aria-hidden="true" />Source</Ext>}
+                              {p.demo && <Ext className="rm-btn" href={p.demo}><PiYoutubeLogo aria-hidden="true" />Watch demo</Ext>}
                             </div>
                           </div>
                         </article>
