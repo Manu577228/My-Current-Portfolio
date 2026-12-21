@@ -283,7 +283,7 @@ export const FEATURED = [
     title: "AgentEscrow",
     link: "https://web-manu-bharadwajs-projects.vercel.app/",
     repo: "https://github.com/Manu577228/AgentEscrow",
-    demo: "https://vimeo.com/1256453498?share=copy&fl=sv&fe=ci",
+    demo: "https://vimeo.com/1256864989",
     pitch: "Stellar Testnet escrow for autonomous AI-agent deliverables. Rust Soroban contract verifies SHA-256 commitments for settlement, supports deadline refunds, and exposes live on-chain evidence. 14 contract tests, 20 SDK tests, and eight successful Testnet transactions.",
     stack: ["Rust", "Soroban", "Stellar", "Next.js", "FastAPI", "Ollama"],
   },

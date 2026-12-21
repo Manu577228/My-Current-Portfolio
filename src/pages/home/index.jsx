@@ -215,7 +215,7 @@ const Fact = ({ icon, code, title, text }) => (
 );
 
 const RECENT_BUILDS = [
-  { name: "AgentEscrow", event: "Stellar Hacks: Full Orbit 2026", stack: ["Stellar", "Soroban", "Rust", "Next.js", "Ollama"], demo: "https://vimeo.com/1256453498?share=copy&fl=sv&fe=ci", live: "https://web-manu-bharadwajs-projects.vercel.app/", repo: "https://github.com/Manu577228/AgentEscrow" },
+  { name: "AgentEscrow", event: "Stellar Hacks: Full Orbit 2026", stack: ["Stellar", "Soroban", "Rust", "Next.js", "Ollama"], demo: "https://vimeo.com/1256864989", live: "https://web-manu-bharadwajs-projects.vercel.app/", repo: "https://github.com/Manu577228/AgentEscrow" },
   { name: "STERILE OS", event: "Twilio Voice AI Hackathon · Track 1", stack: ["Twilio", "ConversationRelay", "Groq AI", "Neon", "TypeScript"] },
   { name: "DEAD SIGNAL", event: "Twilio Voice AI Hackathon · Track 2", stack: ["Twilio", "ConversationRelay", "FastAPI", "Groq AI", "Three.js"] },
   { name: "ContextHeist", event: "Netlify Unwrapped 2026 · Track 2", stack: ["AI", "Knowledge validation", "Evidence"] },
