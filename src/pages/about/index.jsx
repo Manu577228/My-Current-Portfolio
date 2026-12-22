@@ -23,7 +23,7 @@
  *  ╚══════════════════════════════════════════════════════════════════╝
  */
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useMemo, useRef } from "react";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { Container } from "react-bootstrap";
@@ -32,12 +32,8 @@ import { Link } from "react-router-dom";
 import { Narrator } from "./Narrator";
 import SkillOrb from "./SkillOrb";
 import { PROFILE_DECK } from "./aboutFantasticData";
-import { GooGlyph, TechIcon } from "../../components/liquid";
+import { GooGlyph } from "../../components/liquid";
 import { PiUserCircle, PiBookOpen, PiBriefcase, PiCode, PiChatCircleText, PiArrowUpRight } from "react-icons/pi";
-
-const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
-const reducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const toSentenceGroups = (text) =>
   text
@@ -54,45 +50,8 @@ const toSentenceGroups = (text) =>
 
 export const About = () => {
   const rootRef = useRef(null);
-  const textRef = useRef(null);
 
   const groups = useMemo(() => toSentenceGroups(dataabout.aboutme), []);
-
-  useEffect(() => {
-    const reduce = reducedMotion();
-    let raf = 0;
-
-    const paintText = () => {
-      raf = 0;
-      const el = textRef.current;
-      if (!el) return;
-      const words = el.querySelectorAll(".rw");
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const start = vh * 0.85;
-      const end = vh * 0.35;
-      const p = clamp((start - rect.top) / (rect.height + (start - end)));
-      const edge = p * (words.length + 4);
-      words.forEach((w, i) => {
-        w.style.opacity = reduce
-          ? 1
-          : (0.38 + 0.62 * clamp((edge - i) / 4)).toFixed(3);
-      });
-    };
-
-    const kick = () => {
-      if (!raf) raf = requestAnimationFrame(paintText);
-    };
-
-    paintText();
-    window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", kick);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", kick);
-      window.removeEventListener("resize", kick);
-    };
-  }, []);
 
   return (
     <HelmetProvider>
@@ -117,7 +76,7 @@ export const About = () => {
               <h2 className="ed-h">{dataabout.title}</h2>
               <p className="ed-note">{PROFILE_DECK.storyIntroNote}</p>
             </div>
-            <div className="say-list" ref={textRef}>
+            <div className="say-list">
               {groups.map((sentences, gi) => (
                 <div className="say-group" key={gi}>
                   {sentences.map((sentence, si) => {
@@ -164,7 +123,7 @@ export const About = () => {
             </ul>
           </section>
 
-          <section className="ed-sec">
+          <section className="ed-sec ed-skills">
             <div className="ed-side">
               <GooGlyph tone="lime" className="liquid-section-icon"><PiCode /></GooGlyph>
               <h2 className="ed-h">Skills</h2>
@@ -174,11 +133,6 @@ export const About = () => {
               <div className="field-wrap">
                 <SkillOrb items={skills} />
               </div>
-              <ul className="skill-list" aria-label="All skills">
-                {skills.map((s, i) => (
-                  <li key={i}><TechIcon name={s.name} />{s.name}</li>
-                ))}
-              </ul>
             </div>
           </section>
 

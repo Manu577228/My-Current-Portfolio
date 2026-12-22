@@ -653,13 +653,7 @@ body::before { display: none; }
     100% { transform: translateY(-125%) scale(1.02); }
   }
   .ab-root .ed-hero,.ct-signal .sg-head { animation: nb-slab-in .8s var(--nb-ease) .08s both; }
-  @supports (animation-timeline: view()) {
-    .ab-root .ed-sec {
-      animation: nb-slab-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 18%;
-    }
-  }
+
 }
 :root .ct-root.ct-signal .cf-widget {
   border: 2px solid var(--nb-edge); border-radius: 12px; box-shadow: var(--nb-cast-small);
@@ -713,3 +707,38 @@ body::before { display: none; }
   .cl-root .cl-launch { height: 48px; padding: 0 13px 0 9px; }
   .cl-root .cl-launch svg { width: 1.7rem; height: 1.7rem; }
 }
+
+
+/* About must never depend on scroll-driven opacity or word-by-word fades.
+   The skills board stays in flow with a full-width, readable spatial layout. */
+.ab-root.ab-warm .ed-sec { animation: none; opacity: 1; transform: none; }
+.ab-root.ab-warm .ed-skills { display: block; }
+.ab-root.ab-warm .ed-skills .ed-side {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding-block: 1rem 1.3rem;
+}
+.ab-root.ab-warm .ed-skills .ed-side .liquid-section-icon {
+  grid-row: 1 / span 2;
+  margin: 0;
+}
+.ab-root.ab-warm .ed-skills .ed-note { margin-top: .25rem; max-width: none; }
+.ab-root.ab-warm .ed-skills .field-wrap {
+  background: var(--nb-tint-blue);
+  overflow: visible;
+  border-radius: 14px;
+}
+.ab-root.ab-warm .About-header :is(.say,.rw,.wk-row > span) {
+  opacity: 1 !important;
+}
+.ab-root.ab-warm.narrating .About-header .rw.now {
+  color: var(--nb-ink);
+  background: var(--nb-tint-lime);
+  text-decoration: underline;
+  text-decoration-color: var(--nb-accent);
+  text-underline-offset: .18em;
+}
+.ab-root.ab-warm .ed-skills .liquid-glyph-fluid { display: none; }

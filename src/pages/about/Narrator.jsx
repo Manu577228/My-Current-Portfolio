@@ -285,10 +285,17 @@ export const Narrator = ({ rootRef }) => {
         r.wk = -1;
         r.items.forEach((n, k) => n.classList.toggle("speaking", k === i));
         if (i >= 0 && ch.follow && Date.now() - r.userAt > 4000) {
-          r.items[i].scrollIntoView({
-            behavior: reduced() ? "auto" : "smooth",
-            block: "center",
-          });
+          // The skill grid can show several narrated tiles at once. Only
+          // scroll when the current tile falls outside the usable viewport.
+          const item = r.items[i];
+          const rect = item.getBoundingClientRect();
+          const dockTop = dockRef.current?.getBoundingClientRect().top ?? window.innerHeight;
+          if (ch.id !== "skills" || rect.top < 96 || rect.bottom > dockTop - 16) {
+            item.scrollIntoView({
+              behavior: reduced() ? "auto" : "smooth",
+              block: "center",
+            });
+          }
         }
       }
 

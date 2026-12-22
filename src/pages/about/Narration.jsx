@@ -88,6 +88,7 @@ export const chapters = [
     file: "/audio/about/04-skills.mp3",
     scroll: ".orb-field",
     spot: ".orb-tag",
+    follow: true,
     exact: true,
     lead: "And here is his toolkit: ".length,
     pad: 2,
