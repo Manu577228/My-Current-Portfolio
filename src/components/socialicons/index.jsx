@@ -246,9 +246,10 @@ export const Socialicons = () => {
   const rootRef = useRef(null);
 
   const startMin = useMemo(() => {
-    if (typeof window === "undefined") return false;
-    const dflt = window.innerWidth < 576 || window.innerHeight < 560;
-    return readFlag("claw-min", dflt);
+    if (typeof window === "undefined") return true;
+    // Start as a compact launcher so it never obscures the portfolio on arrival.
+    // Preserve the visitor’s saved expanded/minimized preference.
+    return readFlag("claw-min", true);
   }, []);
 
   useEffect(() => {

@@ -37,6 +37,8 @@ import { socialprofils } from "../content_option";
 import Themetoggle from "../components/themetoggle";
 import { Logo } from "./Logo";
 import { Jaguar } from "./Jaguar";
+import { GooGlyph, NavIcon } from "../components/liquid";
+import { PiLinkedinLogo, PiGithubLogo, PiYoutubeLogo } from "react-icons/pi";
 
 const LINKS = [
   { to: "/", label: "Home", note: "Start here" },
@@ -386,7 +388,9 @@ const Headermain = () => {
                 opacity: mark.w ? 1 : 0,
                 transform: `translateX(${mark.x}px)`,
               }}
-            />
+            >
+              <span className="liquid-dock-fluid"><i /><i /><i /></span>
+            </span>
             <ul
               className="bx-dock-list"
               onMouseLeave={() => {
@@ -410,6 +414,7 @@ const Headermain = () => {
                     onFocus={() => place(i)}
                     onBlur={() => place(activeIdx)}
                   >
+                    <NavIcon path={l.to} className="liquid-nav-icon" />
                     {l.label}
                   </Link>
                 </li>
@@ -515,7 +520,7 @@ const Headermain = () => {
                       aria-current={activeIdx === n ? "page" : undefined}
                     >
                       <span className="ml-idx">{pad(n + 1)}</span>
-                      <Word text={l.label} />
+                      <span className="liquid-menu-label"><GooGlyph tone={["lime","violet","blue","peach"][n]}><NavIcon path={l.to} /></GooGlyph><Word text={l.label} /></span>
                       <span className="ml-go">
                         <Arrow />
                       </span>
@@ -536,7 +541,7 @@ const Headermain = () => {
                   rel="noreferrer"
                   className="hd-soc"
                 >
-                  <b className="hd-soc-ic">{badge}</b>
+                  <b className="hd-soc-ic" aria-label={badge}>{name === "LinkedIn" ? <PiLinkedinLogo aria-hidden="true" /> : name === "Github" ? <PiGithubLogo aria-hidden="true" /> : <PiYoutubeLogo aria-hidden="true" />}</b>
                   <span>{name}</span>
                   <span className="hd-soc-ar">
                     <Arrow />

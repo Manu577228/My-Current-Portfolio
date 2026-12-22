@@ -42,6 +42,8 @@ import { dataportfolio, meta } from "../../content_option";
 import NovaDeck from "./Novadeck";
 import StackRush from "./StackRush";
 import { PORTFOLIO_DECK } from "./portfolioDeckData";
+import { GooGlyph, TechIcon } from "../../components/liquid";
+import { PiCode, PiLinkSimple, PiCrosshair, PiGameController, PiSquaresFour } from "react-icons/pi";
 
 const STACKS = {
   "URL Shortener Service": ["React", "Spring Boot", "MySQL"],
@@ -461,7 +463,7 @@ export const Portfolio = () => {
 
           <header className="pf-head">
             <p className="pf-eyebrow">Selected work</p>
-            <h1>Things I&rsquo;ve built.</h1>
+            <h1>Things I&rsquo;ve built. <GooGlyph tone="violet" className="liquid-hero-icon"><PiStack /></GooGlyph></h1>
             <p className="pf-lede">
               {n} full-stack builds, each with a screen, an engine and a place
               to keep the data. Swipe the reel, or tap a card to flip it and see
@@ -487,24 +489,24 @@ export const Portfolio = () => {
 
           <section className="pd-deck" aria-label="Project dashboard">
             <article className="pd-widget pd-widget--lead">
-              <span className="pd-k">{PORTFOLIO_DECK.indexCode}</span>
+              <span className="pd-k"><GooGlyph tone="lime"><PiStack /></GooGlyph>{PORTFOLIO_DECK.indexCode}</span>
               <strong>
                 {pad(cur)} <i>/</i> {total}
               </strong>
               <small>{PORTFOLIO_DECK.deckNote}</small>
             </article>
             <article className="pd-widget">
-              <span className="pd-k">{PORTFOLIO_DECK.stackLabel}</span>
+              <span className="pd-k"><GooGlyph tone="violet"><PiCode /></GooGlyph>{PORTFOLIO_DECK.stackLabel}</span>
               <strong>{String(techCount).padStart(2, "0")}</strong>
               <small>{PORTFOLIO_DECK.stackNote}</small>
             </article>
             <article className="pd-widget">
-              <span className="pd-k">{PORTFOLIO_DECK.linksLabel}</span>
+              <span className="pd-k"><GooGlyph tone="blue"><PiLinkSimple /></GooGlyph>{PORTFOLIO_DECK.linksLabel}</span>
               <strong>{String(linkCount).padStart(2, "0")}</strong>
               <small>{PORTFOLIO_DECK.linksNote}</small>
             </article>
             <article className="pd-widget">
-              <span className="pd-k">{PORTFOLIO_DECK.focusLabel}</span>
+              <span className="pd-k"><GooGlyph tone="peach"><PiCrosshair /></GooGlyph>{PORTFOLIO_DECK.focusLabel}</span>
               <strong className="pd-focus-value">
                 {p.tech.slice(0, 3).join(" · ") || "Full stack"}
               </strong>
@@ -705,7 +707,7 @@ export const Portfolio = () => {
                   {p.layers.flatMap((group, k) =>
                     group.map((t) => (
                       <li key={t} className={`l${k}`} title={LAYERS[k].short}>
-                        {t}
+                        <TechIcon name={t} />{t}
                       </li>
                     )),
                   )}
@@ -734,7 +736,7 @@ export const Portfolio = () => {
           <section className="pf-lineup" aria-label="All projects">
             <div className="pd-section-head">
               <span>{PORTFOLIO_DECK.lineupCode}</span>
-              <h4>{PORTFOLIO_DECK.lineupTitle}</h4>
+              <h4><GooGlyph tone="blue"><PiSquaresFour /></GooGlyph>{PORTFOLIO_DECK.lineupTitle}</h4>
               <p>{PORTFOLIO_DECK.lineupNote}</p>
             </div>
             <ul>
@@ -759,7 +761,7 @@ export const Portfolio = () => {
 
           <div className="pd-section-head pd-play-head">
             <span>{PORTFOLIO_DECK.playCode}</span>
-            <h4>{PORTFOLIO_DECK.playTitle}</h4>
+            <h4><GooGlyph tone="lime"><PiGameController /></GooGlyph>{PORTFOLIO_DECK.playTitle}</h4>
             <p>{PORTFOLIO_DECK.playNote}</p>
           </div>
           <StackRush project={p} index={cur} total={n} onNext={() => deal(1)} />

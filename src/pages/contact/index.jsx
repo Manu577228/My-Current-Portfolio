@@ -30,6 +30,8 @@ import "./contact-signal.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { meta, contactConfig } from "../../content_option";
 import { Container } from "react-bootstrap";
+import { GooGlyph } from "../../components/liquid";
+import { PiBroadcast, PiPulse, PiTextAa } from "react-icons/pi";
 import {
   PiArrowUpRight,
   PiBriefcase,
@@ -118,6 +120,7 @@ const HeroTitle = ({ text }) => {
       onPointerMove={onMove}
       onPointerLeave={onLeave}
     >
+      <GooGlyph tone="peach" className="liquid-hero-icon"><PiChatCircleText /></GooGlyph>
       {text.split(" ").map((word, wi) => (
         <span className="hero-word" key={wi} aria-hidden="true">
           {word.split("").map((c, ci) => (
@@ -260,7 +263,7 @@ const TopicPicker = ({ topic, onPick }) => (
           onClick={() => onPick(t)}
         >
           <span className="cf-topic-ico" aria-hidden="true">
-            <t.Icon />
+            <GooGlyph tone="blue" className="liquid-inline"><t.Icon /></GooGlyph>
           </span>
           <span className="cf-topic-label">{t.label}</span>
           <span className="cf-topic-tick" aria-hidden="true" />
@@ -709,17 +712,17 @@ export const ContactUs = () => {
 
           <section className="cf-deck" aria-label="Contact dashboard">
             <article className="cf-widget cf-widget--lead">
-              <span className="cf-k">{CONTACT_DECK.deskCode}</span>
+              <span className="cf-k"><GooGlyph tone="lime"><PiEnvelopeSimple /></GooGlyph>{CONTACT_DECK.deskCode}</span>
               <strong>{CONTACT_DECK.deskNote}</strong>
               <small>{CONTACT_DECK.ledeNote}</small>
             </article>
             <article className="cf-widget">
-              <span className="cf-k">{CONTACT_DECK.channelCode}</span>
+              <span className="cf-k"><GooGlyph tone="violet"><PiBroadcast /></GooGlyph>{CONTACT_DECK.channelCode}</span>
               <strong>{topic || "Open line"}</strong>
               <small>{CONTACT_DECK.channelNote}</small>
             </article>
             <article className="cf-widget" style={{ "--fill": meter }}>
-              <span className="cf-k">{CONTACT_DECK.messageCode}</span>
+              <span className="cf-k"><GooGlyph tone="blue"><PiTextAa /></GooGlyph>{CONTACT_DECK.messageCode}</span>
               <strong>
                 {formData.message.length}
                 <em className="cf-of"> chars</em>
@@ -728,7 +731,7 @@ export const ContactUs = () => {
               <small>{CONTACT_DECK.messageNote}</small>
             </article>
             <article className="cf-widget cf-widget--status" data-phase={phase}>
-              <span className="cf-k">{CONTACT_DECK.statusCode}</span>
+              <span className="cf-k"><GooGlyph tone="peach"><PiPulse /></GooGlyph>{CONTACT_DECK.statusCode}</span>
               <strong aria-live="polite">
                 <i className="cf-state" aria-hidden="true" />
                 {PHASE_LABEL[phase]}
@@ -762,7 +765,7 @@ export const ContactUs = () => {
                     className="ct-mail"
                     href={`mailto:${contactConfig.YOUR_EMAIL}`}
                   >
-                    {contactConfig.YOUR_EMAIL}
+                    <PiEnvelopeSimple aria-hidden="true" /> {contactConfig.YOUR_EMAIL}
                   </a>
                 </address>
                 <button

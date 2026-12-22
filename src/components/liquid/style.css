@@ -1,0 +1,145 @@
+/* A decorative liquid motion layer. Never filter text, images, or form controls. */
+.liquid-definitions { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.liquid-lime { --liquid: var(--nb-lime); }
+.liquid-violet { --liquid: var(--nb-violet); }
+.liquid-blue { --liquid: var(--nb-blue); }
+.liquid-peach { --liquid: var(--nb-peach); }
+.liquid-glyph {
+  --liquid: var(--nb-violet);
+  display: inline-grid; position: relative; isolation: isolate;
+  place-items: center; width: 2.85rem; height: 2.85rem; flex: none;
+  vertical-align: middle; color: #1b1c24; border: 1.5px solid #1b1c24;
+  border-radius: 12px; box-shadow: 3px 3px 0 #1b1c24;
+  background: var(--liquid); font-size: 1.65rem; line-height: 1;
+}
+.liquid-glyph.liquid-lime { --liquid: var(--nb-lime); }
+.liquid-glyph.liquid-blue { --liquid: var(--nb-blue); }
+.liquid-glyph.liquid-peach { --liquid: var(--nb-peach); }
+.liquid-glyph-symbol { display: grid; place-items: center; position: relative; z-index: 1; }
+.liquid-glyph-symbol > svg { display: block; width: 1em; height: 1em; flex-shrink: 0; }
+.liquid-glyph-fluid { position: absolute; inset: -1px; overflow: visible; pointer-events: none; z-index: -1; }
+.liquid-glyph-fluid i { position: absolute; width: 45%; height: 45%; left: 28%; top: 28%; border-radius: 50%; background: var(--liquid); }
+.liquid-glyph-fluid i:first-child { inset: 8%; width: auto; height: auto; border-radius: 30%; }
+.liquid-glyph.liquid-inline { width: 100%; height: 100%; background: transparent; box-shadow: none; border: 0; font-size: inherit; border-radius: inherit; }
+.liquid-inline .liquid-glyph-fluid { inset: 5%; opacity: 0; }
+.liquid-hero-icon { width: clamp(3.25rem,6.1vw,5.3rem); height: clamp(3.25rem,6.1vw,5.3rem); font-size: clamp(2.1rem,4.4vw,3.65rem); border-width: 2px; border-radius: 16px; transform: rotate(7deg); margin-inline: .08em; vertical-align: .12em; }
+.liquid-section-icon { width: 4.15rem; height: 4.15rem; font-size: 2.65rem; border-radius: 14px; margin-bottom: .8rem; }
+.liquid-tech-ico { width: 1em; height: 1em; flex: none; vertical-align: -.13em; }
+.hc-build-stack span, .pf-chips li, .ab-root .skill-list li,
+.rm .rm-chip, .rm .rm-pills button { display: inline-flex; align-items: center; gap: .35em; }
+.ab-root .skill-list li .liquid-tech-ico { font-size: 1.35em; }
+.hc-root .hc-build-index { display: grid; gap: .28rem; justify-items: center; }
+.hc-root .hc-build-index .liquid-glyph { width: 2.45rem; height: 2.45rem; font-size: 1.5rem; }
+.hc-root .hc-build-actions button { display: inline-flex; align-items: center; gap: .35em; }
+.hc-root .hc-build-actions svg { font-size: 1.1em; flex: none; }
+.site__header .bx-dock a.bx-lnk { display: flex; align-items: center; gap: .42rem; padding-inline: .8rem; }
+.liquid-nav-icon { height: 1.24em; width: 1.24em; flex: none; }
+.site__header .bx-slide { isolation: isolate; overflow: visible; }
+.liquid-dock-fluid { position: absolute; inset: 3px; z-index: -1; pointer-events: none; }
+.liquid-dock-fluid i { position: absolute; background: var(--nb-lime); border-radius: 50%; inset: 0 12%; }
+.liquid-dock-fluid i:nth-child(2) { inset: 24% 0 24% auto; width: 35%; }
+.liquid-dock-fluid i:nth-child(3) { inset: 24% auto 24% 0; width: 35%; }
+.liquid-menu-label { display: flex; align-items: center; gap: clamp(.5rem,2vw,1.5rem); min-width: 0; }
+.liquid-menu-label .liquid-glyph { width: clamp(2.8rem,6vw,5.4rem); height: clamp(2.8rem,6vw,5.4rem); font-size: clamp(1.8rem,4.2vw,3.7rem); border-width: 2px; }
+.liquid-menu-label .ml-word { min-width: 0; }
+.site__navigation .hd-soc-ic svg { width: 1.4em; height: 1.4em; }
+.pf-page .pd-k, .ct-signal .cf-k { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.pf-page .pd-k .liquid-glyph, .ct-signal .cf-k .liquid-glyph { width: 2.5rem; height: 2.5rem; font-size: 1.5rem; }
+.pf-page .pd-section-head h4 { display: flex; align-items: center; gap: .7rem; }
+.pf-page .pd-section-head h4 .liquid-glyph { width: 3rem; height: 3rem; font-size: 1.9rem; }
+.ab-root .wk-node > svg { display: block; font-size: 1rem; color: var(--nb-ink); width: 1em; height: 1em; }
+.ab-root .wk-node { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 8px; background: var(--nb-tint-violet); border: 1.5px solid var(--nb-edge); box-shadow: 2px 2px 0 var(--nb-shadow); }
+.ab-root .hello-go { display: inline-flex; align-items: center; gap: .6rem; }
+.ab-root .hello .liquid-section-icon { margin: 0; }
+.ct-signal .hero-title .liquid-hero-icon { margin-right: .18em; }
+.ct-signal .ct-mail > svg { vertical-align: -.12em; }
+.rm .rm-pills .liquid-inline { width: 1.4rem; height: 1.4rem; font-size: 1.3rem; color: currentColor; }
+.rm .rm-pills .liquid-inline svg { margin: 0; }
+.rm[data-contrast="high"] .liquid-glyph { background: #fff; color: #000; box-shadow: none; }
+.rm[data-contrast="high"] .liquid-inline { background: transparent; color: currentColor; }
+
+/* Two separate fluid sheets withdraw at different speeds, their droplets fuse
+   at the leading edge. The fixed wrapper never blocks clicks or scroll. */
+.liquid-curtain {
+  position: fixed; inset: 0; z-index: 9000; pointer-events: none;
+  overflow: hidden; visibility: hidden;
+}
+.liquid-curtain-layer { position: absolute; inset: 0; transform: translateY(-130%); }
+.liquid-curtain-lime { --curtain-fill: var(--nb-lime); }
+.liquid-curtain-violet { --curtain-fill: var(--nb-violet); }
+.liquid-curtain-fluid { position: absolute; inset: 0; }
+.liquid-curtain-fluid > i { display: block; position: absolute; background: var(--curtain-fill); }
+.liquid-curtain-sheet { top: -24%; left: -4%; width: 108%; height: 116%; }
+.liquid-curtain-drop {
+  width: 25vw; height: 27vh; border-radius: 49% 51% 52% 48%;
+  left: calc(var(--drop) * 16.6667% - 12.5vw); top: 82%;
+  transform-origin: 50% 0%;
+}
+.liquid-curtain-emblem { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%) rotate(-10deg); width: clamp(5.8rem,10vw,8rem); height: clamp(5.8rem,10vw,8rem); font-size: clamp(3.6rem,7vw,5rem); border-width: 3px; border-radius: 26px; box-shadow: 6px 6px 0 #1b1c24; }
+.liquid-burst { position: fixed; transform: translate(-50%,-50%); width: 1px; height: 1px; z-index: 8999; pointer-events: none; }
+.liquid-burst i { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--nb-lime); margin: -6px; }
+
+/* Gooey reactions across nav, feature tiles, branch badges and primary actions. */
+@media (prefers-reduced-motion: no-preference) {
+  .liquid-curtain { animation: liquid-visibility .98s linear both; }
+  .liquid-curtain-fluid { filter: url(#portfolio-liquid-wide); }
+  .liquid-curtain-lime { animation: liquid-withdraw .96s cubic-bezier(.73,0,.2,1) both; }
+  .liquid-curtain-violet { animation: liquid-withdraw .77s cubic-bezier(.65,0,.22,1) both; }
+  .liquid-curtain-drop { animation: liquid-stretch .8s cubic-bezier(.2,.7,.12,1) both; animation-delay: calc(var(--drop) * 18ms); }
+  .liquid-curtain-drop:nth-child(odd) { animation-direction: alternate; }
+  .liquid-curtain-emblem { animation: liquid-emblem .69s cubic-bezier(.3,.8,.25,1) both; }
+  .liquid-glyph-fluid { filter: url(#portfolio-liquid); }
+  .liquid-glyph-fluid i { transition: transform .68s cubic-bezier(.2,1.65,.4,1); }
+  .liquid-glyph-symbol { transition: transform .55s cubic-bezier(.24,1.65,.4,1); }
+  .liquid-glyph { transition: transform .55s var(--nb-spring), border-radius .38s ease; }
+  .liquid-inline .liquid-glyph-fluid { transition: opacity .25s ease; }
+  :is(.hc-door,.hc-fact,.hc-build-tile,.pd-widget,.cf-widget,.cf-topic,.ml,.ed-side,.ed-hero,.pf-head,.sg-head,.pd-section-head,.rm-pills button):is(:hover,:focus-within) .liquid-glyph:not(.liquid-hero-icon),
+  .liquid-glyph:hover { border-radius: 42% 58% 39% 61%; transform: rotate(-7deg) scale(1.04); }
+  :is(.hc-door,.hc-fact,.hc-build-tile,.pd-widget,.cf-widget,.cf-topic,.ml,.ed-side,.ed-hero,.pf-head,.sg-head,.pd-section-head,.rm-pills button):is(:hover,:focus-within) .liquid-glyph-fluid,
+  .liquid-glyph:hover .liquid-glyph-fluid { opacity: 1; }
+  :is(.hc-door,.hc-fact,.hc-build-tile,.pd-widget,.cf-widget,.cf-topic,.ml,.ed-side,.ed-hero,.pf-head,.sg-head,.pd-section-head,.rm-pills button):is(:hover,:focus-within) .liquid-glyph-fluid i:nth-child(2),
+  .liquid-glyph:hover .liquid-glyph-fluid i:nth-child(2) { transform: translate(75%,-85%) scale(1.2); }
+  :is(.hc-door,.hc-fact,.hc-build-tile,.pd-widget,.cf-widget,.cf-topic,.ml,.ed-side,.ed-hero,.pf-head,.sg-head,.pd-section-head,.rm-pills button):is(:hover,:focus-within) .liquid-glyph-fluid i:nth-child(3),
+  .liquid-glyph:hover .liquid-glyph-fluid i:nth-child(3) { transform: translate(-74%,78%) scale(.92); }
+  :is(.hc-door,.hc-fact,.hc-build-tile,.pd-widget,.cf-widget,.cf-topic,.ml,.ed-side,.ed-hero,.pf-head,.sg-head,.pd-section-head,.rm-pills button):is(:hover,:focus-within) .liquid-glyph-symbol,
+  .liquid-glyph:hover .liquid-glyph-symbol { transform: rotate(12deg) scale(1.15); }
+  .liquid-dock-fluid { filter: url(#portfolio-liquid); }
+  .liquid-dock-fluid i { transition: transform .55s var(--nb-spring); }
+  .bx-dock:hover .liquid-dock-fluid i:nth-child(2) { transform: translateX(35%) scale(1.15); }
+  .bx-dock:hover .liquid-dock-fluid i:nth-child(3) { transform: translateX(-35%) scale(.94); }
+  .bx-lnk .liquid-nav-icon, .liquid-tech-ico { transition: transform .42s var(--nb-spring); }
+  :is(.bx-lnk,.pf-chips li,.skill-list li,.rm-chip,.hc-build-stack span):hover > :is(.liquid-tech-ico,.liquid-nav-icon) { transform: scale(1.22) rotate(-10deg); }
+  .liquid-burst { filter: url(#portfolio-liquid); animation: liquid-burst-fade .62s ease-out both; }
+  .liquid-burst i { animation: liquid-pop .62s cubic-bezier(.19,1,.22,1) both; }
+  .liquid-burst i:nth-child(2n) { background: var(--nb-violet); width: 16px; height: 16px; }
+  .liquid-arrive { animation: liquid-arrive .75s var(--nb-ease) both; }
+  @keyframes liquid-visibility { 0%,99% { visibility: visible; } 100% { visibility: hidden; } }
+  @keyframes liquid-withdraw { 0%,13% { transform: translateY(0); } 100% { transform: translateY(-135%); } }
+  @keyframes liquid-stretch { 0% { transform: scaleY(.91) translateY(0); } 45% { transform: scaleY(1.4) translateY(12%); } 100% { transform: scaleY(.42) translateY(-30%); } }
+  @keyframes liquid-emblem { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.4) rotate(-20deg); } 35% { opacity: 1; transform: translate(-50%,-50%) scale(1.12) rotate(-8deg); } 100% { opacity: 0; transform: translate(-50%,-68%) scale(.76) rotate(12deg); } }
+  @keyframes liquid-pop { 0% { transform: rotate(var(--angle)) translateX(0) scale(.9); } 48% { transform: rotate(var(--angle)) translateX(25px) scale(1.4,.8); } 100% { transform: rotate(var(--angle)) translateX(40px) scale(.3); } }
+  @keyframes liquid-burst-fade { 0%,25% { opacity: .96; } 100% { opacity: 0; } }
+  @keyframes liquid-arrive { from { opacity: .45; translate: 0 17px; scale: .985; } to { opacity: 1; translate: 0 0; scale: 1; } }
+}
+@media (max-width: 575.98px) {
+  .liquid-hero-icon { width: 2.9rem; height: 2.9rem; font-size: 1.9rem; border-radius: 10px; }
+  .liquid-section-icon { width: 3.4rem; height: 3.4rem; font-size: 2.15rem; }
+  .liquid-menu-label { gap: .55rem; }
+  .liquid-menu-label .liquid-glyph { width: 2.65rem; height: 2.65rem; font-size: 1.65rem; border-radius: 10px; }
+  .site__navigation .ml { grid-template-columns: 1.9rem minmax(0,1fr) auto; }
+  .pf-page .pd-k,.ct-signal .cf-k { gap: .4rem; }
+  .pf-page .pd-k .liquid-glyph,.ct-signal .cf-k .liquid-glyph { width: 1.95rem; height: 1.95rem; font-size: 1.2rem; border-radius: 7px; box-shadow: 2px 2px 0 #1b1c24; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liquid-curtain,.liquid-burst { display: none; }
+  .liquid-glyph-fluid,.liquid-dock-fluid { display: none; }
+  .liquid-arrive { animation: none !important; }
+}
+.rm[data-calm="on"] :is(.liquid-glyph,.liquid-glyph-fluid,.liquid-glyph-fluid i,.liquid-glyph-symbol,.liquid-tech-ico,.liquid-arrive),
+.rm[data-contrast="high"] :is(.liquid-glyph,.liquid-glyph-fluid,.liquid-glyph-fluid i,.liquid-glyph-symbol,.liquid-tech-ico,.liquid-arrive) { animation: none !important; transition: none !important; transform: none !important; }
+.rm:is([data-calm="on"],[data-contrast="high"]) .liquid-glyph-fluid { display: none; }
+:root:has(.rm:is([data-calm="on"],[data-contrast="high"])) .liquid-curtain { display: none; }
+@media print {
+  .liquid-curtain,.liquid-burst,.liquid-glyph-fluid,.liquid-dock-fluid { display: none; }
+  .liquid-glyph { box-shadow: none; }
+}
