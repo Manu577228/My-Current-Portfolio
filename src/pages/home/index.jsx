@@ -415,8 +415,6 @@ export const Home = () => {
             </div>
           </header>
 
-          <HackathonSignal />
-
           <div className="hc-hero">
             <main className="hc-main">
               <p className="hc-eyebrow hc-in" style={{ "--n": 1 }}>
@@ -511,6 +509,8 @@ export const Home = () => {
               icon={<AiSend />}
             />
           </nav>
+
+          <HackathonSignal />
 
           <Reveal className="hc-facts">
             <Fact icon={<AiRadar />} code="Status" title="Open to build" text="Product, platform and frontend work" />
