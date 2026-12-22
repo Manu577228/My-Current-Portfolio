@@ -31,6 +31,7 @@ import { Analytics } from "@vercel/analytics/react";
 import Headermain from "../header";
 import Loader from "../Loader/Loader";
 import "./App.css";
+import { GooCurtain, LiquidEffects } from "../components/liquid";
 
 const SAFETY_MS = 120000;
 
@@ -380,7 +381,8 @@ function Shell() {
           </a>
           <ScrollProgress watch={pathname} />
 
-          <div key={pathname} className="route-curtain" aria-hidden="true" />
+          <LiquidEffects path={pathname} />
+          <GooCurtain key={pathname} path={pathname} />
 
           <Headermain />
           <main id="main" tabIndex={-1} key={pathname}>

@@ -32,6 +32,8 @@ import { Link } from "react-router-dom";
 import { Narrator } from "./Narrator";
 import SkillOrb from "./SkillOrb";
 import { PROFILE_DECK } from "./aboutFantasticData";
+import { GooGlyph, TechIcon } from "../../components/liquid";
+import { PiUserCircle, PiBookOpen, PiBriefcase, PiCode, PiChatCircleText, PiArrowUpRight } from "react-icons/pi";
 
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 const reducedMotion = () =>
@@ -103,7 +105,7 @@ export const About = () => {
           </Helmet>
 
           <header className="ed-hero">
-            <h1 className="hero-title">About me</h1>
+            <h1 className="hero-title">About me <GooGlyph tone="lime" className="liquid-hero-icon"><PiUserCircle /></GooGlyph></h1>
             <p className="ed-tour">
               Press play below and Nova will read this page to you.
             </p>
@@ -111,6 +113,7 @@ export const About = () => {
 
           <section className="ed-sec">
             <div className="ed-side">
+              <GooGlyph tone="violet" className="liquid-section-icon"><PiBookOpen /></GooGlyph>
               <h2 className="ed-h">{dataabout.title}</h2>
               <p className="ed-note">{PROFILE_DECK.storyIntroNote}</p>
             </div>
@@ -141,6 +144,7 @@ export const About = () => {
 
           <section className="ed-sec">
             <div className="ed-side">
+              <GooGlyph tone="blue" className="liquid-section-icon"><PiBriefcase /></GooGlyph>
               <h2 className="ed-h">Work timeline</h2>
               <p className="ed-note">{PROFILE_DECK.workIntroNote}</p>
             </div>
@@ -151,7 +155,7 @@ export const About = () => {
                   key={i}
                   tabIndex={0}
                 >
-                  <i className="wk-node" aria-hidden="true" />
+                  <i className="wk-node" aria-hidden="true"><PiBriefcase /></i>
                   {data.date && <span className="wk-date">{data.date}</span>}
                   <span className="wk-title">{data.jobtitle}</span>
                   <span className="wk-where">{data.where}</span>
@@ -162,6 +166,7 @@ export const About = () => {
 
           <section className="ed-sec">
             <div className="ed-side">
+              <GooGlyph tone="lime" className="liquid-section-icon"><PiCode /></GooGlyph>
               <h2 className="ed-h">Skills</h2>
               <p className="ed-note">{PROFILE_DECK.skillsIntroNote}</p>
             </div>
@@ -171,7 +176,7 @@ export const About = () => {
               </div>
               <ul className="skill-list" aria-label="All skills">
                 {skills.map((s, i) => (
-                  <li key={i}>{s.name}</li>
+                  <li key={i}><TechIcon name={s.name} />{s.name}</li>
                 ))}
               </ul>
             </div>
@@ -179,9 +184,10 @@ export const About = () => {
 
           <section className="ed-end">
             <div className="hello">
+              <GooGlyph tone="peach" className="liquid-section-icon"><PiChatCircleText /></GooGlyph>
               <p>Something here sparked an idea? Say hello.</p>
               <Link to="/contact" className="hello-go">
-                Get in touch
+                Get in touch <PiArrowUpRight aria-hidden="true" />
               </Link>
             </div>
           </section>

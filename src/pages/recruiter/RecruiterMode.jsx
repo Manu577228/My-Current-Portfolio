@@ -26,6 +26,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Helmet, HelmetProvider } from "react-helmet-async";
+import { GooGlyph, TechIcon } from "../../components/liquid";
 import {
   PiArrowCounterClockwise, PiArrowLeft, PiArrowUpRight, PiBriefcase,
   PiBrowsers, PiBuildings, PiChartBar, PiCheck, PiCode, PiCoffee, PiCommand,
@@ -782,7 +783,7 @@ export const RecruiterMode = () => {
                     const I = LENS_ICON[k] || PiSquaresFour;
                     return (
                       <button type="button" key={k} aria-pressed={lens === k} onClick={() => pick(k)}>
-                        <I aria-hidden="true" />{v.label}
+                        <GooGlyph tone="lime" className="liquid-inline"><I aria-hidden="true" /></GooGlyph>{v.label}
                       </button>
                     );
                   })}
@@ -928,7 +929,7 @@ export const RecruiterMode = () => {
                   </label>
                   <div className="rm-pills is-sm" role="group" aria-label="Filter projects by technology">
                     {pills.map((t) => (
-                      <button type="button" key={t} aria-pressed={t === tech} onClick={() => setTech(t)}>{t}</button>
+                      <button type="button" key={t} aria-pressed={t === tech} onClick={() => setTech(t)}><TechIcon name={t} />{t}</button>
                     ))}
                   </div>
                 </div>
@@ -944,7 +945,7 @@ export const RecruiterMode = () => {
                           <div className="rm-proj-b">
                             <h3>{p.title}{p.featured && <em>Featured</em>}</h3>
                             <p className="rm-proj-d">{p.pitch}</p>
-                            <ul className="rm-chips" aria-label="Built with">{p.stack.map((t) => <li key={t} className="rm-chip is-sm">{t}</li>)}</ul>
+                            <ul className="rm-chips" aria-label="Built with">{p.stack.map((t) => <li key={t} className="rm-chip is-sm"><TechIcon name={t} />{t}</li>)}</ul>
                             <div className="rm-row">
                               {p.link && <Ext className="rm-btn is-solid" href={p.link}><PiArrowUpRight aria-hidden="true" />Live demo</Ext>}
                               {p.repo && <Ext className="rm-btn" href={p.repo}><PiGithubLogo aria-hidden="true" />Source</Ext>}
@@ -969,7 +970,7 @@ export const RecruiterMode = () => {
                         <div className="rm-proj-b">
                           <h3>{p.title}</h3>
                           <p className="rm-proj-d">{p.pitch}</p>
-                          <ul className="rm-chips" aria-label="Built with">{p.stack.map((t) => <li key={t} className="rm-chip is-sm">{t}</li>)}</ul>
+                          <ul className="rm-chips" aria-label="Built with">{p.stack.map((t) => <li key={t} className="rm-chip is-sm"><TechIcon name={t} />{t}</li>)}</ul>
                           <div className="rm-row">
                             <Ext className="rm-btn is-solid" href={p.link}><PiArrowUpRight aria-hidden="true" />Live demo</Ext>
                             <Ext className="rm-btn" href={p.repo}><PiGithubLogo aria-hidden="true" />Source</Ext>
@@ -998,10 +999,10 @@ export const RecruiterMode = () => {
                                 <li key={t}>
                                   {n > 0 ? (
                                     <button type="button" className={`${cls} is-btn`} aria-label={`${t}, used in ${n} ${n === 1 ? "project" : "projects"}. Show them.`} onClick={() => openTech(t)}>
-                                      {t}<b>{n}</b>
+                                      <TechIcon name={t} />{t}<b>{n}</b>
                                     </button>
                                   ) : (
-                                    <span className={cls}>{t}</span>
+                                    <span className={cls}><TechIcon name={t} />{t}</span>
                                   )}
                                 </li>
                               );

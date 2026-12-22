@@ -50,6 +50,8 @@ import HomeNova from "./HomeNova";
 import { SupportPanel, HirePanel } from "./HomePanels";
 import RecruiterBeacon from "./RecruiterBeacon";
 import { HOME_DECK } from "./homeFantasticData";
+import { GooGlyph, TechIcon } from "../../components/liquid";
+import { PiPause, PiPlay, PiTrophy } from "react-icons/pi";
 
 const fullName = meta.title.split("|")[0].trim();
 
@@ -126,7 +128,7 @@ const Door = ({ to, title, note, onOpen, solid, icon }) => {
   const inner = (
     <>
       <span className="hc-door-i" aria-hidden="true">
-        {icon}
+        <GooGlyph tone="lime" className="liquid-inline">{icon}</GooGlyph>
       </span>
       <span className="hc-door-t">{title}</span>
       <span className="hc-door-note">{note}</span>
@@ -204,7 +206,7 @@ const trackDoor = (e) => {
 const Fact = ({ icon, code, title, text }) => (
   <article className="hc-fact">
     <span className="hc-fact-i" aria-hidden="true">
-      {icon}
+      <GooGlyph tone="violet" className="liquid-inline">{icon}</GooGlyph>
     </span>
     <span className="hc-fact-b">
       <span className="hc-fact-k">{code}</span>
@@ -230,11 +232,11 @@ const HackathonSignal = () => {
   const [paused, setPaused] = useState(false);
   const tiles = () => RECENT_BUILDS.map((build, i) => (
     <li className="hc-build-tile" key={`${build.name}-${build.event}`}>
-      <span className="hc-build-index" aria-hidden="true">0{i + 1}</span>
+      <span className="hc-build-index" aria-hidden="true"><GooGlyph tone={["lime","violet","blue","peach"][i % 4]}><PiTrophy /></GooGlyph>0{i + 1}</span>
       <div className="hc-build-info">
         <span className="hc-build-event">{build.event}</span>
         <strong>{build.name}</strong>
-        <div className="hc-build-stack">{build.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
+        <div className="hc-build-stack">{build.stack.map(tech => <span key={tech}><TechIcon name={tech} />{tech}</span>)}</div>
         {build.demo && <div className="hc-build-links"><a href={build.demo} target="_blank" rel="noopener noreferrer">Watch demo ↗</a><a href={build.live} target="_blank" rel="noopener noreferrer">Live site ↗</a><a href={build.repo} target="_blank" rel="noopener noreferrer">Source ↗</a></div>}
       </div>
     </li>
@@ -291,7 +293,7 @@ const HackathonSignal = () => {
         </div>
         <div className="hc-build-actions">
           <button className="hc-build-pause" type="button" aria-pressed={paused} onClick={() => setPaused(p => !p)}>
-            {paused ? "Resume motion" : "Pause motion"}
+            {paused ? <PiPlay aria-hidden="true" /> : <PiPause aria-hidden="true" />} {paused ? "Resume motion" : "Pause motion"}
           </button>
           <Link to="/recruiter">Recruiter mode <AiArrowUpRight /></Link>
         </div>
