@@ -26,6 +26,12 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./Nova.css";
+import { GooGlyph } from "../../components/liquid";
+import {
+  PiPulse, PiArrowRight, PiCheckCircle, PiCheck, PiCpu, PiEnvelopeSimple,
+  PiFingerprint, PiIdentificationCard, PiTrayArrowDown, PiLightning, PiPackage,
+  PiPaperPlaneTilt, PiRobot, PiSparkle, PiUser, PiWaveform,
+} from "react-icons/pi";
 import {
   getNovaVideo,
   novaClip,
@@ -54,6 +60,7 @@ const LINES = [
 
 const STEPS = ["Message sent", "Informing Manu", "In his inbox"];
 const NODES = ["You", "Sent", "Nova", "Inbox"];
+const NODE_ICONS = [PiUser, PiPaperPlaneTilt, PiRobot, PiTrayArrowDown];
 const EQ = [0.55, 0.9, 0.7, 1, 0.6, 0.85, 0.5, 0.95, 0.65];
 const SLATE_MS = 4600;
 const BEAT_MS = 2800;
@@ -349,6 +356,9 @@ export const Nova = ({ onClose, name, message, topic }) => {
 
     const tick = (now) => {
       raf = requestAnimationFrame(tick);
+      if (video.readyState >= 2 && video.videoWidth && !root.dataset.videoReady) {
+        root.dataset.videoReady = "1";
+      }
       const s = sync.current;
       let frac = 0;
       let w = -1;
@@ -461,7 +471,7 @@ export const Nova = ({ onClose, name, message, topic }) => {
   return createPortal(
     <div
       ref={rootRef}
-      className={`nova${leaving ? " is-leaving" : ""}`}
+      className={`nova nova-spatial${leaving ? " is-leaving" : ""}`}
       data-phase={phase}
       data-beat={beat ? "1" : undefined}
       role="dialog"
@@ -486,12 +496,19 @@ export const Nova = ({ onClose, name, message, topic }) => {
         ))}
       </div>
       <div className="nova-sweep" aria-hidden="true" />
+      {!reduced && (
+        <div className="nova-liquid-wipe" key={phase} aria-hidden="true">
+          <div className="nova-liquid-sheet">
+            <i /><i /><i /><i /><i /><i />
+          </div>
+        </div>
+      )}
 
       {/* the live uplink */}
       <div className="nova-ui">
         <aside className="nova-log" aria-hidden="true">
           <p className="pn-h">
-            <i /> System log
+            <GooGlyph tone="violet"><PiPulse /></GooGlyph> System log
           </p>
           <ul>
             {LOG.slice(0, 2 + stage).map((l, i) => (
@@ -513,7 +530,9 @@ export const Nova = ({ onClose, name, message, topic }) => {
           <i className="fig-ring r1" />
           <i className="fig-ring r2" />
           <i className="fig-core" />
-          <div className="nova-par">
+          <div className="nova-face-stage">
+            <img className="nova-still" src={`${process.env.PUBLIC_URL || ""}/images/nova-face.png`} alt="" />
+            <div className="nova-par">
             <div className="nova-head">
               <canvas ref={cvRef} className="nova-cv" />
               <canvas
@@ -522,6 +541,7 @@ export const Nova = ({ onClose, name, message, topic }) => {
                 style={{ opacity: 0 }}
               />
             </div>
+            </div>
           </div>
           <i className="fig-lines" />
           <i className="fig-scan" />
@@ -529,31 +549,31 @@ export const Nova = ({ onClose, name, message, topic }) => {
           <i className="fig-br br-tr" />
           <i className="fig-br br-bl" />
           <i className="fig-br br-br" />
-          <span className="fig-tag tg-tl">NOVA-01</span>
+          <span className="fig-tag tg-tl"><PiRobot aria-hidden="true" /> NOVA-01</span>
           <span className="fig-tag tg-br">
-            <i /> {live ? "Transmitting" : phase === "done" ? "Standby" : "Online"}
+            <PiWaveform aria-hidden="true" /> {live ? "Transmitting" : phase === "done" ? "Standby" : "Online"}
           </span>
         </div>
 
         <aside className="nova-pay" aria-hidden="true">
           <p className="pn-h">
-            <i /> Payload
+            <GooGlyph tone="blue"><PiPackage /></GooGlyph> Payload
           </p>
           <dl>
             <div>
-              <dt>From</dt>
+              <dt><PiIdentificationCard aria-hidden="true" /> From</dt>
               <dd>{name || "you"}</dd>
             </div>
             <div>
-              <dt>Channel</dt>
+              <dt><PiEnvelopeSimple aria-hidden="true" /> Channel</dt>
               <dd>{topic || "direct"}</dd>
             </div>
             <div>
-              <dt>Size</dt>
+              <dt><PiPackage aria-hidden="true" /> Size</dt>
               <dd>{info.bytes != null ? `${info.bytes} B` : "n/a"}</dd>
             </div>
             <div>
-              <dt>Chk</dt>
+              <dt><PiFingerprint aria-hidden="true" /> Chk</dt>
               <dd>{info.chk}</dd>
             </div>
           </dl>
@@ -595,16 +615,20 @@ export const Nova = ({ onClose, name, message, topic }) => {
 
         <footer className="nova-foot">
           <ol className="nova-route" aria-label="Delivery progress">
-            {NODES.map((label, i) => (
+            {NODES.map((label, i) => { const Icon = NODE_ICONS[i]; return (
               <li
                 key={label}
                 className={stage > i ? "is-done" : stage === i ? "is-now" : ""}
                 title={i > 0 ? STEPS[i - 1] : "Your browser"}
               >
-                <i />
+                <i aria-hidden="true">
+                  <GooGlyph tone={["blue", "violet", "peach", "lime"][i]} className="liquid-inline">
+                    {stage > i ? <PiCheck /> : <Icon />}
+                  </GooGlyph>
+                </i>
                 <span>{label}</span>
               </li>
-            ))}
+            ); })}
           </ol>
         </footer>
       </div>
@@ -615,6 +639,9 @@ export const Nova = ({ onClose, name, message, topic }) => {
         <>
           <div className="nova-flash" aria-hidden="true" />
           <div className="nova-title" aria-hidden="true">
+            <div className="nova-delivered-icon">
+              <GooGlyph tone="lime"><PiCheckCircle /></GooGlyph>
+            </div>
             <span className="t-word" data-text="DELIVERED">
               DELIVERED
             </span>
@@ -632,10 +659,12 @@ export const Nova = ({ onClose, name, message, topic }) => {
         <i className="dn-c c1" aria-hidden="true" />
         <i className="dn-c c2" aria-hidden="true" />
         <div className="done-top">
+          <GooGlyph tone="lime" className="nova-receipt-icon">
           <svg className="done-check" viewBox="0 0 48 48" aria-hidden="true">
             <rect x="4" y="4" width="40" height="40" rx="10" />
             <path d="M15 25l7 7 12-14" />
           </svg>
+          </GooGlyph>
           <div className="done-txt">
             <b>Delivered to Manu</b>
             <span>
@@ -646,15 +675,15 @@ export const Nova = ({ onClose, name, message, topic }) => {
         </div>
         <dl className="done-meta">
           <div>
-            <dt>From</dt>
+            <dt><PiIdentificationCard aria-hidden="true" /> From</dt>
             <dd>{name || "You"}</dd>
           </div>
           <div>
-            <dt>Channel</dt>
+            <dt><PiEnvelopeSimple aria-hidden="true" /> Channel</dt>
             <dd>{topic || "Direct line"}</dd>
           </div>
           <div>
-            <dt>Chk</dt>
+            <dt><PiFingerprint aria-hidden="true" /> Chk</dt>
             <dd>{info.chk}</dd>
           </div>
         </dl>
@@ -666,21 +695,21 @@ export const Nova = ({ onClose, name, message, topic }) => {
             onClick={close}
             tabIndex={phase === "done" ? 0 : -1}
           >
-            <span>Close channel</span>
+            <span>Close channel</span><PiArrowRight aria-hidden="true" />
           </button>
         </div>
       </section>
 
       {needsSound && phase !== "done" && (
         <button type="button" className="nova-sound">
-          Tap anywhere for sound
+          <PiWaveform aria-hidden="true" /> Tap anywhere for sound
         </button>
       )}
 
       {/* top bar: identity, status, uptime and the controls */}
       <header className="nova-top">
         <span className="top-brand">
-          <i aria-hidden="true" />
+          <GooGlyph tone="lime"><PiRobot /></GooGlyph>
           Nova // Uplink
         </span>
         <span className="top-ch" aria-hidden="true">
@@ -726,7 +755,12 @@ export const Nova = ({ onClose, name, message, topic }) => {
       {phase === "slate" && !reduced && (
         <div className="nova-boot" aria-hidden="true">
           <div className="boot-box">
-            <i className="boot-ring" />
+            <div className="nova-boot-emblem">
+              <GooGlyph tone="lime"><PiLightning /></GooGlyph>
+              <i className="boot-ring" />
+              <GooGlyph tone="blue" className="nova-boot-satellite"><PiCpu /></GooGlyph>
+              <GooGlyph tone="peach" className="nova-boot-spark"><PiSparkle /></GooGlyph>
+            </div>
             {BOOT.map((line, i) => (
               <span
                 key={i}

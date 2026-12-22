@@ -691,3 +691,369 @@ body.nova-on .ct-lens { z-index: 20001; }
 }
 
 @media print { .nova { display: none !important; } }
+
+/* Full-screen portal: inherits the exact same palette as the portfolio shell.
+   The original video painter and timings remain; only the stage and receipt change. */
+.nova.nova-spatial {
+  --ink: var(--nb-ink);
+  --dim: var(--nb-muted);
+  --line: var(--nb-hair);
+  --mint: 77, 57, 125;
+  --teal: 189, 229, 255;
+  --clay: 217, 200, 255;
+  --sans: var(--font-display, "Instrument Sans", system-ui, sans-serif);
+  --top: calc(5.6rem + env(safe-area-inset-top, 0px));
+  --pad: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-left, 0px));
+  --ease: var(--nb-ease);
+  background: var(--nb-paper);
+  color: var(--nb-ink);
+  touch-action: pan-y;
+}
+:root[data-theme="dark"] .nova.nova-spatial { --mint: 217, 200, 255; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nova.nova-spatial { --mint: 217, 200, 255; }
+}
+.nova-spatial .nova-bg {
+  background: radial-gradient(ellipse at 8% 20%,var(--nb-tint-violet),transparent 43%),
+              radial-gradient(ellipse at 90% 78%,var(--nb-tint-blue),transparent 42%),
+              var(--nb-grid) 0 0/24px 24px,var(--nb-paper);
+  mask-image: none; -webkit-mask-image: none;
+}
+.nova-spatial .nova-wm span { -webkit-text-stroke: 2px var(--nb-hair); letter-spacing: -.075em; opacity: .36; }
+.nova-spatial .nova-rain,.nova-spatial .nova-sweep,.nova-spatial .nova-vig { display: none; }
+.nova-spatial .nova-prog {
+  height: 7px; background: var(--nb-lime); box-shadow: none; border-top: 2px solid #1b1c24;
+}
+.nova-spatial .nova-top {
+  top: max(.85rem,env(safe-area-inset-top,0px)); left: var(--pad); right: var(--pad);
+  padding: .6rem .8rem; gap: clamp(.5rem,1.4vw,1rem);
+  border: 2px solid var(--nb-edge); border-radius: 15px;
+  background: var(--nb-card); box-shadow: var(--nb-cast);
+  font: 750 .8rem/1.1 var(--font-ui,system-ui,sans-serif); letter-spacing: .02em;
+}
+.nova-spatial .top-brand { gap: .7rem; color: var(--nb-ink); }
+.nova-spatial .top-brand .liquid-glyph { width: 2.55rem; height: 2.55rem; font-size: 1.6rem; border-radius: 9px; }
+.nova-spatial .top-brand .liquid-glyph-fluid i { width: 45%; height: 45%; background: var(--liquid); animation: none; box-shadow: none; transform: none; }
+.nova-spatial .top-brand .liquid-glyph-fluid i:first-child { inset: 8%; width: auto; height: auto; border-radius: 30%; }
+.nova-spatial .top-ch,.nova-spatial .top-tc { font: 700 .72rem var(--mono); color: var(--nb-muted); white-space: nowrap; }
+.nova-spatial .top-st {
+  background: var(--nb-lime); color: #1b1c24; border: 1.5px solid #1b1c24;
+  border-radius: 7px; box-shadow: 2px 2px 0 #1b1c24; padding: .5rem .65rem;
+}
+.nova-spatial .nova-x {
+  width: 2.65rem; height: 2.65rem; border: 2px solid var(--nb-edge);
+  border-radius: 9px; background: var(--nb-card); color: var(--nb-ink);
+  box-shadow: var(--nb-cast-small); transition: transform .3s var(--nb-spring),background .2s,box-shadow .2s;
+}
+.nova-spatial .nova-x:last-child { background: var(--nb-peach); color: #1b1c24; border-color: #1b1c24; box-shadow: 3px 3px 0 #1b1c24; }
+.nova-spatial .nova-x svg { width: 1.45rem; height: 1.45rem; }
+.nova-spatial .nova-x:focus-visible,.nova-spatial .nova-btn:focus-visible { outline: 3px solid var(--nb-accent); outline-offset: 4px; }
+.nova-spatial .nova-x:active,.nova-spatial .nova-btn:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--nb-shadow); }
+
+.nova-spatial .nova-ui {
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.9fr);
+  column-gap: clamp(1rem,3vw,3rem);
+  padding: var(--top) var(--pad) max(1.5rem,env(safe-area-inset-bottom,0px));
+  max-width: 1560px; margin-inline: auto;
+}
+.nova-spatial .nova-log,.nova-spatial .nova-pay {
+  position: relative; min-width: 0; border: 2px solid var(--nb-edge);
+  border-radius: 17px; padding: clamp(.85rem,1.8vw,1.45rem);
+  background: var(--nb-card); box-shadow: var(--nb-cast-deep);
+  font-size: clamp(.73rem,1vw,.86rem); line-height: 1.6;
+}
+.nova-spatial .nova-log { background: var(--nb-tint-violet); }
+.nova-spatial .nova-pay { background: var(--nb-tint-blue); }
+.nova-spatial .pn-h {
+  font: 800 clamp(1.05rem,1.8vw,1.45rem)/1 var(--sans); letter-spacing: -.035em;
+  text-transform: none; color: var(--nb-ink); gap: .8rem; margin-bottom: .8rem;
+}
+.nova-spatial .pn-h .liquid-glyph { width: 3rem; height: 3rem; font-size: 1.85rem; }
+.nova-spatial .pn-h .liquid-glyph-fluid i { width: 45%; height: 45%; background: var(--liquid); transform: none; }
+.nova-spatial .pn-h .liquid-glyph-fluid i:first-child { inset: 8%; width: auto; height: auto; border-radius: 30%; }
+.nova-spatial .nova-log li { padding: .36rem .15rem; gap: .4rem; }
+.nova-spatial .lg-i { color: var(--nb-muted); font-size: .72em; }
+.nova-spatial .lg-d { border-color: var(--nb-hair); }
+.nova-spatial .lg-v {
+  background: var(--nb-lime); color: #1b1c24; padding: .13rem .35rem; font-size: .8em;
+  border: 1px solid #1b1c24; border-radius: 4px; white-space: nowrap;
+}
+.nova-spatial .nova-pay dl div,.nova-spatial .done-meta div { border-color: var(--nb-hair); align-items: center; padding: .55rem 0; }
+.nova-spatial :is(.nova-pay,.done-meta) dt { display: flex; align-items: center; gap: .45em; letter-spacing: .05em; font-weight: 750; }
+.nova-spatial :is(.nova-pay,.done-meta) dt svg { width: 1.45rem; height: 1.45rem; color: var(--nb-accent); flex: none; }
+.nova-spatial .nova-pay dd { font-weight: 700; }
+.nova-spatial .nova-eq { height: 2.6rem; padding: .35rem; border: 1.5px solid var(--nb-edge); background: var(--nb-card); border-radius: 7px; }
+.nova-spatial .nova-eq i { background: var(--nb-violet); border: 1px solid #1b1c24; border-radius: 2px; }
+.nova-spatial .nova-eq i:nth-child(3n+1) { background: var(--nb-lime); }
+.nova-spatial .nova-eq i:nth-child(3n+2) { background: var(--nb-blue); }
+
+.nova.nova-spatial .nova-fig { width: min(100%,calc(var(--u) * 48),29rem); isolation: isolate; filter: none; }
+.nova-spatial .fig-ring.r1 {
+  inset: -8%; border: 2px dashed var(--nb-edge); border-radius: 38%;
+  opacity: .6; animation: nv-spin 38s linear infinite;
+}
+.nova-spatial .fig-ring.r2 {
+  inset: -3%; border: 2px solid #1b1c24; border-radius: 29%;
+  background: var(--nb-violet); transform: rotate(-13deg); mask: none; -webkit-mask: none;
+  opacity: 1; box-shadow: 8px 8px 0 #1b1c24; animation: none;
+}
+.nova-spatial .fig-core {
+  inset: -1%; border-radius: 50%; background: var(--nb-lime); transform: translate(-7%,-5%) rotate(20deg);
+  opacity: .7; filter: none;
+}
+/* Keep the dark inner stage so existing black-background video frames blend as before. */
+.nova-spatial .nova-face-stage {
+  position: relative; width: 100%; height: 100%; isolation: isolate;
+  overflow: hidden; border: 3px solid #1b1c24; border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 45%,#30264b 0,#171820 62%,#15151e);
+  box-shadow: 8px 9px 0 #1b1c24;
+}
+.nova-spatial .nova-still {
+  position: absolute; width: 100%; height: 100%; object-fit: cover;
+  inset: 0; opacity: 1; transition: opacity .3s ease; pointer-events: none;
+}
+.nova-spatial[data-video-ready] .nova-still { opacity: 0; }
+.nova-spatial .nova-par { position: absolute; inset: 0; mix-blend-mode: screen; }
+.nova-spatial .nova-cv { filter: contrast(1.04) saturate(.96) drop-shadow(0 0 12px rgba(217,200,255,.2)); }
+.nova-spatial .fig-lines,.nova-spatial .fig-scan,.nova-spatial .fig-br { display: none; }
+.nova-spatial .fig-tag {
+  color: #1b1c24; background: var(--nb-lime); border: 2px solid #1b1c24; border-radius: 9px;
+  padding: .45rem .65rem; box-shadow: 3px 3px 0 #1b1c24; font: 800 .67rem/1.1 var(--font-ui,system-ui,sans-serif); letter-spacing: .06em;
+  z-index: 2;
+}
+.nova-spatial .fig-tag svg { width: 1.4rem; height: 1.4rem; }
+.nova-spatial .tg-tl { top: -5%; left: -5%; background: var(--nb-peach); transform: rotate(-5deg); }
+.nova-spatial .tg-br { bottom: -5%; right: -4%; transform: rotate(4deg); }
+
+.nova-spatial .nova-sub {
+  border: 2px solid var(--nb-edge); border-radius: 15px; box-shadow: var(--nb-cast);
+  background: var(--nb-card); color: var(--nb-ink);
+  padding: .9rem 1.15rem; width: min(100%,54rem);
+  min-height: 6.4rem; margin: .75rem 0 0;
+  font: 700 clamp(1.02rem,1.8vw,1.55rem)/1.3 var(--font-ui,system-ui,sans-serif);
+  letter-spacing: -.025em;
+}
+.nova-spatial .nova-cap {
+  width: fit-content; margin: 0 auto .4rem; color: #1b1c24; background: var(--nb-violet);
+  border: 1px solid #1b1c24; border-radius: 4px; padding: .22rem .55rem;
+  font: 700 .68rem var(--mono); letter-spacing: .08em;
+}
+.nova-spatial .nova-w.is-up { opacity: .64; }
+.nova-spatial .nova-w.is-now { color: var(--nb-ink); text-shadow: none; background: var(--nb-tint-lime); box-shadow: inset 0 -2px 0 var(--nb-accent); border-radius: 3px; }
+.nova-spatial .nova-foot { margin-top: 1.1rem; }
+.nova-spatial .nova-route {
+  width: min(100%,52rem); padding: .7rem .65rem .65rem;
+  border: 2px solid var(--nb-edge); border-radius: 13px; background: var(--nb-card); box-shadow: var(--nb-cast);
+}
+.nova-spatial .nova-route li { gap: .42rem; font: 800 .74rem/1.15 var(--font-ui,system-ui,sans-serif); letter-spacing: .03em; }
+.nova-spatial .nova-route li::before {
+  top: 1.45rem; height: 4px; background: var(--nb-hair); box-shadow: none; transform: none;
+}
+.nova-spatial .nova-route li > i {
+  width: 3rem; height: 3rem; display: grid; place-items: center; font-size: 1.75rem;
+  background: var(--nb-card); color: var(--nb-ink); border: 2px solid var(--nb-edge); border-radius: 10px;
+  box-shadow: var(--nb-cast-small);
+}
+.nova-spatial .nova-route li > i .liquid-glyph { font-size: inherit; color: inherit; }
+.nova-spatial .nova-route li.is-done > i,.nova-spatial .nova-route li.is-now > i {
+  background: var(--nb-lime); color: #1b1c24; border-color: #1b1c24; box-shadow: 3px 3px 0 #1b1c24;
+}
+.nova-spatial .nova-route li.is-done::before,.nova-spatial .nova-route li.is-now::before { background: var(--nb-lime); border: 1px solid #1b1c24; }
+.nova-spatial .nova-route li.is-now > i { animation: ns-node .65s var(--nb-spring) both; }
+
+.nova-spatial .nova-boot { background: transparent; padding: var(--top) var(--pad) 1.75rem; }
+.nova-spatial .boot-box {
+  width: min(100%,34rem); position: relative;
+  background: var(--nb-tint-violet); padding: clamp(1.25rem,4vw,2.5rem);
+  border: 2px solid var(--nb-edge); border-radius: 21px; box-shadow: var(--nb-cast-deep);
+  font: 650 clamp(.71rem,2vw,.93rem)/1.8 var(--mono);
+}
+.nova-spatial .nova-boot-emblem {
+  position: relative; width: 7.6rem; height: 6.5rem; margin: 0 auto 1.3rem;
+  display: grid; place-items: center;
+}
+.nova-spatial .nova-boot-emblem > .liquid-glyph:first-child { width: 5.2rem; height: 5.2rem; font-size: 3.6rem; transform: rotate(-8deg); z-index: 1; border-width: 2px; box-shadow: 5px 5px 0 #1b1c24; }
+.nova-spatial .boot-ring {
+  position: absolute; inset: -4% 7%; width: auto; height: auto; border: 2px dashed var(--nb-edge);
+  box-shadow: none; margin: 0; mask: none; -webkit-mask: none;
+  background: transparent; animation: nv-spin 9s linear infinite;
+}
+.nova-spatial .nova-boot-satellite,.nova-spatial .nova-boot-spark { position: absolute; z-index: 2; width: 2.5rem; height: 2.5rem; font-size: 1.6rem; }
+.nova-spatial .nova-boot-satellite { top: 0; right: -.4rem; transform: rotate(11deg); }
+.nova-spatial .nova-boot-spark { bottom: 0; left: -.5rem; transform: rotate(-11deg); }
+.nova-spatial .boot-l { color: var(--nb-ink); }
+.nova-spatial .boot-l.is-head { font-weight: 800; color: var(--nb-accent); letter-spacing: .04em; }
+.nova-spatial .boot-bar {
+  height: 12px; border: 1.5px solid var(--nb-edge); background: var(--nb-card); border-radius: 6px; box-shadow: 2px 2px 0 var(--nb-shadow);
+}
+.nova-spatial .boot-bar::after { background: var(--nb-lime); border-right: 2px solid #1b1c24; }
+
+.nova-spatial .nova-flash { background: var(--nb-tint-lime); animation: ns-flash .8s ease-out both; }
+.nova-spatial .nova-title {
+  inset: 50% auto auto 50%; transform: translate(-50%,-50%);
+  width: min(calc(100% - 2 * var(--pad)),57rem); height: auto; z-index: 9;
+  padding: clamp(1.2rem,4vw,2.6rem) .75rem;
+  border: 3px solid #1b1c24; border-radius: 22px;
+  background: var(--nb-lime); box-shadow: 9px 10px 0 #1b1c24;
+  color: #1b1c24; animation: ns-delivered 2.8s var(--nb-ease) both;
+}
+.nova-spatial .nova-delivered-icon .liquid-glyph { width: clamp(4.3rem,10vw,7.5rem); height: clamp(4.3rem,10vw,7.5rem); font-size: clamp(3rem,7vw,5rem); --liquid: #fffdf6; background: #fffdf6; border-width: 2px; box-shadow: 5px 5px 0 #1b1c24; }
+.nova-spatial .t-word {
+  font: 850 clamp(2.3rem,9.3vw,6.8rem)/.95 var(--sans); letter-spacing: -.065em; color: #1b1c24;
+  text-shadow: 3px 3px 0 #fffdf6; animation: none;
+}
+.nova-spatial .t-word::before,.nova-spatial .t-word::after { display: none; }
+.nova-spatial .t-rule { width: min(70%,25rem); height: 3px; background: #1b1c24; }
+.nova-spatial .t-sub { color: #1b1c24; font-size: clamp(.61rem,1.7vw,.88rem); letter-spacing: .1em; }
+
+.nova-spatial .nova-done {
+  width: min(calc(100% - 2 * var(--pad)),37rem); max-height: calc(100% - var(--top) - 1.5rem);
+  top: calc(50% + var(--top) / 2);
+  padding: clamp(1.2rem,3.5vw,2rem); border: 2px solid var(--nb-edge);
+  border-radius: 20px; background: var(--nb-card); box-shadow: var(--nb-cast-deep);
+  overflow: auto; overscroll-behavior: contain; visibility: hidden; touch-action: pan-y;
+}
+.nova-spatial[data-phase="done"] .nova-done { visibility: visible; transform: translate(-50%,-50%); }
+.nova-spatial[data-phase="done"] .nova-ui { opacity: .22; }
+.nova-spatial .dn-c { display: none; }
+.nova-spatial .done-top { gap: clamp(.65rem,2vw,1.1rem); padding-bottom: 1.1rem; border-bottom: 2px solid var(--nb-edge); }
+.nova-spatial .nova-receipt-icon { width: clamp(3.5rem,9vw,5.5rem); height: clamp(3.5rem,9vw,5.5rem); font-size: clamp(2.3rem,6vw,3.75rem); border-width: 2px; border-radius: 14px; box-shadow: 4px 4px 0 #1b1c24; transform: rotate(-6deg); }
+.nova-spatial .done-check { width: 1em; height: 1em; fill: transparent; stroke: #1b1c24; stroke-width: 3; }
+.nova-spatial .done-txt b { font: 850 clamp(1.45rem,3.4vw,2.7rem)/1 var(--sans); letter-spacing: -.055em; }
+.nova-spatial .done-txt span { margin-top: .25rem; font: 700 .72rem/1.4 var(--mono); overflow-wrap: anywhere; letter-spacing: 0; }
+.nova-spatial .done-stamp {
+  background: var(--nb-peach); color: #1b1c24; border: 2px solid #1b1c24; border-radius: 6px;
+  padding: .45rem .6rem; box-shadow: 2px 2px 0 #1b1c24; transform: rotate(6deg);
+}
+.nova-spatial .done-meta {
+  background: var(--nb-tint-blue); border: 1.5px solid var(--nb-edge); border-radius: 10px;
+  padding: .35rem .85rem; margin-top: 1.15rem; box-shadow: var(--nb-cast-small);
+}
+.nova-spatial .done-meta div:last-child { border: 0; }
+.nova-spatial .done-meta dd { font-weight: 750; }
+.nova-spatial .done-quote {
+  background: var(--nb-tint-violet); border: 1.5px solid var(--nb-edge); border-radius: 10px;
+  box-shadow: var(--nb-cast-small); padding: .9rem 1rem; margin-top: 1.1rem; max-height: 9rem;
+}
+.nova-spatial .done-foot { margin-top: 1.3rem; }
+.nova.nova-spatial .nova-btn {
+  background: var(--nb-lime); color: #1b1c24; border: 2px solid #1b1c24;
+  border-radius: 10px; box-shadow: 4px 4px 0 #1b1c24;
+  padding: .8rem 1rem; gap: .65rem; font: 800 .9rem var(--font-ui,system-ui,sans-serif);
+  letter-spacing: .02em; text-transform: none;
+}
+.nova-spatial .nova-btn svg { width: 1.5rem; height: 1.5rem; }
+.nova-spatial .nova-sound {
+  bottom: auto; top: calc(var(--top) + .4rem); z-index: 11;
+  display: flex; align-items: center; gap: .45rem; width: max-content; max-width: 90vw;
+  background: var(--nb-peach); color: #1b1c24; border: 2px solid #1b1c24; border-radius: 9px;
+  box-shadow: 3px 3px 0 #1b1c24; animation: none; pointer-events: none; letter-spacing: .04em;
+}
+.nova-spatial .nova-sound svg { font-size: 1.6rem; }
+
+/* Genuine fused-droplet phase wipes, sharing the site's SVG goo filter.
+   No overlay is allowed to catch a click or delay the media state. */
+.nova-spatial .nova-liquid-wipe { position: absolute; inset: 0; z-index: 13; overflow: hidden; pointer-events: none; visibility: hidden; }
+.nova-spatial .nova-liquid-sheet { position: absolute; inset: 0; transform: translateY(-140%); }
+.nova-spatial .nova-liquid-sheet i { position: absolute; background: var(--nb-blue); width: 29%; height: 35%; border-radius: 50%; top: 80%; }
+.nova-spatial .nova-liquid-sheet::before { content: ""; position: absolute; background: var(--nb-blue); inset: -40% -8% 8%; }
+.nova-spatial .nova-liquid-sheet i:nth-child(1) { left: -11%; }
+.nova-spatial .nova-liquid-sheet i:nth-child(2) { left: 9%; }
+.nova-spatial .nova-liquid-sheet i:nth-child(3) { left: 29%; }
+.nova-spatial .nova-liquid-sheet i:nth-child(4) { left: 49%; }
+.nova-spatial .nova-liquid-sheet i:nth-child(5) { left: 69%; }
+.nova-spatial .nova-liquid-sheet i:nth-child(6) { left: 89%; }
+.nova-spatial[data-phase="done"] .nova-liquid-sheet i,.nova-spatial[data-phase="done"] .nova-liquid-sheet::before { background: var(--nb-violet); }
+
+@keyframes ns-node { from { transform: scale(.75) rotate(-9deg); } to { transform: scale(1); } }
+@keyframes ns-flash { from { opacity: .85; } to { opacity: .18; } }
+@keyframes ns-delivered {
+  0% { opacity: 0; transform: translate(-50%,-43%) scale(.75) rotate(-5deg); }
+  18% { opacity: 1; transform: translate(-50%,-50%) scale(1.015) rotate(1deg); }
+  29%,84% { opacity: 1; transform: translate(-50%,-50%) scale(1) rotate(-1deg); }
+  100% { opacity: 0; transform: translate(-50%,-57%) scale(.9) rotate(3deg); }
+}
+@keyframes ns-wipe-visibility { 0%,99% { visibility: visible; } 100% { visibility: hidden; } }
+@keyframes ns-wipe { 0%,12% { transform: translateY(0); } 100% { transform: translateY(-145%); } }
+@keyframes ns-stretch { 0% { transform: scaleY(.8); } 45% { transform: scaleY(1.4); } 100% { transform: scaleY(.35); } }
+@keyframes ns-pop { from { opacity: .3; scale: .89; translate: 0 16px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nova-spatial .nova-liquid-wipe { animation: ns-wipe-visibility .86s linear both; }
+  .nova-spatial .nova-liquid-sheet { filter: url(#portfolio-liquid-wide); animation: ns-wipe .86s cubic-bezier(.68,0,.22,1) both; }
+  .nova-spatial .nova-liquid-sheet i { animation: ns-stretch .76s cubic-bezier(.2,.7,.12,1) both; }
+  .nova-spatial .nova-liquid-sheet i:nth-child(even) { animation-delay: .08s; }
+  .nova-spatial[data-phase="show"] :is(.nova-log,.nova-pay,.nova-sub,.nova-foot) { animation: ns-pop .8s var(--nb-ease) both; }
+  .nova-spatial[data-phase="show"] .nova-pay { animation-delay: .12s; }
+  .nova-spatial[data-phase="show"] .nova-sub { animation-delay: .19s; }
+  .nova-spatial[data-phase="show"] .nova-foot { animation-delay: .28s; }
+  .nova-spatial :is(.nova-boot-emblem,.nova-delivered-icon,.nova-receipt-icon) .liquid-glyph-fluid i:nth-child(2) { transform: translate(75%,-85%) scale(1.1); }
+  .nova-spatial :is(.nova-boot-emblem,.nova-delivered-icon,.nova-receipt-icon) .liquid-glyph-fluid i:nth-child(3) { transform: translate(-74%,78%) scale(.9); }
+  @media (hover:hover) and (pointer:fine) {
+    .nova.nova-spatial :is(.nova-x,.nova-btn):hover { transform: translate(-2px,-3px); box-shadow: var(--nb-cast); background: var(--nb-lime); color: #1b1c24; border-color: #1b1c24; }
+    .nova-spatial :is(.nova-log,.nova-pay,.done-top):hover .liquid-glyph-symbol { transform: rotate(9deg) scale(1.1); }
+  }
+}
+.nova-spatial[data-q="lite"] .nova-liquid-sheet { filter: none; }
+@media (max-width: 860px) {
+  .nova.nova-spatial { --top: calc(5rem + env(safe-area-inset-top,0px)); --pad: max(.9rem,env(safe-area-inset-left,0px)); }
+  .nova-spatial .nova-top { gap: .4rem; padding: .45rem .55rem; }
+  .nova-spatial .top-brand { gap: .42rem; font-size: .7rem; white-space: nowrap; }
+  .nova-spatial .top-brand .liquid-glyph { width: 2.15rem; height: 2.15rem; font-size: 1.4rem; }
+  .nova-spatial .nova-x { width: 2.3rem; height: 2.3rem; }
+  .nova-spatial .nova-x svg { width: 1.3rem; height: 1.3rem; }
+  .nova-spatial .top-st { padding: .38rem .47rem; font-size: .64rem; }
+  .nova-spatial .nova-ui { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(11rem,1fr) auto auto auto; gap: .55rem; overflow-y: auto; padding-bottom: max(.9rem,env(safe-area-inset-bottom,0px)); }
+  .nova.nova-spatial .nova-fig { width: min(66vw,calc(var(--u) * 34),18rem); margin: .4rem auto; }
+  .nova-spatial .nova-face-stage { border-radius: 17px; box-shadow: 5px 5px 0 #1b1c24; }
+  .nova-spatial .fig-tag { font-size: .59rem; padding: .26rem .42rem; }
+  .nova-spatial .fig-tag svg { width: 1rem; height: 1rem; }
+  .nova-spatial .nova-log { margin-top: 0; padding: .5rem .75rem; max-height: 9.25rem; font-size: .69rem; border-radius: 11px; min-height: 0; overflow: auto; justify-content: flex-start; }
+  .nova-spatial .nova-log li { padding: .14rem 0; }
+  .nova-spatial .nova-sub { margin: 0; min-height: 5.05rem; padding: .65rem .8rem; font-size: 1rem; }
+  .nova-spatial .nova-cap { font-size: .6rem; }
+  .nova-spatial .nova-foot { margin-top: 0; }
+  .nova-spatial .nova-route { padding: .5rem .35rem; }
+  .nova-spatial .nova-route li { font-size: .65rem; }
+  .nova-spatial .nova-route li > i { width: 2.35rem; height: 2.35rem; font-size: 1.45rem; border-radius: 8px; }
+  .nova-spatial .nova-route li::before { top: 1.1rem; }
+  .nova-spatial .nova-done { padding: 1.15rem; border-radius: 16px; }
+  .nova-spatial .done-stamp { padding: .34rem .45rem; }
+  .nova-spatial .done-foot .nova-btn { width: 100%; }
+  .nova-spatial .nova-sound { top: var(--top); font-size: .61rem; }
+}
+@media (max-width: 360px) {
+  .nova-spatial .top-brand { font-size: .61rem; gap: .32rem; }
+  .nova-spatial .top-brand .liquid-glyph { width: 1.85rem; height: 1.85rem; font-size: 1.2rem; }
+  .nova-spatial .nova-x { width: 2.1rem; height: 2.1rem; }
+  .nova-spatial .top-st { padding-inline: .3rem; }
+  .nova-spatial .boot-box { padding-inline: 1rem; font-size: .65rem; }
+}
+@media (max-height: 560px) and (min-width: 700px) {
+  .nova.nova-spatial { --top: 4.3rem; }
+  .nova-spatial .nova-top { top: .45rem; padding: .35rem .65rem; }
+  .nova-spatial .nova-ui { grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); grid-template-rows: minmax(8rem,1fr) auto auto; grid-template-areas: "log fig pay" "sub sub sub" "foot foot foot"; gap: .45rem 1rem; overflow: auto; }
+  .nova.nova-spatial .nova-fig { width: min(100%,calc(var(--u) * 33)); }
+  .nova-spatial .nova-log,.nova-spatial .nova-pay { padding: .45rem .6rem; font-size: .67rem; max-height: none; }
+  .nova-spatial .pn-h { margin-bottom: .3rem; font-size: .95rem; }
+  .nova-spatial .pn-h .liquid-glyph { width: 1.8rem; height: 1.8rem; font-size: 1.15rem; }
+  .nova-spatial .nova-pay dl div { padding: .16rem 0; }
+  .nova-spatial .nova-eq { height: 1.2rem; }
+  .nova-spatial .nova-sub { min-height: 2.5rem; font-size: .92rem; padding: .45rem; margin: 0; }
+  .nova-spatial .nova-route li > i { width: 2rem; height: 2rem; font-size: 1.2rem; }
+  .nova-spatial .nova-route { padding: .35rem; }
+  .nova-spatial .nova-route li::before { top: .9rem; }
+  .nova-spatial .nova-foot { margin: 0; }
+  .nova-spatial .nova-boot { overflow: auto; }
+  .nova-spatial .boot-box { padding: .8rem 1.2rem; }
+  .nova-spatial .nova-boot-emblem { height: 3.6rem; margin-bottom: .4rem; transform: scale(.66); }
+  .nova-spatial .nova-title { padding: .7rem; gap: .35rem; }
+  .nova-spatial .nova-delivered-icon .liquid-glyph { width: 3.2rem; height: 3.2rem; font-size: 2.1rem; }
+  .nova-spatial .t-word { font-size: clamp(2rem,8vw,4.8rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nova-spatial .nova-liquid-wipe { display: none; }
+  .nova-spatial[data-phase="done"] .nova-ui { display: none; }
+  .nova-spatial .nova-done { transition: none; }
+  .nova-spatial .nova-route li.is-now > i,.nova-spatial .done-stamp { animation: none; }
+  .nova-spatial .nova-still { transition: none; }
+}
