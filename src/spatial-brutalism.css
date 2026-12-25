@@ -73,7 +73,7 @@
     --nb-hair: rgba(248,245,237,.24);
   }
 }
-/* A separate theme on the recruiter route deliberately overrides the shell. */
+/* Explicit recruiter palette also supports the shared document theme. */
 .rm[data-theme="light"] {
   --nb-paper: #f5f2e7; --nb-card: #fffdf6; --nb-raised: #fff;
   --nb-ink: #1b1c24; --nb-muted: #555663; --nb-edge: #1b1c24;
@@ -543,6 +543,14 @@ body::before { display: none; }
 .rm:not([data-contrast="high"]) :is(.rm-btn,.rm-link,.rm-soc,.rm-pills button,.rm-seg button,.rm-search) { background: var(--nb-card); border: 1.5px solid var(--nb-edge); border-radius: 8px; }
 .rm:not([data-contrast="high"]) :is(.rm-btn,.rm-link,.rm-soc,.rm-pills button,.rm-seg button) { box-shadow: var(--nb-cast-small); }
 .rm:not([data-contrast="high"]) :is(.rm-btn.is-solid,.rm-pills button[aria-pressed="true"],.rm-seg button[aria-pressed="true"],.rm-rail-a[aria-current="true"],.rm-pal-o.is-on) { background: var(--nb-lime); color: #1b1c24; border-color: #1b1c24; }
+/* Lime CTA, accent fills and inverse-text badges need different foregrounds. */
+.rm:not([data-contrast="high"]) .rm-btn:not(.is-solid) { color: var(--cink); }
+.rm:not([data-contrast="high"]) :is(.rm-btn:not(.is-solid):hover,.rm-btn.is-solid:hover,.rm-link:hover) { color: var(--base); }
+.rm:not([data-contrast="high"]) .rm-link:hover { background: var(--blue); }
+.rm:not([data-contrast="high"]) :is(.rm-ico,.rm-chip.is-lit,.rm-chip.is-btn:hover) { color: var(--base); }
+.rm:not([data-contrast="high"]) :is(.rm-chip.is-btn b,.rm-kinds li,.rm-job-w) { color: var(--base); }
+.rm:not([data-contrast="high"]) .rm-rail-a::after { color: var(--base); }
+.rm:not([data-contrast="high"]) .rm-rail-a[aria-current="true"] small { color: inherit; }
 .rm:not([data-contrast="high"]) .rm-btn svg { font-size: 1.35em; }
 .rm:not([data-contrast="high"]) .rm-ico { border-radius: 9px; border: 1.5px solid var(--nb-edge); }
 .rm:not([data-contrast="high"]) .rm-ico svg { font-size: 1.55em; }

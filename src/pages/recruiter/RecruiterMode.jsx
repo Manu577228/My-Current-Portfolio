@@ -27,6 +27,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { GooGlyph, TechIcon } from "../../components/liquid";
+import { toggleTheme, useTheme } from "../../components/themetoggle";
 import {
   PiArrowCounterClockwise, PiArrowLeft, PiArrowUpRight, PiBriefcase,
   PiBrowsers, PiBuildings, PiChartBar, PiCheck, PiCode, PiCoffee, PiCommand,
@@ -113,11 +114,14 @@ const loadPrefs = () => {
   const base = {
     size: 0, contrast: mq("(prefers-contrast: more)"), readable: false,
     calm: mq("(prefers-reduced-motion: reduce)"),
-    light: mq("(prefers-color-scheme: light)"),
   };
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && typeof s === "object") return { ...base, ...s };
+    if (s && typeof s === "object") {
+      // Ignore the old recruiter-only theme preference; use the site theme.
+      delete s.light;
+      return { ...base, ...s };
+    }
   } catch (e) {}
   return base;
 };
@@ -338,6 +342,7 @@ export const RecruiterMode = () => {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("All");
   const [prefs, setPrefs] = useState(loadPrefs);
+  const theme = useTheme();
   const [panel, setPanel] = useState(false);
   const [palette, setPalette] = useState(false);
   const [active, setActive] = useState(SECTIONS[0].id);
@@ -452,7 +457,7 @@ export const RecruiterMode = () => {
 
   const set = (patch, message) => { setPrefs((p) => ({ ...p, ...patch })); setNote(message); };
   const resetPrefs = () => {
-    setPrefs({ size: 0, contrast: false, readable: false, calm: false, light: false });
+    setPrefs({ size: 0, contrast: false, readable: false, calm: false });
     setNote("Accessibility options reset.");
   };
   const jump = (id) => {
@@ -584,7 +589,7 @@ export const RecruiterMode = () => {
         ref={root}
         data-js="on"
         data-size={prefs.size}
-        data-theme={prefs.light ? "light" : "dark"}
+        data-theme={theme}
         data-contrast={prefs.contrast ? "high" : "normal"}
         data-readable={prefs.readable ? "on" : "off"}
         data-calm={prefs.calm ? "on" : "off"}
@@ -602,9 +607,9 @@ export const RecruiterMode = () => {
                 <PiMagnifyingGlass aria-hidden="true" />Search
                 <kbd aria-hidden="true">Ctrl K</kbd>
               </button>
-              <button type="button" className="rm-link" onClick={() => set({ light: !prefs.light }, `${prefs.light ? "Dark" : "Light"} theme on.`)}>
-                {prefs.light ? <PiMoon aria-hidden="true" /> : <PiSun aria-hidden="true" />}
-                {prefs.light ? "Dark" : "Light"}
+              <button type="button" className="rm-link" onClick={() => setNote(`${toggleTheme() === "dark" ? "Dark" : "Light"} theme on.`)} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
+                {theme === "light" ? <PiMoon aria-hidden="true" /> : <PiSun aria-hidden="true" />}
+                {theme === "light" ? "Dark" : "Light"}
               </button>
               <button type="button" className="rm-link" aria-expanded={panel} aria-controls="rm-a11y" onClick={() => setPanel((v) => !v)}>
                 <PiPersonSimple aria-hidden="true" />Accessibility
