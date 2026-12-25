@@ -23,19 +23,19 @@
  *  ╚══════════════════════════════════════════════════════════════════╝
  */
 
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Helmet, HelmetProvider } from "react-helmet-async";
 import { GooGlyph, TechIcon } from "../../components/liquid";
-import { toggleTheme, useTheme } from "../../components/themetoggle";
+import { useRecruiterControls } from "../../app/recruiterControls";
 import {
-  PiArrowCounterClockwise, PiArrowLeft, PiArrowUpRight, PiBriefcase,
+  PiArrowCounterClockwise, PiArrowUpRight, PiBriefcase,
   PiBrowsers, PiBuildings, PiChartBar, PiCheck, PiCode, PiCoffee, PiCommand,
   PiCopy, PiCpu, PiCube, PiDownloadSimple, PiEnvelopeSimple, PiFilePdf,
   PiFlowArrow, PiGauge, PiGithubLogo, PiGraduationCap, PiLightning,
   PiLinkedinLogo, PiListChecks, PiLockKey, PiMagnifyingGlass, PiMapPin,
-  PiMoon, PiPersonSimple, PiPrinter, PiRocketLaunch, PiShieldCheck,
-  PiSparkle, PiSquaresFour, PiStack, PiSun, PiTerminalWindow,
+  PiPrinter, PiRocketLaunch, PiShieldCheck,
+  PiSparkle, PiSquaresFour, PiStack, PiTerminalWindow,
   PiTreeStructure, PiTrophy, PiUsersThree, PiYoutubeLogo,
 } from "react-icons/pi";
 import { dataportfolio, introdata, meta } from "../../content_option";
@@ -342,9 +342,7 @@ export const RecruiterMode = () => {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("All");
   const [prefs, setPrefs] = useState(loadPrefs);
-  const theme = useTheme();
-  const [panel, setPanel] = useState(false);
-  const [palette, setPalette] = useState(false);
+  const { panel, setPanel, palette, setPalette } = useRecruiterControls();
   const [active, setActive] = useState(SECTIONS[0].id);
   const [copied, setCopied] = useState(false);
   const [note, setNote] = useState("");
@@ -353,35 +351,9 @@ export const RecruiterMode = () => {
   const opener = useRef(null);
 
   useEffect(() => {
-    const progress = root.current?.querySelector(".rm-prog i");
-    if (!progress) return undefined;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const h = document.documentElement;
-      const ratio = Math.max(0, Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)));
-      progress.style.setProperty("--p", ratio.toFixed(4));
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
-    if (ro && root.current) ro.observe(root.current);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (frame) cancelAnimationFrame(frame);
-      ro?.disconnect();
-    };
-  }, []);
-
-  useEffect(() => {
     const el = root.current;
     if (!el || prefs.calm || mq("(prefers-reduced-motion: reduce)") || typeof IntersectionObserver === "undefined") return undefined;
-    const targets = el.querySelectorAll(".rm-top, .rm-dash > .rm-panel, .rm-sec .rm-sh, .rm-sec .rm-panel, .rm-end");
+    const targets = el.querySelectorAll(".rm-dash > .rm-panel, .rm-sec .rm-sh, .rm-sec .rm-panel, .rm-end");
     const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -398,19 +370,11 @@ export const RecruiterMode = () => {
   }, [prefs.calm, lens, tech, query, kind]);
   useEffect(() => { if (h1.current) h1.current.focus({ preventScroll: true }); }, []);
   useEffect(() => {
-    const el = root.current;
-    const bar = el && el.querySelector(".rm-top");
-    if (!bar) return undefined;
-    const measure = () => el.style.setProperty("--toph", `${bar.offsetHeight}px`);
-    measure();
-    if (typeof ResizeObserver === "undefined") {
-      window.addEventListener("resize", measure);
-      return () => window.removeEventListener("resize", measure);
-    }
-    const ro = new ResizeObserver(measure);
-    ro.observe(bar);
-    return () => ro.disconnect();
-  }, []);
+    if (!panel) return;
+    const section = root.current?.querySelector("#rm-a11y");
+    section?.scrollIntoView({ block: "start", behavior: "instant" });
+    section?.focus({ preventScroll: true });
+  }, [panel]);
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {} }, [prefs]);
   useEffect(() => {
     const html = document.documentElement;
@@ -423,7 +387,7 @@ export const RecruiterMode = () => {
     const id = setTimeout(() => setCopied(false), 2200);
     return () => clearTimeout(id);
   }, [copied]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (palette) { opener.current = document.activeElement; return; }
     const el = opener.current;
     if (el && el.focus) el.focus({ preventScroll: true });
@@ -443,7 +407,7 @@ export const RecruiterMode = () => {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [setPalette]);
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return undefined;
     const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean);
@@ -589,40 +553,19 @@ export const RecruiterMode = () => {
         ref={root}
         data-js="on"
         data-size={prefs.size}
-        data-theme={theme}
         data-contrast={prefs.contrast ? "high" : "normal"}
         data-readable={prefs.readable ? "on" : "off"}
         data-calm={prefs.calm ? "on" : "off"}
 
       >
         <div className="rm-bg" aria-hidden="true" />
-        <div className="rm-prog" aria-hidden="true"><i /></div>
         <div className="rm-wrap">
-          <nav className="rm-top rm-panel" aria-label="Page tools">
-            <span className="rm-brand" aria-hidden="true">MB<span>.</span></span>
-            <Link to="/" className="rm-back"><PiArrowLeft aria-hidden="true" />Main site</Link>
-            <span className="rm-tag">Recruiter dashboard</span>
-            <div className="rm-tools">
-              <button type="button" className="rm-link" onClick={() => setPalette(true)} aria-haspopup="dialog">
-                <PiMagnifyingGlass aria-hidden="true" />Search
-                <kbd aria-hidden="true">Ctrl K</kbd>
-              </button>
-              <button type="button" className="rm-link" onClick={() => setNote(`${toggleTheme() === "dark" ? "Dark" : "Light"} theme on.`)} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
-                {theme === "light" ? <PiMoon aria-hidden="true" /> : <PiSun aria-hidden="true" />}
-                {theme === "light" ? "Dark" : "Light"}
-              </button>
-              <button type="button" className="rm-link" aria-expanded={panel} aria-controls="rm-a11y" onClick={() => setPanel((v) => !v)}>
-                <PiPersonSimple aria-hidden="true" />Accessibility
-              </button>
-              <button type="button" className="rm-link" onClick={() => window.print()}>
-                <PiPrinter aria-hidden="true" />Print
-              </button>
-            </div>
-          </nav>
-
           {panel && (
-            <section id="rm-a11y" className="rm-a11y rm-panel" aria-labelledby="rm-a11y-h">
-              <h2 id="rm-a11y-h">Accessibility options</h2>
+            <section id="rm-a11y" className="rm-a11y rm-panel" aria-labelledby="rm-a11y-h" tabIndex={-1}>
+              <div className="rm-a11y-head">
+                <h2 id="rm-a11y-h">Accessibility options</h2>
+                <button type="button" className="rm-link" onClick={() => { document.querySelector(".bx-page-tools")?.focus({ preventScroll: true }); setPanel(false); }}>Close</button>
+              </div>
               <p className="rm-a11y-p">Your choices are saved on this device. Your system settings for contrast and reduced motion are respected automatically.</p>
               <div className="rm-a11y-g">
                 <div role="group" aria-labelledby="rm-size-l">

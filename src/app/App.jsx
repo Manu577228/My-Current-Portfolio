@@ -27,6 +27,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { BrowserRouter as Router, useLocation } from "react-router-dom";
 import AppRoutes from "./routes";
+import { RecruiterControlsProvider } from "./recruiterControls";
 import { Analytics } from "@vercel/analytics/react";
 import Headermain from "../header";
 import Loader from "../Loader/Loader";
@@ -384,10 +385,12 @@ function Shell() {
           <LiquidEffects path={pathname} />
           <GooCurtain key={pathname} path={pathname} />
 
-          <Headermain />
-          <main id="main" tabIndex={-1} key={pathname}>
-            <AppRoutes />
-          </main>
+          <RecruiterControlsProvider>
+            <Headermain />
+            <main id="main" tabIndex={-1} key={pathname}>
+              <AppRoutes />
+            </main>
+          </RecruiterControlsProvider>
         </>
       )}
     </>

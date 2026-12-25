@@ -34,17 +34,19 @@ import "./style.css";
 import "./header-bar.css";
 import { Link, useLocation } from "react-router-dom";
 import { socialprofils } from "../content_option";
-import Themetoggle from "../components/themetoggle";
+import { toggleTheme, useTheme } from "../components/themetoggle";
+import { useRecruiterControls } from "../app/recruiterControls";
 import { Logo } from "./Logo";
 import { Jaguar } from "./Jaguar";
 import { GooGlyph, NavIcon } from "../components/liquid";
-import { PiLinkedinLogo, PiGithubLogo, PiYoutubeLogo } from "react-icons/pi";
+import { PiLinkedinLogo, PiGithubLogo, PiYoutubeLogo, PiMagnifyingGlass, PiPersonSimple, PiPrinter, PiSlidersHorizontal } from "react-icons/pi";
 
 const LINKS = [
   { to: "/", label: "Home", note: "Start here" },
   { to: "/portfolio", label: "Projects", note: "Selected work" },
   { to: "/about", label: "About", note: "The person behind it" },
   { to: "/contact", label: "Contact", note: "Say hello" },
+  { to: "/recruiter", label: "Recruiter", note: "Résumé and engineering proof" },
 ];
 const ABOUT = LINKS.findIndex((l) => l.to === "/about");
 
@@ -141,6 +143,8 @@ const pathClose = (k) => {
 
 const Headermain = () => {
   const { pathname } = useLocation();
+  const { isRecruiter, panel, setPanel, palette, setPalette } = useRecruiterControls();
+  const dark = useTheme() === "dark";
   const activeIdx = LINKS.findIndex((l) =>
     l.to === "/" ? pathname === "/" : pathname.startsWith(l.to),
   );
@@ -163,8 +167,9 @@ const Headermain = () => {
   const sheetRef = useRef(null);
   const prog = useRef(0);
   const lens = useRef(new WeakMap());
-  const tgRef = useRef(null);
-  const [dark, setDark] = useState(false);
+  const toolsRef = useRef(null);
+  const toolsButton = useRef(null);
+  const [toolsOpen, setToolsOpen] = useState(false);
 
   const place = useCallback((i) => {
     const el = itemRefs.current[i];
@@ -179,44 +184,35 @@ const Headermain = () => {
     return () => window.removeEventListener("resize", home);
   }, [activeIdx, place]);
 
-  const readTheme = useCallback(() => {
-    const probe = document.createElement("i");
-    probe.style.cssText =
-      "position:fixed;width:0;height:0;pointer-events:none;background:var(--primary-color)";
-    document.body.appendChild(probe);
-    const [r, g, b] = (
-      getComputedStyle(probe).backgroundColor.match(/[\d.]+/g) || [
-        255, 255, 255,
-      ]
-    ).map(Number);
-    probe.remove();
-    setDark(0.299 * r + 0.587 * g + 0.114 * b < 128);
-  }, []);
+  // Dismiss contextual tools on route, full-menu or search-dialog changes.
+  useEffect(() => {
+    setToolsOpen(false);
+  }, [pathname, open, palette]);
 
   useEffect(() => {
-    readTheme();
-    const mo = new MutationObserver(() => {
-      readTheme();
-      setTimeout(readTheme, 450);
-    });
-    const opts = {
-      attributes: true,
-      attributeFilter: ["class", "data-theme", "style"],
+    if (!toolsOpen) return undefined;
+    const outside = (e) => {
+      if (!toolsRef.current?.contains(e.target)) setToolsOpen(false);
     };
-    mo.observe(document.documentElement, opts);
-    mo.observe(document.body, opts);
-    return () => mo.disconnect();
-  }, [readTheme]);
+    const escape = (e) => {
+      if (e.key !== "Escape") return;
+      setToolsOpen(false);
+      toolsButton.current?.focus();
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [toolsOpen]);
 
-  const flipTheme = () => {
-    const root = tgRef.current;
-    const t =
-      root &&
-      (root.querySelector("button,[role='button'],a,input,label") ||
-        root.firstElementChild);
-    if (t) t.click();
-    setTimeout(readTheme, 80);
-    setTimeout(readTheme, 500);
+  const runTool = (action) => {
+    setToolsOpen(false);
+    toolsButton.current?.focus();
+    if (action === "search") setPalette(true);
+    else if (action === "accessibility") setPanel((v) => !v);
+    else if (action === "print") window.print();
   };
 
   const close = useCallback(() => setOpen(false), []);
@@ -370,7 +366,7 @@ const Headermain = () => {
       <header className="fixed-top site__header has-jag">
         <div
           ref={barRef}
-          className={`bx-bar${scrolled ? " is-scrolled" : ""}${hidden && !open ? " is-hidden" : ""}${
+          className={`bx-bar${isRecruiter ? " has-recruiter-tools" : ""}${scrolled ? " is-scrolled" : ""}${hidden && !open && !isRecruiter ? " is-hidden" : ""}${
             open ? " is-open" : ""
           }`}
           onFocusCapture={() => setHidden(false)}
@@ -423,14 +419,41 @@ const Headermain = () => {
           </nav>
 
           <div className="bx-tools">
-            <span className="hd-orig" ref={tgRef} aria-hidden="true">
-              <Themetoggle />
-            </span>
+            {isRecruiter && !open && (
+              <div className="bx-recruiter-tools" ref={toolsRef} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setToolsOpen(false); }}>
+                <button
+                  ref={toolsButton}
+                  type="button"
+                  className="bx-theme bx-page-tools"
+                  aria-label="Recruiter tools"
+                  title="Recruiter tools"
+                  aria-expanded={toolsOpen}
+                  aria-controls={toolsOpen ? "recruiter-nav-tools" : undefined}
+                  onClick={() => setToolsOpen((v) => !v)}
+                >
+                  <PiSlidersHorizontal aria-hidden="true" />
+                </button>
+                {toolsOpen && (
+                  <div id="recruiter-nav-tools" className="bx-page-popover" role="group" aria-label="Recruiter tools">
+                    <button type="button" onClick={() => runTool("search")} aria-haspopup="dialog">
+                      <PiMagnifyingGlass aria-hidden="true" /> Search <kbd>Ctrl K</kbd>
+                    </button>
+                    <button type="button" onClick={() => runTool("accessibility")} aria-expanded={panel} aria-controls={panel ? "rm-a11y" : undefined}>
+                      <PiPersonSimple aria-hidden="true" /> Accessibility
+                    </button>
+                    <button type="button" onClick={() => runTool("print")}>
+                      <PiPrinter aria-hidden="true" /> Print / Save PDF
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
             <button
               type="button"
               className={`bx-theme${dark ? " is-dark" : ""}`}
-              onClick={flipTheme}
+              onClick={toggleTheme}
               aria-label={`Switch to ${dark ? "light" : "dark"} theme`}
+              title={`Switch to ${dark ? "light" : "dark"} theme`}
             >
               <ThemeIcon />
             </button>
@@ -520,7 +543,7 @@ const Headermain = () => {
                       aria-current={activeIdx === n ? "page" : undefined}
                     >
                       <span className="ml-idx">{pad(n + 1)}</span>
-                      <span className="liquid-menu-label"><GooGlyph tone={["lime","violet","blue","peach"][n]}><NavIcon path={l.to} /></GooGlyph><Word text={l.label} /></span>
+                      <span className="liquid-menu-label"><GooGlyph tone={["lime","violet","blue","peach","lime"][n]}><NavIcon path={l.to} /></GooGlyph><Word text={l.label} /></span>
                       <span className="ml-go">
                         <Arrow />
                       </span>
